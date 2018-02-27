@@ -1,0 +1,130 @@
+#!/usr/bin/python3
+
+import argparse
+import logging
+import pexpect
+import sys
+import yaml
+
+
+###########
+# Constants
+###########
+LOG = logging.getLogger("meta-lava")
+LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
+
+
+#########
+# Helpers
+#########
+def exit_host(host, config, connection):
+    prompt = config["prompt"]
+    connection.sendcontrol("c")
+    try:
+        for cmd in config["commands"].get("exit", []):
+            LOG.debug("--> %s", cmd)
+            connection.expect(prompt)
+            connection.sendline(cmd)
+    except (pexpect.EOF, pexpect.TIMEOUT):
+        LOG.info("-> Force stop the container")
+        pexpect.run("docker stop %s" % config["hostname"])
+
+
+def setup_host(host, config):
+    cmd = "docker run -it --rm --hostname %s --name %s %s %s" % (config["hostname"],
+                                                                 config["hostname"],
+                                                                 config["image"],
+                                                                 config["shell"])
+    prompt = config["prompt"]
+    timeout = config["timeout"]
+    LOG.debug("--> %s", cmd)
+    connection = None
+    try:
+        connection = pexpect.spawn(cmd, encoding='utf-8', timeout=timeout)
+        connection.logfile_read = sys.stdout
+        connection.expect(prompt)
+        for cmd in config["commands"].get("setup", []):
+            LOG.debug("---> %s", cmd)
+            connection.sendline(cmd)
+            connection.expect(prompt)
+    finally:
+        return connection
+
+
+def setup_logging(options):
+    """
+    Setup the log handler and the log level
+    """
+    if options.log_file == "-":
+        handler = logging.StreamHandler(sys.stdout)
+    else:
+        handler = logging.handlers.WatchedFileHandler(options.log_file)
+    handler.setFormatter(logging.Formatter(LOG_FORMAT))
+    LOG.addHandler(handler)
+    if options.log_level == "DEBUG":
+        LOG.setLevel(logging.DEBUG)
+    elif options.log_level == "INFO":
+        LOG.setLevel(logging.INFO)
+    elif options.log_level == "WARNING":
+        LOG.setLevel(logging.WARNING)
+    else:
+        LOG.setLevel(logging.ERROR)
+
+
+#############
+# Entry point
+#############
+def main():
+    # Setup the parser
+    parser = argparse.ArgumentParser()
+    loggrp = parser.add_argument_group("logging")
+    loggrp.add_argument("--log-level", type=str, default="DEBUG",
+                        choices=["DEBUG", "ERROR", "INFO", "WARN"],
+                        help="Log level, default to DEBUG")
+    loggrp.add_argument('--log-file', type=str, default="-",
+                        help="Log file, default to stdout")
+    parser.add_argument("config", type=argparse.FileType("r"),
+                        help="configuration file")
+
+    # Parse the command line
+    options = parser.parse_args()
+
+    # Setup logger
+    setup_logging(options)
+
+    LOG.info("[START] meta-lava has started")
+
+    # Loading configuration
+    try:
+        conf = yaml.load(options.config.read())
+    except yaml.error.YAMLError as exc:
+        LOG.error("Unable to load configuration from '%s'", options.config.name)
+        LOG.exception(exc)
+        return 1
+
+    # Setting up hosts
+    connections = {}
+    LOG.info("Setting up host:")
+    try:
+        for hostname in conf.keys():
+            LOG.info("-> %s", hostname)
+            connection = setup_host(hostname, conf[hostname])
+            if connection is None:
+                LOG.erro("Unable to setup '%s'", hostname)
+                break
+            connections[hostname] = connection
+    except (pexpect.EOF, pexpect.TIMEOUT):
+        LOG.error("Unable to setup the host, leaving")
+    except KeyboardInterrupt:
+        LOG.info("Signal received, leaving")
+    finally:
+        LOG.info("Exit host:")
+        for hostname in connections.keys():
+            LOG.info("-> %s", hostname)
+            exit_host(hostname, conf[hostname], connections[hostname])
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
