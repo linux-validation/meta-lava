@@ -7,7 +7,7 @@ LAVA_LOGS_PID=0
 LAVA_MASTER_PID=0
 LAVA_PUBLISHER_PID=0
 
-# Tarp signals
+# Trap signals
 trap "LEAVING=1" HUP INT QUIT TERM
 
 # Start all services
@@ -44,6 +44,10 @@ lava-server manage lava-master&
 LAVA_MASTER_PID=$!
 echo "done"
 echo
+
+# Create the user and token
+lava-server manage shell -c "from django.contrib.auth.models import User; User.objects.create_superuser('admin', 'admin@example.com', 'admin')"
+lava-server manage tokens add --user admin --secret admin
 
 echo "Waiting for a signal"
 while [ $LEAVING = 0 ]
