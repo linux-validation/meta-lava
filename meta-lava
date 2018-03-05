@@ -129,14 +129,14 @@ def run_test(proxy, counter, path):
             suite, case = res_str.split(".")
             result = yaml.load(proxy.results.get_testcase_results_yaml(job_id, suite, case))[0]
             if result["result"] == config["results"][res_str]["result"]:
-                error_type = config["results"].get("error_type")
+                error_type = config["results"][res_str].get("error_type")
                 if error_type is not None:
-                    if results["metadata"]["error_type"] == error_type:
-                        LOG.debug("--> %s [PASS]", res_str)
+                    if result["metadata"]["error_type"] == error_type:
+                        LOG.info("--> %s [PASS]", res_str)
                     else:
                         LOG.error("--> %s [FAIL] (wrong error_type)", res_str)
                 else:
-                    LOG.debug("--> %s [PASS]", res_str)
+                    LOG.info("--> %s [PASS]", res_str)
             else:
                 LOG.error("--> %s [FAIL]", res_str)
         return True
