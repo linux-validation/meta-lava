@@ -277,8 +277,9 @@ def main():
         run_tests(proxy, config)
 
         LOG.info("Waiting for a signal")
-        signal.pause()
-        return 0
+        with contextlib.suppress(KeyboardInterrupt):
+            signal.pause()
+            return 0
 
     except Exception as exc:
         LOG.exception(exc)
@@ -286,14 +287,14 @@ def main():
     finally:
         LOG.info("Removing containers:")
         for container in containers:
-            LOG.debug("-> %s (%s)", container, containers[container])
+            LOG.info("-> %s (%s)", container, containers[container])
             try:
                 client.containers.get(containers[container]).stop()
             except docker.errors.APIError as exc:
                 LOG.error("--> error: %s", str(exc))
         LOG.info("Removing networks:")
         for net in networks:
-            LOG.debug("-> %s (%s)", net, networks[net])
+            LOG.info("-> %s (%s)", net, networks[net])
             try:
                 client.networks.get(networks[net]).remove()
             except docker.errors.APIError as exc:
