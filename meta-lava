@@ -4,8 +4,10 @@ import argparse
 import contextlib
 import docker
 import logging
+import pathlib
 import requests
 import time
+import signal
 import subprocess
 import sys
 import xmlrpc.client
@@ -89,6 +91,69 @@ def docker_run(client, name, config):
         LOG.error("--> Unable to run")
         LOG.exception(exc)
         return None
+
+
+def run_test(proxy, counter, path):
+    with path.open("r") as f_conf:
+        # TODO: handle errors
+        config = yaml.load(f_conf)
+
+    # Build uniq device-type
+    dt_prefix = config["device_type_prefix"]
+    dt = dt_prefix + "-%04d" % counter
+    proxy.scheduler.device_types.add(dt, "", True, False, 24, "hours")
+    proxy.scheduler.device_types.set_template(dt, "{%% extends '%s.jinja2' %%}" % dt_prefix)
+    hostname = dt + "-01"
+    LOG.debug("--> device %s (%s)", hostname, dt)
+    # TODO: slave should be set automatically
+    proxy.scheduler.devices.add(hostname, dt,
+                                "lava-slave-01", "admin",
+                                None, True, "GOOD", "")
+
+    job = []
+    with open(path.parent / "job.yaml", "r") as f_job:
+        for line in f_job.readlines():
+            line = line.strip("\n")
+            line = line.replace("{{ META_LAVA_DT }}", dt)
+            line = line.replace("{{ META_LAVA_DESCRIPTION }}", config["description"])
+            job.append(line)
+    job_id = proxy.scheduler.jobs.submit("\n".join(job))
+    LOG.debug("--> id=%s", job_id)
+    start = time.time()
+    while time.time() - start < config["timeout"]:
+        ret = proxy.scheduler.jobs.show(job_id)
+        if ret["state"] != "Finished":
+            time.sleep(5)
+            continue
+        for res_str in config["results"]:
+            suite, case = res_str.split(".")
+            result = yaml.load(proxy.results.get_testcase_results_yaml(job_id, suite, case))[0]
+            if result["result"] == config["results"][res_str]["result"]:
+                error_type = config["results"].get("error_type")
+                if error_type is not None:
+                    if results["metadata"]["error_type"] == error_type:
+                        LOG.debug("--> %s [PASS]", res_str)
+                    else:
+                        LOG.error("--> %s [FAIL] (wrong error_type)", res_str)
+                else:
+                    LOG.debug("--> %s [PASS]", res_str)
+            else:
+                LOG.error("--> %s [FAIL]", res_str)
+        return True
+
+    LOG.error("--> unable to run the test")
+    return False
+
+
+def run_tests(proxy, config):
+    # TODO: should be absolute
+    tests_dir = pathlib.Path(".")
+    counter = 1
+    for d in config["tests"]["directories"]:
+        for p in tests_dir.glob(d + "config.yaml"):
+            LOG.info("-> %s", p.parent)
+            run_test(proxy, counter, p)
+            counter += 1
 
 
 def setup_logging(options):
@@ -208,8 +273,10 @@ def main():
         if proxy is None:
             return 1
 
+        LOG.info("Runnig tests")
+        run_tests(proxy, config)
+
         LOG.info("Waiting for a signal")
-        import signal
         signal.pause()
         return 0
 
