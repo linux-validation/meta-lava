@@ -12,7 +12,7 @@ RUN apt update
 RUN apt install --no-install-recommends -y postgresql
 
 # Install some dependencies
-RUN apt install --no-install-recommends -y gnupg apt-transport-https git node-uglify
+RUN apt install --no-install-recommends -y gnupg apt-transport-https wget git node-uglify
 
 # Install lava-server from production repository (http one)
 COPY production-repo.list /etc/apt/sources.list.d/
@@ -25,6 +25,15 @@ run a2dissite 000-default
 run a2ensite lava-server && a2enmod proxy_http
 # Copy lava settings
 COPY settings.conf /etc/lava-server/settings.conf
+
+# Install django-tables2 from unstable as it fixes an anoying bug
+RUN wget http://deb.debian.org/debian/pool/main/d/django-tables/python-django-tables2_1.14.2-1_all.deb && \
+    dpkg -i python-django-tables2_1.14.2-1_all.deb && \
+    rm -f python-django-tables2_1.14.2-1_all.deb && \
+    wget http://deb.debian.org/debian/pool/main/d/django-tables/python3-django-tables2_1.14.2-1_all.deb && \
+    wget http://deb.debian.org/debian/pool/main/d/django-tables/python3-django-tables2_1.2.0-1_all.deb && \
+    dpkg -i python3-django-tables2_1.14.2-1_all.deb && \
+    rm -f python-django-tables2_1.14.2-1_all.deb
 
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
