@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import argparse
+import contextlib
 import docker
 import logging
 import requests
@@ -110,6 +111,45 @@ def setup_logging(options):
         LOG.setLevel(logging.ERROR)
 
 
+def setup_wait_xmlrpc(config):
+    LOG.info("-> xmlrpc")
+    master_url = config["tests"]["xmlrpc"]["url"]
+    LOG.debug("--> %s", master_url)
+    proxy = xmlrpc.client.ServerProxy(master_url, allow_none=True, transport=RequestsTransport())
+
+    retries = config["tests"]["xmlrpc"]["retries"]
+    pause = config["tests"]["xmlrpc"]["sleep"]
+    for i in range(1, retries + 1):
+        try:
+            version = proxy.system.version()
+            LOG.debug("--> %s", version)
+            break
+        except xmlrpc.client.Error:
+            if i != retries:
+                LOG.debug("--> unable to connect, retrying in %ds", pause)
+                time.sleep(pause)
+            else:
+                LOG.error("--> unable to connect, leaving")
+                return None
+
+    for worker in config["tests"]["xmlrpc"]["workers"]:
+        LOG.debug("-> %s", worker)
+
+        for i in range(1, retries + 1):
+            state = "Offline"
+            with contextlib.suppress(xmlrpc.client.Fault):
+                state = proxy.scheduler.workers.show(worker)["state"]
+            if state == "Online":
+                break
+            elif i != retries:
+                LOG.debug("--> not ready, retrying in %ds", pause)
+                time.sleep(pause)
+            else:
+                LOG.error("--> not ready, leaving")
+                return None
+    return proxy
+
+
 #############
 # Entry point
 #############
@@ -163,11 +203,16 @@ def main():
                 return 1
             containers[container] = container_id
 
+        LOG.info("Waiting for:")
+        proxy = setup_wait_xmlrpc(config)
+        if proxy is None:
+            return 1
+
         LOG.info("Waiting for a signal")
         import signal
         signal.pause()
-
         return 0
+
     except Exception as exc:
         LOG.exception(exc)
         return 1

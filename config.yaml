@@ -15,9 +15,24 @@ containers:
     networks:
     - meta-lava-net
     ports:
-      80/tcp: [localhost, 80]
+      80/tcp: [localhost, 10080]
   lava-slave-01:
     image: meta-lava/lava-dispatcher
     networks:
     - meta-lava-net
     command: ["--master", "tcp://lava-master:5556", "--socket-addr", "tcp://lava-master:5555"]
+  lava-slave-02:
+    image: meta-lava/lava-dispatcher
+    networks:
+    - meta-lava-net
+    command: ["--master", "tcp://lava-master:5556", "--socket-addr", "tcp://lava-master:5555"]
+tests:
+  xmlrpc:
+    url: http://admin:admin@localhost:10080/RPC2
+    retries: 5
+    sleep: 2
+    workers:
+    - lava-slave-01
+    - lava-slave-02
+  directories:
+  - tests/*/
