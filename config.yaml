@@ -1,25 +1,23 @@
-lava-master:
-  image: "debian:9"
-  hostname: "lava-master"
-  shell: "/bin/bash"
-  prompt: "root@lava-master:/# "
-  timeout: 240
-  commands:
-    setup:
-    - apt-get update
-    - apt-get install -y --no-install-recommends wget gnupg apt-transport-https
-    - apt-get dist-upgrade -y
-    - echo "deb http://deb.debian.org/debian stretch-backports main" > /etc/apt/sources.list.d/backports.list
-    - echo "deb http://images.validation.linaro.org/production-repo stretch-backports main" > /etc/apt/sources.list.d/production-repo.list
-    - wget http://images.validation.linaro.org/production-repo/production-repo.key.asc -O - | apt-key add -
-    - apt-get update
-    - echo 'locales locales/locales_to_be_generated multiselect C.UTF-8 UTF-8, en_US.UTF-8 UTF-8 ' | debconf-set-selections
-    - echo 'locales locales/default_environment_locale select en_US.UTF-8' | debconf-set-selections
-    - apt-get install -y --no-install-recommends postgresql
-    - /etc/init.d/postgresql start
-    - apt-get install -y --no-install-recommends -t stretch-backports lava-server
-    - lava-server manage
-    test:
-    - ping -C 1 dinauz.org
-    exit:
-    - exit
+images:
+  lava-server:
+    directory: images/lava-server
+    tag: meta-lava/lava-server
+    cache: True # TODO: should be False
+  lava-dispatcher:
+    directory: images/lava-dispatcher
+    tag: meta-lava/lava-dispatcher
+    cache: True # TODO: should be False
+networks:
+  meta-lava-net:
+containers:
+  lava-master:
+    image: meta-lava/lava-server
+    networks:
+    - meta-lava-net
+    ports:
+      80/tcp: [localhost, 80]
+  lava-slave-01:
+    image: meta-lava/lava-dispatcher
+    networks:
+    - meta-lava-net
+    command: ["--master", "tcp://lava-master:5556", "--socket-addr", "tcp://lava-master:5555"]
