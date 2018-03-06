@@ -5,6 +5,8 @@ images:
   lava-dispatcher:
     directory: images/lava-dispatcher
     tag: meta-lava/lava-dispatcher
+    copy:
+    - tests
 networks:
   meta-lava-net:
 containers:

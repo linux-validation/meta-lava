@@ -31,5 +31,8 @@ RUN chmod 755 /root && \
 # Install DummySys
 RUN git clone https://github.com/ivoire/DummySys /root/DummySys
 
+# Install tests
+COPY tests /root/tests
+
 # Add the entry point
 ENTRYPOINT ["/usr/bin/lava-slave", "--log-file", "-", "--level", "DEBUG"]
