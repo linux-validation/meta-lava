@@ -4,4 +4,4 @@ timeout: 60
 results:
   lava.job:
       result: fail
-      error_type: Bug
+      error_type: Configuration
