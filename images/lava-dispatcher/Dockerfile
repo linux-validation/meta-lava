@@ -2,6 +2,8 @@ FROM debian:stretch-backports
 
 LABEL maintener="Rémi Duraffort <remi.duraffort@linaro.org>"
 
+ARG LAVA_DISPATCHER_GIT=https://git.linaro.org/lava/lava-dispatcher.git
+
 # Install postgresql first
 RUN apt update
 
@@ -17,7 +19,7 @@ RUN apt install --no-install-recommends -y -t stretch-backports lava-dispatcher
 
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
-    git clone https://git.linaro.org/lava/lava-dispatcher.git /root/lava-dispatcher && \
+    git clone $LAVA_DISPATCHER_GIT /root/lava-dispatcher && \
     rm -rf /usr/lib/python2.7/dist-packages/lava_dispatcher && \
     rm -rf /usr/lib/python3/dist-packages/lava_dispatcher && \
     rm -rf /usr/bin/lava-slave /usr/sbin/lava-run && \

@@ -7,6 +7,9 @@ EXPOSE 5500
 EXPOSE 5555
 EXPOSE 5556
 
+ARG LAVA_SERVER_GIT=https://git.linaro.org/lava/lava-server.git
+ARG LAVA_DISPATCHER_GIT=https://git.linaro.org/lava/lava-dispatcher.git
+
 # Install postgresql first
 RUN apt update
 RUN apt install --no-install-recommends -y postgresql
@@ -37,7 +40,7 @@ RUN wget http://deb.debian.org/debian/pool/main/d/django-tables/python-django-ta
 
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
-    git clone https://git.linaro.org/lava/lava-server.git /root/lava-server && \
+    git clone $LAVA_SERVER_GIT /root/lava-server && \
     rm -rf /usr/lib/python2.7/dist-packages/lava_results_app && \
     rm -rf /usr/lib/python3/dist-packages/lava_results_app && \
     rm -rf /usr/lib/python2.7/dist-packages/lava_scheduler_app && \
@@ -53,7 +56,7 @@ RUN chmod 755 /root && \
     ln -s /root/lava-server/lava_server /usr/lib/python3/dist-packages/lava_server && \
     ln -s /root/lava-server/lava_server/manage.py /usr/bin/lava-server && \
     service postgresql start && lava-server manage migrate && service postgresql stop && \
-    git clone https://git.linaro.org/lava/lava-dispatcher.git /root/lava-dispatcher && \
+    git clone $LAVA_DISPATCHER_GIT /root/lava-dispatcher && \
     rm -rf /usr/lib/python2.7/dist-packages/lava_dispatcher && \
     rm -rf /usr/lib/python3/dist-packages/lava_dispatcher && \
     rm -rf /usr/bin/lava-slave /usr/sbin/lava-run && \
