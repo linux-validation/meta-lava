@@ -15,7 +15,7 @@ COPY production-repo.list /etc/apt/sources.list.d/
 COPY production-repo.key.asc /tmp
 RUN apt-key add /tmp/production-repo.key.asc && rm /tmp/production-repo.key.asc
 RUN apt update
-RUN apt install --no-install-recommends -y -t stretch-backports lava-dispatcher
+RUN apt install --no-install-recommends -y -t stretch-backports lava-dispatcher tftpd-hpa u-boot-tools
 
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
@@ -27,6 +27,9 @@ RUN chmod 755 /root && \
     ln -s /root/lava-dispatcher/lava_dispatcher /usr/lib/python3/dist-packages/lava_dispatcher && \
     ln -s /root/lava-dispatcher/lava/dispatcher/lava-slave /usr/bin/lava-slave && \
     ln -s /root/lava-dispatcher/lava/dispatcher/lava-run /usr/sbin/lava-run
+
+# Install DummySys
+RUN git clone https://github.com/ivoire/DummySys /root/DummySys
 
 # Add the entry point
 ENTRYPOINT ["/usr/bin/lava-slave", "--log-file", "-", "--level", "DEBUG"]
