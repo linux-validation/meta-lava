@@ -54,10 +54,10 @@ class RequestsTransport(xmlrpc.client.Transport):
         return u.close()
 
 
-def docker_build(client, name, config):
+def docker_build(client, name, config, cache):
     LOG.info("-> %s", name)
     tag = config.get("tag")
-    cache = config.get("cache", True)
+    cache = config.get("cache", cache)
     LOG.debug("--> tag=%s, cache=%s", tag, cache)
     # TODO: make this an absolute path
     # TODO: what happen when it's failing?
@@ -253,7 +253,7 @@ def main():
     containers = {}
     try:
         for image in config.get("images", []):
-            image_id = docker_build(client, image, config["images"][image])
+            image_id = docker_build(client, image, config["images"][image], options.cache)
             images[image] = image_id
 
         LOG.info("Creating networks")

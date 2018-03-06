@@ -2,11 +2,9 @@ images:
   lava-server:
     directory: images/lava-server
     tag: meta-lava/lava-server
-    cache: True # TODO: should be False
   lava-dispatcher:
     directory: images/lava-dispatcher
     tag: meta-lava/lava-dispatcher
-    cache: True # TODO: should be False
 networks:
   meta-lava-net:
 containers:
