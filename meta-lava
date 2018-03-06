@@ -54,15 +54,22 @@ class RequestsTransport(xmlrpc.client.Transport):
         return u.close()
 
 
-def docker_build(client, name, config, cache):
+def docker_build(options, client, name, config):
     LOG.info("-> %s", name)
     tag = config.get("tag")
-    cache = config.get("cache", cache)
-    LOG.debug("--> tag=%s, cache=%s", tag, cache)
+    nocache = not config.get("cache", options.cache)
+    buildargs = {}
+    if options.server_git is not None:
+        buildargs["LAVA_SERVER_GIT"] = options.server_git
+    if options.dispatcher_git is not None:
+        buildargs["LAVA_DISPATCHER_GIT"] = options.dispatcher_git
+
+    LOG.debug("--> tag=%s, cache=%s, buildargs=%s", tag, not nocache,
+              str(buildargs))
     # TODO: make this an absolute path
     # TODO: what happen when it's failing?
     image = client.images.build(path=config["directory"], tag=tag,
-                                nocache=not cache, rm=True)
+                                nocache=nocache, rm=True, buildargs=buildargs)
     LOG.debug("--> id=%s", image.id)
     return image.id
 
@@ -228,10 +235,16 @@ def main():
     loggrp.add_argument('--log-file', type=str, default="-",
                         help="Log file, default to stdout")
 
-    parser.add_argument("config", type=argparse.FileType("r"),
-                        help="configuration file")
     parser.add_argument("--no-cache", dest="cache", default=True, action="store_false",
                         help="Do not use docker caching")
+    parser.add_argument("config", type=argparse.FileType("r"),
+                        help="configuration file")
+
+    git_parser = parser.add_argument_group("git trees")
+    git_parser.add_argument("--server-git", default=None,
+                            help="Git repository for lava-server")
+    git_parser.add_argument("--dispatcher-git", default=None,
+                            help="Git repository for lava-dispatcher")
 
     # Parse the command line
     options = parser.parse_args()
@@ -253,7 +266,7 @@ def main():
     containers = {}
     try:
         for image in config.get("images", []):
-            image_id = docker_build(client, image, config["images"][image], options.cache)
+            image_id = docker_build(options, client, image, config["images"][image])
             images[image] = image_id
 
         LOG.info("Creating networks")
