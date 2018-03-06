@@ -1,0 +1,8 @@
+device_type_prefix: arndale
+description: arndale health check
+timeout: 120
+results:
+  lava.validate:
+    result: pass
+  lava.job:
+    result: pass
