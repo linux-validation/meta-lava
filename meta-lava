@@ -127,6 +127,16 @@ def run_test(proxy, counter, path):
     proxy.scheduler.devices.add(hostname, dt,
                                 "lava-slave-01", "admin",
                                 None, True, "GOOD", "")
+    device_dict_file = path.parent / "device.jinja2"
+    if device_dict_file.exists():
+        device_dict = []
+        with device_dict_file.open("r") as f_in:
+            for line in f_in.readlines():
+                line = line.strip("\n")
+                line = line.replace("{{ LAVA_DUMMYSYS_ROOT }}", "/root/DummySys")
+                line = line.replace("{{ LAVA_TESTS_ROOT }}", "/root/tests")
+                device_dict.append(line)
+        proxy.scheduler.devices.set_dictionary(hostname, "\n".join(device_dict))
 
     job = []
     with open(path.parent / "job.yaml", "r") as f_job:
