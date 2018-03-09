@@ -45,7 +45,7 @@
   prompt: "ARNDALE5250 # "
 
 - cmd: wait
-  for: "tftp 0x40007000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/vmlinux)"
+  for: "tftp 0x40007000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/vmlinuz)"
   prompt: "ARNDALE5250 # "
 
 - cmd: print
