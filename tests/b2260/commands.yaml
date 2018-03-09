@@ -1,4 +1,5 @@
 - cmd: print
+  delay: 0.0001
   lines:
   - "Trying ::1..."
   - "Connected to localhost."
@@ -26,6 +27,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
+  delay: 0.001
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
@@ -156,7 +158,7 @@
   - "[    0.000000] Memory policy: Data cache writealloc"
   - "[    0.000000] percpu: Embedded 14 pages/cpu @eeff3000 s26112 r8192 d23040 u57344"
   - "[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 248336"
-  - "[    0.000000] Kernel command line: console=ttyAS1,115200n8 root=/dev/ram0 consoleblank=0 mem=992M@0x40000000 vmalloc=256m clk_ignore_unused earlyprintk ip=::::stiH410::dhcp kmac=dev:eth0,addr:${ethaddr}"
+  - "[    0.000000] Kernel command line: console=ttyAS1,115200n8 root=/dev/ram0 consoleblank=0 mem=992M@0x40000000 vmalloc=256m clk_ignore_unused earlyprintk ip=::::stiH410::dhcp kmac=dev:eth0,addr:$ethaddr"
   - "[    0.000000] PID hash table entries: 4096 (order: 2, 16384 bytes)"
   - "[    0.000000] Dentry cache hash table entries: 131072 (order: 7, 524288 bytes)"
   - "[    0.000000] Inode-cache hash table entries: 65536 (order: 6, 262144 bytes)"
