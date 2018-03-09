@@ -2,7 +2,11 @@ device_type_prefix: arndale
 description: arndale health check
 timeout: 240
 results:
-  lava.validate:
-    result: pass
-  lava.job:
-    result: pass
+  lava.validate: pass
+  lava.job: pass
+  0_smoke-tests.linux-linaro-ubuntu-pwd: pass
+  0_smoke-tests.linux-linaro-ubuntu-uname: pass
+  0_smoke-tests.linux-linaro-ubuntu-vmstat: fail
+  0_smoke-tests.linux-linaro-ubuntu-ifconfig: pass
+  0_smoke-tests.linux-linaro-ubuntu-lscpu: fail
+  0_smoke-tests.linux-linaro-ubuntu-lsb_release: fail

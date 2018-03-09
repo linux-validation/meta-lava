@@ -1,4 +1,5 @@
 - cmd: print
+  delay: 0.0001
   lines:
   - "Trying 10.0.2.3..."
   - "Connected to serial.arndale."
@@ -23,6 +24,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
+  delay: 0.001
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  1  "
