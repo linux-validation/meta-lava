@@ -36,7 +36,6 @@
 
 - cmd: print
   lines:
-  - "dhcp"
   - "Waiting for Ethernet connection... done."
   - "BOOTP broadcast 1"
   - "BOOTP broadcast 2"
