@@ -188,7 +188,7 @@ def run_tests(proxy, config):
     tests_dir = pathlib.Path(".")
     counter = 1
     for d in config["tests"]["directories"]:
-        for p in tests_dir.glob(d + "config.yaml"):
+        for p in sorted(tests_dir.glob(d + "config.yaml")):
             LOG.info("-> %s", p.parent)
             run_test(proxy, counter, p)
             counter += 1
