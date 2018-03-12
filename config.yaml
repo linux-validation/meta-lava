@@ -35,4 +35,5 @@ tests:
     - lava-slave-01
     - lava-slave-02
   directories:
-  - tests/*/
+  - tests/health-checks/*/
+  - tests/LAVA-*/

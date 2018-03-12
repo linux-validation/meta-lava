@@ -134,7 +134,7 @@ def run_test(proxy, counter, path):
             for line in f_in.readlines():
                 line = line.strip("\n")
                 line = line.replace("{{ LAVA_DUMMYSYS_ROOT }}", "/root/DummySys")
-                line = line.replace("{{ LAVA_TESTS_ROOT }}", "/root/tests")
+                line = line.replace("{{ LAVA_TESTS_ROOT }}", str(pathlib.Path("/root") / path.parent))
                 device_dict.append(line)
         proxy.scheduler.devices.set_dictionary(hostname, "\n".join(device_dict))
 
@@ -291,11 +291,11 @@ def main():
     LOG.info("Connecting to docker")
     client = docker.from_env()
 
-    LOG.info("Building images")
     images = {}
     networks = {}
     containers = {}
     try:
+        LOG.info("Building images")
         for image in config.get("images", []):
             image_id = docker_build(options, client, image, config["images"][image])
             images[image] = image_id
