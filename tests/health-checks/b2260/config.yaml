@@ -1,5 +1,5 @@
 device_type_prefix: b2260
-description: b2260 health check
+description: "[health check] b2260"
 timeout: 240
 results:
   lava.validate: pass

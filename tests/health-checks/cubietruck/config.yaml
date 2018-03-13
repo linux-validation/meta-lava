@@ -1,5 +1,5 @@
 device_type_prefix: cubietruck
-description: cubietruck health check
+description: "[health check] cubietruck"
 timeout: 240
 results:
   lava.validate: pass

@@ -37,6 +37,10 @@ cache:
     mustang.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/initrd.img-4.9.0-2-arm64
     mustang.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/modules.tar.gz
     mustang.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/stretch-arm64-nfs.tar.gz
+    odroid-xu3.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
+    odroid-xu3.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
+    odroid-xu3.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
+    odroid-xu3.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/exynos5422-odroidxu3.dtb
     panda.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/vmlinuz
     panda.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/initramfs.cpio.gz
     panda.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
@@ -45,11 +49,23 @@ cache:
     peach-pi.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
     peach-pi.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
     peach-pi.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/exynos5800-peach-pi.dtb
+    qemu.debian-6: http://images.validation.linaro.org/kvm/standard/large-stable-6.img.gz
+    rk3288-veyron-jaq.zimage: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/zImage
+    rk3288-veyron-jaq.ramdisk: https://people.collabora.com/~gtucker/lava/rootfs/rootfs-kernelci-armhf.cpio.xz
+    rk3288-veyron-jaq.modules: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/modules.tar.xz
+    rk3288-veyron-jaq.dtb: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/dtbs/rk3288-veyron-jaq.dtb
+    rpi2-b.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
+    rpi2-b.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
+    rpi2-b.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
+    rpi2-b.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/bcm2836-rpi-2-b.dtb
     rpi3-b-32.uimage: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.bin
     rpi3-b-32.modules: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/modules-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.tgz
     rpi3-b-32.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/rpb-console-image-raspberrypi3-20171109202053-31.rootfs.tar.xz
     rpi3-b-32.dtb: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-bcm2710-rpi-3-b-20171109202053-31.dtb
-    qemu.debian-6: http://images.validation.linaro.org/kvm/standard/large-stable-6.img.gz
+    tegra124.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
+    tegra124.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
+    tegra124.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
+    tegra124.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/tegra124-nyan-big.dtb
 
 networks:
   meta-lava-net:

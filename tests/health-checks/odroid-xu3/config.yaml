@@ -1,0 +1,6 @@
+device_type_prefix: odroid-xu3
+description: "[health check] odroid-xu3"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass

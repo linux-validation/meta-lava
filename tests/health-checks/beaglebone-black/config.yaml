@@ -1,5 +1,5 @@
 device_type_prefix: beaglebone-black
-description: beaglebone-black health check
+description: "[health check] beaglebone-black"
 timeout: 240
 results:
   lava.validate: pass

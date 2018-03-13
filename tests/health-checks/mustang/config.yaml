@@ -1,5 +1,5 @@
 device_type_prefix: mustang
-description: mustang health check
+description: "[health check] mustang"
 timeout: 240
 results:
   lava.validate: pass

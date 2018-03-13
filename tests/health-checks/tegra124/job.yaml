@@ -1,0 +1,37 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+   minutes: 5
+priority: high
+visibility: public
+
+actions:
+  - deploy:
+     timeout:
+       minutes: 2
+     to: tftp
+     kernel:
+         url: {{ tegra124.zimage }}
+         type: image
+     ramdisk:
+         url: {{ tegra124.ramdisk }}
+         compression: gz
+     modules:
+         url: {{ tegra124.modules }}
+         compression: xz
+     dtb:
+         url: {{ tegra124.dtb }}
+     os: oe
+  - boot:
+     timeout:
+       minutes: 2
+     method: u-boot
+     commands: ramdisk
+     type: image
+     prompts:
+       - 'linaro-test'
+       - '/ #'

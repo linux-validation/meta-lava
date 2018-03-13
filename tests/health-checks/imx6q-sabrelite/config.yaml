@@ -1,5 +1,5 @@
 device_type_prefix: imx6q-sabrelite
-description: imx6q-sabrelite health check
+description: "[health check] imx6q-sabrelite"
 timeout: 240
 results:
   lava.validate: pass

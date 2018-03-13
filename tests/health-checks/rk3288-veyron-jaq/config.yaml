@@ -1,0 +1,6 @@
+device_type_prefix: rk3288-veyron-jaq
+description: "[health check] rk3288-veyron-jaq"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass

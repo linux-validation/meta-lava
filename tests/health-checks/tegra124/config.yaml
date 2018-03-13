@@ -1,0 +1,6 @@
+device_type_prefix: tegra124
+description: "[health check] tegra124"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
