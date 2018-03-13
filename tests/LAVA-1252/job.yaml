@@ -18,7 +18,7 @@ actions:
     images:
       rootfs:
         image_arg: -drive format=raw,file={rootfs}
-        url: http://images.validation.linaro.org/kvm/standard/large-stable-6.img.gz
+        url: {{ qemu.debian-6 }}
         compression: gz
     os: debian
     root_partition: 1

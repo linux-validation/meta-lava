@@ -46,7 +46,7 @@
   prompt: "ARNDALE5250 # "
 
 - cmd: wait
-  for: "tftp 0x40007000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/vmlinuz)"
+  for: "tftp 0x40007000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/arndale.vmlinuz)"
   prompt: "ARNDALE5250 # "
 
 - cmd: print
@@ -92,7 +92,7 @@
   - "Bytes transferred = 35069168 (2171cf0 hex)"
 
 - cmd: wait
-  for: "tftp 0x41f00000 (?P<dtb>\\d+/[\\w_-]+/dtb/exynos5250-arndale.dtb)"
+  for: "tftp 0x41f00000 (?P<dtb>\\d+/[\\w_-]+/dtb/arndale.dtb)"
   prompt: "ARNDALE5250 # "
 
 - cmd: print

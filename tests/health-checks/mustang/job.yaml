@@ -12,16 +12,16 @@ visibility: public
 actions:
 - deploy:
     kernel:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/vmlinuz-4.9.0-2-arm64
+      url: {{ mustang.vmlinuz }}
       type: zimage
     ramdisk:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/initrd.img-4.9.0-2-arm64
+      url: {{ mustang.ramdisk }}
       compression: gz
     modules:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/modules.tar.gz
+      url: {{ mustang.modules }}
       compression: gz
     nfsrootfs:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/stretch-arm64-nfs.tar.gz
+      url: {{ mustang.nfsrootfs }}
       sha256sum: be163cf08119f8f1b8cb44fa4bf1b4a6e10873ac92df6872645535751ad92154
       compression: gz
     os: debian

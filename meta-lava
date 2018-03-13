@@ -3,14 +3,19 @@
 import argparse
 import contextlib
 import docker
+import http.server
 import logging
+import netifaces
+import os
 import pathlib
 import requests
-import time
 import shutil
 import signal
+import socketserver
 import subprocess
 import sys
+import threading
+import time
 import xmlrpc.client
 import yaml
 
@@ -25,6 +30,32 @@ LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
 #########
 # Helpers
 #########
+class customHTTPHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        # LOG.debug("[HTTP cache] " + format, *args)
+        pass
+
+
+class HTTPServer(threading.Thread):
+    def __init__(self, ip_addr, port, base_dir):
+        super().__init__()
+        self.ip_addr = ip_addr
+        self.port = port
+        self.base_dir = base_dir
+        self.httpd = None
+
+    def run(self):
+        LOG.debug("-> serving http://%s:%d/%s", self.ip_addr, self.port, self.base_dir)
+        with socketserver.TCPServer((self.ip_addr, self.port), customHTTPHandler) as self.httpd:
+            self.httpd.serve_forever()
+        LOG.info("-> httpd stopped")
+
+    def shutdown(self):
+        if self.httpd is not None:
+            self.httpd.shutdown()
+            self.join()
+
+
 class RequestsTransport(xmlrpc.client.Transport):
 
     def request(self, host, handler, data, verbose=False):
@@ -53,6 +84,21 @@ class RequestsTransport(xmlrpc.client.Transport):
         p.feed(resp.text)
         p.close()
         return u.close()
+
+
+def cache_fetch(options, config):
+    urls = config.get("cache", {}).get("urls", {})
+    cache = pathlib.Path(config.get("cache", {}).get("base", "cache"))
+    cache.mkdir(mode=0o755, exist_ok=True)
+    for key in urls:
+        r = requests.get(urls[key], stream=True)
+        rsc = cache / key
+        if rsc.exists():
+            continue
+        LOG.debug("-> %s: %s", key, urls[key])
+        with (cache / key).open("wb") as f_out:
+            for chunk in r.iter_content(chunk_size=128):
+                f_out.write(chunk)
 
 
 def docker_build(options, client, name, config):
@@ -111,7 +157,7 @@ def docker_run(client, name, config):
         return None
 
 
-def run_test(proxy, counter, path):
+def run_test(proxy, counter, path, substitutions):
     with path.open("r") as f_conf:
         # TODO: handle errors
         config = yaml.load(f_conf)
@@ -144,6 +190,8 @@ def run_test(proxy, counter, path):
             line = line.strip("\n")
             line = line.replace("{{ META_LAVA_DT }}", dt)
             line = line.replace("{{ META_LAVA_DESCRIPTION }}", config["description"])
+            for sub in substitutions:
+                line = line.replace(sub, substitutions[sub])
             job.append(line)
     job_id = proxy.scheduler.jobs.submit("\n".join(job))
     LOG.debug("--> id=%s", job_id)
@@ -183,14 +231,22 @@ def run_test(proxy, counter, path):
     return False
 
 
-def run_tests(proxy, config):
+def run_tests(proxy, config, cache, localhost):
     # TODO: should be absolute
+    # TODO: should be in parallel on more dispatchers (using a Queue and N threads?)
+    # Build the cache replacement
+    substitutions = {}
+    port = config["cache"]["port"]
+    base = config["cache"]["base"]
+    for key in cache:
+        substitutions["{{ %s }}" % key] = "http://%s:%d/%s/%s" % (localhost, port, base, key)
+
     tests_dir = pathlib.Path(".")
     counter = 1
     for d in config["tests"]["directories"]:
         for p in sorted(tests_dir.glob(d + "config.yaml")):
             LOG.info("-> %s", p.parent)
-            run_test(proxy, counter, p)
+            run_test(proxy, counter, p, substitutions)
             counter += 1
 
 
@@ -294,11 +350,19 @@ def main():
     images = {}
     networks = {}
     containers = {}
+    httpd = None
+    cache = {}
+    # Find the local address
+    net_intf = netifaces.gateways()["default"][netifaces.AF_INET][1]
+    localhost = netifaces.ifaddresses(net_intf)[netifaces.AF_INET][0]["addr"]
     try:
         LOG.info("Building images")
         for image in config.get("images", []):
             image_id = docker_build(options, client, image, config["images"][image])
             images[image] = image_id
+
+        LOG.info("Fetching cache")
+        cache = cache_fetch(options, config)
 
         LOG.info("Creating networks")
         for net in config.get("networks"):
@@ -317,8 +381,14 @@ def main():
         if proxy is None:
             return 1
 
-        LOG.info("Runnig tests")
-        run_tests(proxy, config)
+        if config.get("cache") is not None:
+            LOG.info("Starting web cache")
+            httpd = HTTPServer(localhost, config["cache"]["port"], config["cache"]["base"])
+            httpd.start()
+            cache = list(config["cache"]["urls"].keys())
+
+        LOG.info("Running tests")
+        run_tests(proxy, config, cache, localhost)
 
         LOG.info("Waiting for a signal")
         with contextlib.suppress(KeyboardInterrupt):
@@ -329,6 +399,9 @@ def main():
         LOG.exception(exc)
         return 1
     finally:
+        LOG.info("Stopping web cache")
+        httpd.shutdown()
+
         LOG.info("Removing containers:")
         for container in containers:
             LOG.info("-> %s (%s)", container, containers[container])

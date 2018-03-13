@@ -17,21 +17,21 @@ actions:
       minutes: 5
     to: tftp
     kernel:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/vmlinuz
+      url: {{ cubietruck.vmlinuz }}
     ramdisk:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/initramfs.cpio.gz
+      url: {{ cubietruck.ramdisk }}
       compression: gz
       # the bootloader needs a u-boot header on the modified ramdisk
       add-header: u-boot
     modules:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
+      url: {{ cubietruck.modules }}
       compression: gz
     nfsrootfs:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/jessie-armhf-nfs.tar.gz
+      url: {{ cubietruck.nfsrootfs }}
       compression: gz
     os: debian
     dtb:
-      url: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/dtbs/sun7i-a20-cubietruck.dtb
+      url: {{ cubietruck.dtb }}
 - boot:
     method: u-boot
     commands: nfs

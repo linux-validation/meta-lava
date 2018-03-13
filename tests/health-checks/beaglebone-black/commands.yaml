@@ -43,7 +43,7 @@
   prompt: "U-Boot# "
 
 - cmd: wait
-  for: "tftp 0x82000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/vmlinuz)"
+  for: "tftp 0x82000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/bbb.vmlinuz)"
   prompt: "U-Boot# "
 
 - cmd: print
@@ -102,7 +102,7 @@
   - "Bytes transferred = 35009350 (2163346 hex)"
 
 - cmd: wait
-  for: "tftp 0x88000000 (?P<dtb>\\d+/[\\w_-]+/dtb/am335x-boneblack.dtb)"
+  for: "tftp 0x88000000 (?P<dtb>\\d+/[\\w_-]+/dtb/bbb.dtb)"
   prompt: "U-Boot# "
 
 - cmd: print

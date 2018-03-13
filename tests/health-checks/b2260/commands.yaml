@@ -56,7 +56,7 @@
   prompt: "=> "
 
 - cmd: wait
-  for: "tftp 0x60000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/uImage)"
+  for: "tftp 0x60000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/b2260.uimage)"
   prompt: "=> "
 
 - cmd: print
@@ -101,7 +101,7 @@
   - "CACHE: Misaligned operation at range [45000000, 453ee199]"
 
 - cmd: wait
-  for: "tftp 0x47000000 (?P<dtb>\\d+/[\\w_-]+/dtb/stih410-b2260.dtb)"
+  for: "tftp 0x47000000 (?P<dtb>\\d+/[\\w_-]+/dtb/b2260.dtb)"
   prompt: "=> "
 
 - cmd: print

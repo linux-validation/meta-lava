@@ -48,7 +48,7 @@
   prompt: "sun7i# "
 
 - cmd: wait
-  for: "tftp 0x42000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/vmlinuz)"
+  for: "tftp 0x42000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/cubietruck.vmlinuz)"
   prompt: "sun7i# "
 
 - cmd: print
@@ -106,7 +106,7 @@
   - "Bytes transferred = 34995256 (215fc38 hex)"
 
 - cmd: wait
-  for: "tftp 0x43000000 (?P<dtb>\\d+/[\\w_-]+/dtb/sun7i-a20-cubietruck.dtb)"
+  for: "tftp 0x43000000 (?P<dtb>\\d+/[\\w_-]+/dtb/cubietruck.dtb)"
   prompt: "sun7i# "
 
 - cmd: print

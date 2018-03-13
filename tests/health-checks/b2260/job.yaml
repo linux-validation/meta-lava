@@ -15,14 +15,14 @@ actions:
       minutes: 4
     to: tftp
     kernel:
-      url: https://images.validation.linaro.org/builds.96boards.org/snapshots/b2260/linaro/debian/21/uImage
+      url: {{ b2260.uimage }}
       type: uimage
     ramdisk:
-      url: http://images.validation.linaro.org/storage.kernelci.org/images/rootfs/buildroot/armel/rootfs.cpio.gz
+      url: {{ b2260.ramdisk }}
       compression: gz
     os: debian
     dtb:
-      url: https://images.validation.linaro.org/builds.96boards.org/snapshots/b2260/linaro/debian/21/stih410-b2260.dtb
+      url: {{ b2260.dtb }}
 - boot:
     method: u-boot
     commands: ramdisk

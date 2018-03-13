@@ -49,7 +49,7 @@
   prompt: "U-Boot> "
 
 - cmd: wait
-  for: "tftp 0x01000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/uImage-1-4.9.50\\+git0\\+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.bin)"
+  for: "tftp 0x01000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/rpi3-b-32.uimage)"
   prompt: "U-Boot> "
 
 - cmd: print
@@ -80,7 +80,7 @@
   - "Not retrying..."
 
 - cmd: wait
-  for: "tftp 0x03f00000 (?P<dtb>\\d+/[\\w_-]+/dtb/uImage-1-4.9.50\\+git0\\+46e2d4d1bd-r0-bcm2710-rpi-3-b-20171109202053-31.dtb)"
+  for: "tftp 0x03f00000 (?P<dtb>\\d+/[\\w_-]+/dtb/rpi3-b-32.dtb)"
   prompt: "U-Boot> "
 
 - cmd: print
