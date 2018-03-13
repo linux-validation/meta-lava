@@ -29,6 +29,10 @@ cache:
     cubietruck.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
     cubietruck.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/jessie-armhf-nfs.tar.gz
     cubietruck.dtb: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/dtbs/sun7i-a20-cubietruck.dtb
+    imx6q-sabrelite.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
+    imx6q-sabrelite.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
+    imx6q-sabrelite.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
+    imx6q-sabrelite.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/imx6q-sabrelite.dtb
     mustang.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/vmlinuz-4.9.0-2-arm64
     mustang.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/initrd.img-4.9.0-2-arm64
     mustang.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/modules.tar.gz
@@ -37,6 +41,10 @@ cache:
     panda.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/initramfs.cpio.gz
     panda.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
     panda.dtb: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/dtbs/omap4-panda.dtb
+    peach-pi.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
+    peach-pi.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
+    peach-pi.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
+    peach-pi.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/exynos5800-peach-pi.dtb
     rpi3-b-32.uimage: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.bin
     rpi3-b-32.modules: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/modules-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.tgz
     rpi3-b-32.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/rpb-console-image-raspberrypi3-20171109202053-31.rootfs.tar.xz

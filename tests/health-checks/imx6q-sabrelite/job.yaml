@@ -1,0 +1,34 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+   minutes: 5
+priority: high
+visibility: public
+
+actions:
+  - deploy:
+     timeout:
+       minutes: 2
+     to: tftp
+     kernel:
+         url: {{ imx6q-sabrelite.zimage }}
+         type: image
+     ramdisk:
+         url: {{ imx6q-sabrelite.ramdisk }}
+         compression: gz
+     modules:
+         url: {{ imx6q-sabrelite.modules }}
+         compression: xz
+     dtb:
+         url: {{ imx6q-sabrelite.dtb }}
+     os: oe
+  - boot:
+     method: u-boot
+     commands: ramdisk
+     prompts:
+       - 'linaro-test'
+       - '/ #'

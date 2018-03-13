@@ -1,0 +1,35 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+   minutes: 5
+priority: high
+visibility: public
+
+actions:
+  - deploy:
+     timeout:
+       minutes: 2
+     to: tftp
+     kernel:
+         url: {{ peach-pi.zimage }}
+         type: image
+     ramdisk:
+         url: {{ peach-pi.ramdisk }}
+         compression: gz
+     modules:
+         url: {{ peach-pi.modules }}
+         compression: xz
+     dtb:
+         url: {{ peach-pi.dtb }}
+     os: oe
+  - boot:
+     method: u-boot
+     commands: ramdisk
+     type: image
+     prompts:
+       - 'linaro-test'
+       - '/ #'
