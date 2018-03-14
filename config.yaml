@@ -12,6 +12,10 @@ cache:
   base: cache
   port: 8080
   urls:
+    apq8016-sbc.image: http://ironhide.bounceme.net/health-checks/apq8016-sbc/Image
+    apq8016-sbc.ramdisk: http://ironhide.bounceme.net/health-checks/apq8016-sbc/rootfs.cpio.gz
+    apq8016-sbc.modules: http://ironhide.bounceme.net/health-checks/apq8016-sbc/modules.tar.xz
+    apq8016-sbc.dtb: http://ironhide.bounceme.net/health-checks/apq8016-sbc/apq8016-sbc.dtb
     arndale.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/vmlinuz
     arndale.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/initramfs.cpio.gz
     arndale.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
@@ -24,6 +28,18 @@ cache:
     bbb.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
     bbb.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/jessie-armhf-nfs.tar.gz
     bbb.dtb: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/dtbs/am335x-boneblack.dtb
+    bcm2836-rpi-2-b.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
+    bcm2836-rpi-2-b.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
+    bcm2836-rpi-2-b.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
+    bcm2836-rpi-2-b.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/bcm2836-rpi-2-b.dtb
+    bcm2837-rpi-3-b.image: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/Image
+    bcm2837-rpi-3-b.ramdisk: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/rootfs.cpio.gz
+    bcm2837-rpi-3-b.modules: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/modules.tar.xz
+    bcm2837-rpi-3-b.dtb: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/bcm2837-rpi-3-b.dtb
+    bcm2837-rpi-3-b-32.uimage: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.bin
+    bcm2837-rpi-3-b-32.modules: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/modules-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.tgz
+    bcm2837-rpi-3-b-32.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/rpb-console-image-raspberrypi3-20171109202053-31.rootfs.tar.xz
+    bcm2837-rpi-3-b-32.dtb: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-bcm2710-rpi-3-b-20171109202053-31.dtb
     cubietruck.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/vmlinuz
     cubietruck.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/initramfs.cpio.gz
     cubietruck.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
@@ -50,18 +66,14 @@ cache:
     peach-pi.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
     peach-pi.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/exynos5800-peach-pi.dtb
     qemu.debian-6: http://images.validation.linaro.org/kvm/standard/large-stable-6.img.gz
+    r8a7796-m3ulcb.image: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/Image
+    r8a7796-m3ulcb.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/arm64/rootfs.cpio.gz
+    r8a7796-m3ulcb.modules: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/modules.tar.xz
+    r8a7796-m3ulcb.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/dtb/renesas/r8a7796-m3ulcb.dtb
     rk3288-veyron-jaq.zimage: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/zImage
     rk3288-veyron-jaq.ramdisk: https://people.collabora.com/~gtucker/lava/rootfs/rootfs-kernelci-armhf.cpio.xz
     rk3288-veyron-jaq.modules: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/modules.tar.xz
     rk3288-veyron-jaq.dtb: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/dtbs/rk3288-veyron-jaq.dtb
-    rpi2-b.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
-    rpi2-b.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
-    rpi2-b.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
-    rpi2-b.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/bcm2836-rpi-2-b.dtb
-    rpi3-b-32.uimage: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.bin
-    rpi3-b-32.modules: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/modules-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.tgz
-    rpi3-b-32.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/rpb-console-image-raspberrypi3-20171109202053-31.rootfs.tar.xz
-    rpi3-b-32.dtb: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-bcm2710-rpi-3-b-20171109202053-31.dtb
     tegra124.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
     tegra124.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
     tegra124.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz

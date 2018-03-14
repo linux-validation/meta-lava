@@ -21,17 +21,17 @@ actions:
       minutes: 5
     to: tftp
     kernel:
-      url: {{ rpi3-b-32.uimage }}
+      url: {{ bcm2837-rpi-3-b-32.uimage }}
       type: uimage
     modules:
-      url: {{ rpi3-b-32.modules }}
+      url: {{ bcm2837-rpi-3-b-32.modules }}
       compression: gz
     nfsrootfs:
-      url: {{ rpi3-b-32.nfsrootfs }}
+      url: {{ bcm2837-rpi-3-b-32.nfsrootfs }}
       compression: xz
     os: debian
     dtb:
-      url: {{ rpi3-b-32.dtb }}
+      url: {{ bcm2837-rpi-3-b-32.dtb }}
 - boot:
     method: u-boot
     commands: nfs

@@ -14,16 +14,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ rpi2-b.zimage }}
+         url: {{ bcm2836-rpi-2-b.zimage }}
          type: image
      ramdisk:
-         url: {{ rpi2-b.ramdisk }}
+         url: {{ bcm2836-rpi-2-b.ramdisk }}
          compression: gz
      modules:
-         url: {{ rpi2-b.modules }}
+         url: {{ bcm2836-rpi-2-b.modules }}
          compression: xz
      dtb:
-         url: {{ rpi2-b.dtb }}
+         url: {{ bcm2836-rpi-2-b.dtb }}
      os: oe
   - boot:
      method: u-boot

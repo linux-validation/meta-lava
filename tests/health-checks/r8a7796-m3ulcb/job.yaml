@@ -1,0 +1,34 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+   minutes: 5
+priority: high
+visibility: public
+
+actions:
+  - deploy:
+     timeout:
+       minutes: 2
+     to: tftp
+     kernel:
+         url: {{ r8a7796-m3ulcb.image }}
+         type: image
+     ramdisk:
+         url: {{ r8a7796-m3ulcb.ramdisk }}
+         compression: gz
+     modules:
+         url: {{ r8a7796-m3ulcb.modules }}
+         compression: xz
+     dtb:
+         url: {{ r8a7796-m3ulcb.dtb }}
+     os: oe
+  - boot:
+     method: u-boot
+     commands: ramdisk
+     prompts:
+       - 'linaro-test'
+       - '/ #'

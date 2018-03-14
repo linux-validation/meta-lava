@@ -1,0 +1,34 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+   minutes: 5
+priority: high
+visibility: public
+actions:
+  - deploy:
+     timeout:
+       minutes: 2
+     to: tftp
+     kernel:
+         url: {{ apq8016-sbc.image }}
+         type: image
+     ramdisk:
+         url: {{ apq8016-sbc.ramdisk }}
+         compression: gz
+     modules:
+         url: {{ apq8016-sbc.modules }}
+         compression: xz
+     dtb:
+         url: {{ apq8016-sbc.dtb }}
+     os: oe
+  - boot:
+     method: u-boot
+     commands: ramdisk
+     prompts:
+       - 'linaro-test'
+       - 'root@debian:~#'
+       - '/ #'

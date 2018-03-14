@@ -1,5 +1,5 @@
-device_type_prefix: rpi3-b-32
-description: "[health check] rpi3-b-32"
+device_type_prefix: bcm2837-rpi-3-b-32
+description: "[health check] bcm2837-rpi-3-b-32"
 timeout: 240
 results:
   lava.validate: pass

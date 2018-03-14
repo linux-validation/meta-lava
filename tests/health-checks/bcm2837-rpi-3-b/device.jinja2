@@ -1,0 +1,8 @@
+{% extends 'bcm2837-rpi-3-b.jinja2' %}
+{% set exclusive = 'True' %}
+
+{% set connection_command = '{{ LAVA_DUMMYSYS_ROOT }}/lava-board --delay 0 --jitter 0 --command {{ LAVA_TESTS_ROOT }}/commands.yaml --context {{ LAVA_TESTS_ROOT }}/context.yaml' %}
+
+{% set hard_reset_command = '/bin/true reboot' %}
+{% set power_off_command = '/bin/true off' %}
+{% set power_on_command = '/bin/true on' %}

@@ -111,7 +111,7 @@
   prompt: "U-Boot> "
 
 - cmd: wait
-  for: "tftp 0x00000100 (?P<dtb>\\d+/[\\w_-]+/dtb/rpi2-b.dtb)"
+  for: "tftp 0x00000100 (?P<dtb>\\d+/[\\w_-]+/dtb/bcm2836-rpi-2-b.dtb)"
   prompt: "U-Boot> "
 
 - cmd: print

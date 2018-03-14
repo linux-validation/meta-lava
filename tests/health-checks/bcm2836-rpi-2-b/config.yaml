@@ -1,0 +1,6 @@
+device_type_prefix: bcm2836-rpi-2-b
+description: "[health check] bcm2836-rpi-2-b"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass

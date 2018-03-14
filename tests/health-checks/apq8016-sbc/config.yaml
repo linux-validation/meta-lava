@@ -1,0 +1,6 @@
+device_type_prefix: apq8016-sbc
+description: "[health check] apq8016-sbc"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass

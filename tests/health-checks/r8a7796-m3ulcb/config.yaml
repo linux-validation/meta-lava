@@ -1,0 +1,6 @@
+device_type_prefix: r8a7796-m3ulcb
+description: "[health check] r8a7796-m3ulcb"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass

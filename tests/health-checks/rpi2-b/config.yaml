@@ -1,6 +1,0 @@
-device_type_prefix: rpi2-b
-description: "[health check] rpi2-b"
-timeout: 240
-results:
-  lava.validate: pass
-  lava.job: pass
