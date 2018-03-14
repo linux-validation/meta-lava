@@ -34,7 +34,6 @@ RUN wget http://deb.debian.org/debian/pool/main/d/django-tables/python-django-ta
     dpkg -i python-django-tables2_1.14.2-1_all.deb && \
     rm -f python-django-tables2_1.14.2-1_all.deb && \
     wget http://deb.debian.org/debian/pool/main/d/django-tables/python3-django-tables2_1.14.2-1_all.deb && \
-    wget http://deb.debian.org/debian/pool/main/d/django-tables/python3-django-tables2_1.2.0-1_all.deb && \
     dpkg -i python3-django-tables2_1.14.2-1_all.deb && \
     rm -f python-django-tables2_1.14.2-1_all.deb
 
