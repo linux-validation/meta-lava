@@ -1,0 +1,34 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+   minutes: 5
+priority: high
+visibility: public
+actions:
+  - deploy:
+     timeout:
+       minutes: 2
+     to: tftp
+     kernel:
+         url: {{ jetson-tk1.zimage }}
+         type: zimage
+     ramdisk:
+         url: {{ jetson-tk1.ramdisk }}
+         compression: gz
+     modules:
+         url: {{ jetson-tk1.modules }}
+         compression: xz
+     dtb:
+         url: {{ jetson-tk1.dtb }}
+     os: oe
+  - boot:
+     method: u-boot
+     commands: ramdisk
+     prompts:
+       - 'linaro-test'
+       - 'root@debian:~#'
+       - '/ #'

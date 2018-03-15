@@ -378,7 +378,6 @@
   - "[   14.720700] vc4-drm: probe of soc:gpu failed with error -12"
   - "[   14.771591] smsc95xx 1-1.1:1.0 eth0: register 'smsc95xx' at usb-3f980000.usb-1.1, smsc95xx USB 2.0 Ethernet, b8:27:eb:76:98:85"
   - "[   14.771868] usbcore: registered new interface driver smsc95xx"
-  - "[   14.783977] udevd[1289]: error opening ATTR{/sys/devices/platform/soc/3f902000.hdmi/sound/card0/controlC0/../uevent} for writing: No such file or directory"
   - "[   14.808150] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43430-sdio.bin failed with error -2"
   - "done"
   - "Initializing random number generator... done."

@@ -49,6 +49,10 @@ cache:
     imx6q-sabrelite.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
     imx6q-sabrelite.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
     imx6q-sabrelite.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/imx6q-sabrelite.dtb
+    jetson-tk1.zimage: http://ironhide.bounceme.net/health-checks/jetson-tk1/zImage
+    jetson-tk1.ramdisk: http://ironhide.bounceme.net/health-checks/jetson-tk1/rootfs.cpio.gz
+    jetson-tk1.modules: http://ironhide.bounceme.net/health-checks/jetson-tk1/modules.tar.xz
+    jetson-tk1.dtb: http://ironhide.bounceme.net/health-checks/jetson-tk1/tegra124-jetson-tk1.dtb
     mustang.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/vmlinuz-4.9.0-2-arm64
     mustang.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/initrd.img-4.9.0-2-arm64
     mustang.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/modules.tar.gz

@@ -1,0 +1,6 @@
+device_type_prefix: jetson-tk1
+description: "[health check] jetson-tk1"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
