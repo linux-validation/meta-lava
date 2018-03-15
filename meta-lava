@@ -30,30 +30,48 @@ LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
 #########
 # Helpers
 #########
-class customHTTPHandler(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, format, *args):
-        # LOG.debug("[HTTP cache] " + format, *args)
-        pass
-
-
-class HTTPServer(threading.Thread):
+class WebServer(threading.Thread):
     def __init__(self, ip_addr, port, base_dir):
         super().__init__()
         self.ip_addr = ip_addr
         self.port = port
         self.base_dir = base_dir
         self.httpd = None
+        self.histories = {}
 
     def run(self):
+        class customHTTPHandler(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, format, *args):
+                # LOG.debug("[HTTP cache] " + format, *args)
+                pass
+
+            def log_request(selfself, code='-', size='-'):
+                if not selfself.path.startswith("/" + self.base_dir):
+                    self.histories[selfself.path] = selfself.command
+                    LOG.debug("%s", self.histories)
+
         LOG.debug("-> serving http://%s:%d/%s", self.ip_addr, self.port, self.base_dir)
-        with socketserver.TCPServer((self.ip_addr, self.port), customHTTPHandler) as self.httpd:
-            self.httpd.serve_forever()
+        try:
+            with http.server.HTTPServer((self.ip_addr, self.port), customHTTPHandler) as self.httpd:
+                self.httpd.serve_forever()
+        except OSError as exc:
+            LOG.error("Unable to start the web cache: %s", exc)
+            LOG.exception(exc)
         LOG.info("-> httpd stopped")
 
     def shutdown(self):
         if self.httpd is not None:
             self.httpd.shutdown()
             self.join()
+
+    def wait(self, timeout=10):
+        start = time.time()
+        url = "http://%s:%d/%s/" % (self.ip_addr, self.port, self.base_dir)
+        while time.time() - start < timeout:
+            with contextlib.suppress(requests.exceptions.RequestException):
+                if requests.get(url).status_code == 200:
+                    return True
+        return False
 
 
 class RequestsTransport(xmlrpc.client.Transport):
@@ -157,7 +175,7 @@ def docker_run(client, name, config):
         return None
 
 
-def run_test(proxy, counter, path, substitutions):
+def run_test(proxy, httpd, counter, path, substitutions):
     with path.open("r") as f_conf:
         # TODO: handle errors
         config = yaml.load(f_conf)
@@ -225,13 +243,19 @@ def run_test(proxy, counter, path, substitutions):
                     LOG.info("--> %s [PASS]", res_str)
                 else:
                     LOG.error("--> %s [FAIL]", res_str)
+        for name in config.get("callbacks", []):
+            try:
+                del httpd.histories[name]
+                LOG.debug("--> %s [PASS]", name)
+            except KeyError:
+                LOG.error("--> %s [FAIL]", name)
         return True
 
     LOG.error("--> unable to run the test")
     return False
 
 
-def run_tests(proxy, config, cache, localhost):
+def run_tests(proxy, httpd, config, cache, localhost):
     # TODO: should be absolute
     # TODO: should be in parallel on more dispatchers (using a Queue and N threads?)
     # Build the cache replacement
@@ -246,7 +270,7 @@ def run_tests(proxy, config, cache, localhost):
     for d in config["tests"]["directories"]:
         for p in sorted(tests_dir.glob(d + "config.yaml")):
             LOG.info("-> %s", p.parent)
-            run_test(proxy, counter, p, substitutions)
+            run_test(proxy, httpd, counter, p, substitutions)
             counter += 1
 
 
@@ -383,12 +407,16 @@ def main():
 
         if config.get("cache") is not None:
             LOG.info("Starting web cache")
-            httpd = HTTPServer(localhost, config["cache"]["port"], config["cache"]["base"])
+            httpd = WebServer(localhost, config["cache"]["port"], config["cache"]["base"])
             httpd.start()
+            LOG.debug("-> waiting for the cache")
+            if not httpd.wait():
+                LOG.error("Unable to start the web cache")
+                return 1
             cache = list(config["cache"]["urls"].keys())
 
         LOG.info("Running tests")
-        run_tests(proxy, config, cache, localhost)
+        run_tests(proxy, httpd, config, cache, localhost)
 
         LOG.info("Waiting for a signal")
         with contextlib.suppress(KeyboardInterrupt):
