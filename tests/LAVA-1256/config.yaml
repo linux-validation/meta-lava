@@ -1,0 +1,8 @@
+device_type_prefix: qemu
+description: "[LAVA-1256] missing url in deploy"
+timeout: 60
+results:
+  lava.job:
+    result: fail
+    error_type: Job
+    error_msg: "Invalid deploy action: 'url' is missing for 'guest'"
