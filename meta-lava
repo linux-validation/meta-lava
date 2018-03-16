@@ -348,6 +348,8 @@ def main():
 
     parser.add_argument("--no-cache", dest="cache", default=True, action="store_false",
                         help="Do not use docker caching")
+    parser.add_argument("--wait", default=False, action="store_true",
+                        help="Wait for user input when tests has ran")
     parser.add_argument("config", type=argparse.FileType("r"),
                         help="configuration file")
 
@@ -418,10 +420,11 @@ def main():
         LOG.info("Running tests")
         run_tests(proxy, httpd, config, cache, localhost)
 
-        LOG.info("Waiting for a signal")
-        with contextlib.suppress(KeyboardInterrupt):
-            signal.pause()
-            return 0
+        if options.wait:
+            LOG.info("Waiting for a signal")
+            with contextlib.suppress(KeyboardInterrupt):
+                signal.pause()
+        return 0
 
     except Exception as exc:
         LOG.exception(exc)
