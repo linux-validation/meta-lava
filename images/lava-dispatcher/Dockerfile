@@ -18,6 +18,9 @@ RUN apt update
 RUN apt install --no-install-recommends -y nfs-kernel-server tftpd-hpa u-boot-tools
 RUN apt install --no-install-recommends -y -t stretch-backports lava-dispatcher
 
+# Add lava-coordinator configuration
+COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
+
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
     git clone $LAVA_DISPATCHER_GIT /root/lava-dispatcher && \

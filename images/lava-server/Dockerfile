@@ -29,6 +29,10 @@ run a2ensite lava-server && a2enmod proxy_http
 # Copy lava settings
 COPY settings.conf /etc/lava-server/settings.conf
 
+# Install lava-coordinator
+RUN apt install --no-install-recommends -y -t stretch-backports lava-coordinator
+COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
+
 # Install django-tables2 from unstable as it fixes an anoying bug
 RUN wget http://deb.debian.org/debian/pool/main/d/django-tables/python-django-tables2_1.14.2-1_all.deb && \
     dpkg -i python-django-tables2_1.14.2-1_all.deb && \

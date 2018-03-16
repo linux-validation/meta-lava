@@ -39,6 +39,12 @@ LAVA_PUBLISHER_PID=$!
 echo "done"
 echo
 
+echo "Starting lava-coordinator"
+/etc/init.d/lava-coordinator start
+LAVA_COORDINATOR=$!
+echo "done"
+echo
+
 echo "Starting lava-master"
 lava-server manage lava-master&
 LAVA_MASTER_PID=$!
@@ -56,6 +62,20 @@ do
 done
 
 # Stopping services
+if [ $LAVA_LOGS_PID != 0 ]
+then
+  echo "stopping lava-logs"
+  kill $LAVA_LOGS_PID
+  wait $LAVA_LOGS_PID
+fi
+
+if [ $LAVA_COORDINATOR_PID != 0 ]
+then
+  echo "stopping lava-coordinator"
+  kill $LAVA_COORDINATOR_PID
+  wait $LAVA_COORDINATOR_PID
+fi
+
 if [ $LAVA_MASTER_PID != 0 ]
 then
   echo "stopping lava-master"
@@ -68,13 +88,6 @@ then
   echo "stopping lava-publisher"
   kill $LAVA_PUBLISHER_PID
   wait $LAVA_PUBLISHER_PID
-fi
-
-if [ $LAVA_LOGS_PID != 0 ]
-then
-  echo "stopping lava-logs"
-  kill $LAVA_LOGS_PID
-  wait $LAVA_LOGS_PID
 fi
 
 if [ $GUNICORN_PID != 0 ]
