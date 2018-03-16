@@ -46,6 +46,7 @@ RUN chmod 755 /root && \
     rm -rf /usr/lib/python3/dist-packages/lava_scheduler_app && \
     rm -rf /usr/lib/python2.7/dist-packages/lava_server && \
     rm -rf /usr/lib/python3/dist-packages/lava_server && \
+    rm -rf /etc/lava-server/dispatcher-config/device-types && \
     rm -f /usr/bin/lava-server && \
     ln -s /root/lava-server/lava_results_app /usr/lib/python2.7/dist-packages/lava_results_app && \
     ln -s /root/lava-server/lava_results_app /usr/lib/python3/dist-packages/lava_results_app && \
@@ -53,6 +54,7 @@ RUN chmod 755 /root && \
     ln -s /root/lava-server/lava_scheduler_app /usr/lib/python3/dist-packages/lava_scheduler_app && \
     ln -s /root/lava-server/lava_server /usr/lib/python2.7/dist-packages/lava_server && \
     ln -s /root/lava-server/lava_server /usr/lib/python3/dist-packages/lava_server && \
+    ln -s /root/lava-server/lava_scheduler_app/tests/device-types /etc/lava-server/dispatcher-config/device-types && \
     ln -s /root/lava-server/lava_server/manage.py /usr/bin/lava-server && \
     service postgresql start && lava-server manage migrate && service postgresql stop && \
     git clone $LAVA_DISPATCHER_GIT /root/lava-dispatcher && \
