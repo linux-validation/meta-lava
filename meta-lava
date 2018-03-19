@@ -109,12 +109,12 @@ def cache_fetch(options, config):
     cache = pathlib.Path(config.get("cache", {}).get("base", "cache"))
     cache.mkdir(mode=0o755, exist_ok=True)
     for key in urls:
-        r = requests.get(urls[key], stream=True)
         rsc = cache / key
         if rsc.exists():
             continue
         LOG.debug("-> %s: %s", key, urls[key])
         with (cache / key).open("wb") as f_out:
+            r = requests.get(urls[key], stream=True)
             for chunk in r.iter_content(chunk_size=128):
                 f_out.write(chunk)
 
