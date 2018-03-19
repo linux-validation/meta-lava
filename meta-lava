@@ -87,7 +87,9 @@ class RequestsTransport(xmlrpc.client.Transport):
                                      timeout=20)
             response.raise_for_status()
             return self.parse_response(response)
-        except requests.RequestException as e:
+        except xmlrpc.client.Fault:
+            raise
+        except Exception as e:
             if response is None:
                 raise xmlrpc.client.ProtocolError(url, 500, str(e), "")
             else:
