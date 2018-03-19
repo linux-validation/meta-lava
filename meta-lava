@@ -431,7 +431,8 @@ def main():
         return 1
     finally:
         LOG.info("Stopping web cache")
-        httpd.shutdown()
+        if httpd is not None:
+            httpd.shutdown()
 
         LOG.info("Removing containers:")
         for container in containers:
