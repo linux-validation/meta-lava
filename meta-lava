@@ -224,7 +224,10 @@ def run_test(proxy, httpd, counter, path, substitutions):
             try:
                 result = yaml.load(proxy.results.get_testcase_results_yaml(job_id, suite, case))[0]
             except xmlrpc.client.Fault:
-                LOG.error("--> %s [FAIL] (not such result)", res_str)
+                if config["results"][res_str] is None:
+                    LOG.info("--> %s [PASS]", res_str)
+                else:
+                    LOG.error("--> %s [FAIL] (not such result)", res_str)
                 continue
             if isinstance(config["results"][res_str], dict):
                 if result["result"] == config["results"][res_str]["result"]:
