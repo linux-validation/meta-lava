@@ -41,7 +41,6 @@
   prompt: "Start: "
 
 - cmd: print
-  interrupt: True
   lines:
   - "..GNU GRUB  version 2.02~beta2-33.linarojessie.6"
   - "����������������������������������������������������������������������������"
@@ -52,7 +51,8 @@
 
 - cmd: wait
   for: "c"
-  prompt: " "
+  prompt: ""
+  newline: False
 
 - cmd: print
   lines:

@@ -4,10 +4,8 @@ LABEL maintener="Rémi Duraffort <remi.duraffort@linaro.org>"
 
 ARG LAVA_DISPATCHER_GIT=https://git.linaro.org/lava/lava-dispatcher.git
 
-# Install postgresql first
-RUN apt update
-
 # Install some dependencies
+RUN apt update
 RUN apt install --no-install-recommends -y gnupg apt-transport-https git
 
 # Install lava-dispatcher from production repository (http one)
@@ -33,10 +31,10 @@ RUN chmod 755 /root && \
     ln -s /root/lava-dispatcher/lava/dispatcher/lava-run /usr/sbin/lava-run
 
 # Install DummySys
-RUN git clone https://github.com/ivoire/DummySys /root/DummySys
+RUN git clone https://framagit.org/ivoire/DummySys /root/DummySys
 
 # Install tests
 COPY tests /root/tests
 
-# Add the entry point
+# entry point
 ENTRYPOINT ["/usr/bin/lava-slave", "--log-file", "-", "--level", "DEBUG"]
