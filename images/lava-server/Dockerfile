@@ -22,24 +22,21 @@ COPY production-repo.list /etc/apt/sources.list.d/
 COPY production-repo.key.asc /tmp
 RUN apt-key add /tmp/production-repo.key.asc && rm /tmp/production-repo.key.asc
 RUN apt update
-RUN service postgresql start && apt install --no-install-recommends -y -t stretch-backports lava-server lava-server-doc && service postgresql stop
+RUN service postgresql start && \
+    apt install --no-install-recommends -y -t stretch-backports python-django-tables2 python3-django-tables2 && \
+    apt install --no-install-recommends -y -t stretch-backports lava-server lava-server-doc && \
+    service postgresql stop
+
 # Activate the apache2 configuration and module
 run a2dissite 000-default
 run a2ensite lava-server && a2enmod proxy_http
+
 # Copy lava settings
 COPY settings.conf /etc/lava-server/settings.conf
 
 # Install lava-coordinator
 RUN apt install --no-install-recommends -y -t stretch-backports lava-coordinator
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
-
-# Install django-tables2 from unstable as it fixes an anoying bug
-RUN wget http://deb.debian.org/debian/pool/main/d/django-tables/python-django-tables2_1.14.2-1_all.deb && \
-    dpkg -i python-django-tables2_1.14.2-1_all.deb && \
-    rm -f python-django-tables2_1.14.2-1_all.deb && \
-    wget http://deb.debian.org/debian/pool/main/d/django-tables/python3-django-tables2_1.14.2-1_all.deb && \
-    dpkg -i python3-django-tables2_1.14.2-1_all.deb && \
-    rm -f python-django-tables2_1.14.2-1_all.deb
 
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
