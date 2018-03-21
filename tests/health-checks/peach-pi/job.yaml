@@ -15,16 +15,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ peach-pi.zimage }}
+         url: {{ META_LAVA_CACHE }}/peach-pi.zimage
          type: image
      ramdisk:
-         url: {{ peach-pi.ramdisk }}
+         url: {{ META_LAVA_CACHE }}/peach-pi.ramdisk
          compression: gz
      modules:
-         url: {{ peach-pi.modules }}
+         url: {{ META_LAVA_CACHE }}/peach-pi.modules
          compression: xz
      dtb:
-         url: {{ peach-pi.dtb }}
+         url: {{ META_LAVA_CACHE }}/peach-pi.dtb
      os: oe
   - boot:
      method: u-boot

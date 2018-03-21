@@ -18,7 +18,7 @@ actions:
     images:
       rootfs:
         image_arg: -drive format=raw,file={rootfs}
-        url: {{ qemu.debian-6 }}
+        url: {{ META_LAVA_CACHE }}/qemu.debian-6
         compression: gz
       # This is invalid and should be part of the context
       guest:

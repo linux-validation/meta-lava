@@ -17,20 +17,20 @@ actions:
       minutes: 3
     to: tftp
     kernel:
-      url: {{ panda.vmlinuz }}
+      url: {{ META_LAVA_CACHE }}/panda.vmlinuz
       type: zimage
     ramdisk:
-      url: {{ panda.ramdisk }}
+      url: {{ META_LAVA_CACHE }}/panda.ramdisk
       compression: gz
       # the bootloader needs a u-boot header on the modified ramdisk
       add-header: u-boot
     modules:
-      url: {{ panda.modules }}
+      url: {{ META_LAVA_CACHE }}/panda.modules
       compression: gz
     # despite this being a Debian initramfs, it is not a complete Debian rootfs, so use oe compatibility
     os: oe
     dtb:
-      url: {{ panda.dtb }}
+      url: {{ META_LAVA_CACHE }}/panda.dtb
 - boot:
     method: u-boot
     commands: ramdisk

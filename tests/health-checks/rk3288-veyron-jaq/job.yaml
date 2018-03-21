@@ -14,14 +14,14 @@ actions:
         minutes: 2
       to: tftp
       kernel:
-        url: {{ rk3288-veyron-jaq.zimage }}
+        url: {{ META_LAVA_CACHE }}/rk3288-veyron-jaq.zimage
       dtb:
-        url: {{ rk3288-veyron-jaq.dtb }}
+        url: {{ META_LAVA_CACHE }}/rk3288-veyron-jaq.dtb
       modules:
-        url: {{ rk3288-veyron-jaq.modules }}
+        url: {{ META_LAVA_CACHE }}/rk3288-veyron-jaq.modules
         compression: xz
       ramdisk:
-        url: {{ rk3288-veyron-jaq.ramdisk }}
+        url: {{ META_LAVA_CACHE }}/rk3288-veyron-jaq.ramdisk
         compression: xz
       os: oe
   - boot:

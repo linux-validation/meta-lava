@@ -161,13 +161,17 @@ def docker_network(client, net, config):
 
 def docker_run(client, name, config):
     LOG.info("-> %s", name)
-    network = config.get("networks", [None])[0]
     command = config.get("command")
+    network = config.get("networks", [None])[0]
     ports = {k: tuple(config["ports"][k]) for k in config.get("ports", {})}
+    volumes = {}
+    for v in config.get("volumes", {}):
+        volumes[str(pathlib.Path(v).absolute())] = config["volumes"][v]
     LOG.debug("--> ports: %s", ports)
+    LOG.debug("--> volumes: %s", list(volumes.keys()))
     try:
         container = client.containers.run(config["image"], detach=True,
-                                          hostname=name, name=name, ports=ports,
+                                          hostname=name, name=name, ports=ports, volumes=volumes,
                                           network=network, auto_remove=True, command=command)
         LOG.debug("--> id=%s", container.id)
         return container.id
@@ -179,13 +183,13 @@ def docker_run(client, name, config):
 
 def load_configuration(data):
     config = yaml.load(data)
-    with open(config["cache"]["urls"], "r") as f_in:
+    with open(config["cache"]["resources"], "r") as f_in:
         config["cache"]["urls"] = yaml.load(f_in)
 
     return config
 
 
-def run_test(proxy, httpd, counter, path, substitutions):
+def run_test(proxy, counter, path, global_config):
     with path.open("r") as f_conf:
         # TODO: handle errors
         config = yaml.load(f_conf)
@@ -218,8 +222,8 @@ def run_test(proxy, httpd, counter, path, substitutions):
             line = line.strip("\n")
             line = line.replace("{{ META_LAVA_DT }}", dt)
             line = line.replace("{{ META_LAVA_DESCRIPTION }}", config["description"])
-            for sub in substitutions:
-                line = line.replace(sub, substitutions[sub])
+            # line = line.replace("{{ META_LAVA_HTTP }}", http_url)
+            line = line.replace("{{ META_LAVA_CACHE }}", global_config["cache"]["url"])
             job.append(line)
     job_id = proxy.scheduler.jobs.submit("\n".join(job))
     LOG.debug("--> id=%s", job_id)
@@ -268,22 +272,15 @@ def run_test(proxy, httpd, counter, path, substitutions):
     return False
 
 
-def run_tests(proxy, httpd, config, cache, localhost):
+def run_tests(proxy, config, cache):
     # TODO: should be absolute
     # TODO: should be in parallel on more dispatchers (using a Queue and N threads?)
-    # Build the cache replacement
-    substitutions = {}
-    port = config["cache"]["port"]
-    base = config["cache"]["base"]
-    for key in cache:
-        substitutions["{{ %s }}" % key] = "http://%s:%d/%s/%s" % (localhost, port, base, key)
-
     tests_dir = pathlib.Path(".")
     counter = 1
     for d in config["tests"]["directories"]:
         for p in sorted(tests_dir.glob(d + "config.yaml")):
             LOG.info("-> %s", p.parent)
-            run_test(proxy, httpd, counter, p, substitutions)
+            run_test(proxy, counter, p, config)
             counter += 1
 
 
@@ -389,7 +386,6 @@ def main():
     images = {}
     networks = {}
     containers = {}
-    httpd = None
     cache = {}
     # Find the local address
     net_intf = netifaces.gateways()["default"][netifaces.AF_INET][1]
@@ -420,18 +416,8 @@ def main():
         if proxy is None:
             return 1
 
-        if config.get("cache") is not None:
-            LOG.info("Starting web cache")
-            httpd = WebServer(localhost, config["cache"]["port"], config["cache"]["base"])
-            httpd.start()
-            LOG.debug("-> waiting for the cache")
-            if not httpd.wait():
-                LOG.error("Unable to start the web cache")
-                return 1
-            cache = list(config["cache"]["urls"].keys())
-
         LOG.info("Running tests")
-        run_tests(proxy, httpd, config, cache, localhost)
+        run_tests(proxy, config, cache)
 
         if options.wait:
             LOG.info("Waiting for a signal")
@@ -443,10 +429,6 @@ def main():
         LOG.exception(exc)
         return 1
     finally:
-        LOG.info("Stopping web cache")
-        if httpd is not None:
-            httpd.shutdown()
-
         LOG.info("Removing containers:")
         for container in containers:
             LOG.info("-> %s (%s)", container, containers[container])

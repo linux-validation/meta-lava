@@ -15,22 +15,22 @@ actions:
       minutes: 4
     to: tftp
     kernel:
-      url: {{ bbb.vmlinuz }}
+      url: {{ META_LAVA_CACHE }}/bbb.vmlinuz
       type: zimage
     ramdisk:
-      url: {{ bbb.ramdisk }}
+      url: {{ META_LAVA_CACHE }}/bbb.ramdisk
       compression: gz
       # the bootloader needs a u-boot header on the modified ramdisk
       add-header: u-boot
     modules:
-      url: {{ bbb.modules }}
+      url: {{ META_LAVA_CACHE }}/bbb.modules
       compression: gz
     nfsrootfs:
-      url: {{ bbb.nfsrootfs }}
+      url: {{ META_LAVA_CACHE }}/bbb.nfsrootfs
       compression: gz
     os: debian
     dtb:
-      url: {{ bbb.dtb }}
+      url: {{ META_LAVA_CACHE }}/bbb.dtb
 - boot:
     method: u-boot
     commands: nfs

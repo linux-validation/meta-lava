@@ -14,16 +14,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ apq8016-sbc.image }}
+         url: {{ META_LAVA_CACHE }}/apq8016-sbc.image
          type: image
      ramdisk:
-         url: {{ apq8016-sbc.ramdisk }}
+         url: {{ META_LAVA_CACHE }}/apq8016-sbc.ramdisk
          compression: gz
      modules:
-         url: {{ apq8016-sbc.modules }}
+         url: {{ META_LAVA_CACHE }}/apq8016-sbc.modules
          compression: xz
      dtb:
-         url: {{ apq8016-sbc.dtb }}
+         url: {{ META_LAVA_CACHE }}/apq8016-sbc.dtb
      os: oe
   - boot:
      method: u-boot

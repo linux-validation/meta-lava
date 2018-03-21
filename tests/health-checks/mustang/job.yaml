@@ -12,16 +12,16 @@ visibility: public
 actions:
 - deploy:
     kernel:
-      url: {{ mustang.vmlinuz }}
+      url: {{ META_LAVA_CACHE }}/mustang.vmlinuz
       type: zimage
     ramdisk:
-      url: {{ mustang.ramdisk }}
+      url: {{ META_LAVA_CACHE }}/mustang.ramdisk
       compression: gz
     modules:
-      url: {{ mustang.modules }}
+      url: {{ META_LAVA_CACHE }}/mustang.modules
       compression: gz
     nfsrootfs:
-      url: {{ mustang.nfsrootfs }}
+      url: {{ META_LAVA_CACHE }}/mustang.nfsrootfs
       sha256sum: be163cf08119f8f1b8cb44fa4bf1b4a6e10873ac92df6872645535751ad92154
       compression: gz
     os: debian

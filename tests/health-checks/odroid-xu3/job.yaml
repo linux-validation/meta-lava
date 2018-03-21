@@ -14,16 +14,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ odroid-xu3.zimage }}
+         url: {{ META_LAVA_CACHE }}/odroid-xu3.zimage
          type: image
      ramdisk:
-         url: {{ odroid-xu3.ramdisk }}
+         url: {{ META_LAVA_CACHE }}/odroid-xu3.ramdisk
          compression: gz
      modules:
-         url: {{ odroid-xu3.modules }}
+         url: {{ META_LAVA_CACHE }}/odroid-xu3.modules
          compression: xz
      dtb:
-         url: {{ odroid-xu3.dtb }}
+         url: {{ META_LAVA_CACHE }}/odroid-xu3.dtb
      os: oe
   - boot:
      method: u-boot

@@ -14,16 +14,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ jetson-tk1.zimage }}
+         url: {{ META_LAVA_CACHE }}/jetson-tk1.zimage
          type: zimage
      ramdisk:
-         url: {{ jetson-tk1.ramdisk }}
+         url: {{ META_LAVA_CACHE }}/jetson-tk1.ramdisk
          compression: gz
      modules:
-         url: {{ jetson-tk1.modules }}
+         url: {{ META_LAVA_CACHE }}/jetson-tk1.modules
          compression: xz
      dtb:
-         url: {{ jetson-tk1.dtb }}
+         url: {{ META_LAVA_CACHE }}/jetson-tk1.dtb
      os: oe
   - boot:
      method: u-boot

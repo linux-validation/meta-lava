@@ -19,16 +19,16 @@ actions:
       minutes: 2
     to: tftp
     kernel:
-      url: {{ bcm2837-rpi-3-b.image }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b.image
       type: image
     ramdisk:
-      url: {{ bcm2837-rpi-3-b.ramdisk }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b.ramdisk
       compression: gz
     modules:
-      url: {{ bcm2837-rpi-3-b.modules }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b.modules
       compression: xz
     dtb:
-      url: {{ bcm2837-rpi-3-b.dtb }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b.dtb
     os: oe
 - boot:
     timeout:

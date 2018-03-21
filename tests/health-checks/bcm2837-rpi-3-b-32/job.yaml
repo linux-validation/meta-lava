@@ -21,17 +21,17 @@ actions:
       minutes: 5
     to: tftp
     kernel:
-      url: {{ bcm2837-rpi-3-b-32.uimage }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b-32.uimage
       type: uimage
     modules:
-      url: {{ bcm2837-rpi-3-b-32.modules }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b-32.modules
       compression: gz
     nfsrootfs:
-      url: {{ bcm2837-rpi-3-b-32.nfsrootfs }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b-32.nfsrootfs
       compression: xz
     os: debian
     dtb:
-      url: {{ bcm2837-rpi-3-b-32.dtb }}
+      url: {{ META_LAVA_CACHE }}/bcm2837-rpi-3-b-32.dtb
 - boot:
     method: u-boot
     commands: nfs

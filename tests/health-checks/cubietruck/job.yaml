@@ -17,21 +17,21 @@ actions:
       minutes: 5
     to: tftp
     kernel:
-      url: {{ cubietruck.vmlinuz }}
+      url: {{ META_LAVA_CACHE }}/cubietruck.vmlinuz
     ramdisk:
-      url: {{ cubietruck.ramdisk }}
+      url: {{ META_LAVA_CACHE }}/cubietruck.ramdisk
       compression: gz
       # the bootloader needs a u-boot header on the modified ramdisk
       add-header: u-boot
     modules:
-      url: {{ cubietruck.modules }}
+      url: {{ META_LAVA_CACHE }}/cubietruck.modules
       compression: gz
     nfsrootfs:
-      url: {{ cubietruck.nfsrootfs }}
+      url: {{ META_LAVA_CACHE }}/cubietruck.nfsrootfs
       compression: gz
     os: debian
     dtb:
-      url: {{ cubietruck.dtb }}
+      url: {{ META_LAVA_CACHE }}/cubietruck.dtb
 - boot:
     method: u-boot
     commands: nfs

@@ -15,16 +15,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ imx6q-sabrelite.zimage }}
+         url: {{ META_LAVA_CACHE }}/imx6q-sabrelite.zimage
          type: image
      ramdisk:
-         url: {{ imx6q-sabrelite.ramdisk }}
+         url: {{ META_LAVA_CACHE }}/imx6q-sabrelite.ramdisk
          compression: gz
      modules:
-         url: {{ imx6q-sabrelite.modules }}
+         url: {{ META_LAVA_CACHE }}/imx6q-sabrelite.modules
          compression: xz
      dtb:
-         url: {{ imx6q-sabrelite.dtb }}
+         url: {{ META_LAVA_CACHE }}/imx6q-sabrelite.dtb
      os: oe
   - boot:
      method: u-boot

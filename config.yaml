@@ -7,11 +7,14 @@ images:
     tag: meta-lava/lava-dispatcher
     copy:
     - tests
+  cache:
+    directory: images/cache
+    tag: meta-lava/cache
 
 cache:
   base: cache
-  port: 8080
-  urls: resources.yaml
+  url: http://meta-lava-cache
+  resources: resources.yaml
 
 networks:
   meta-lava-net:
@@ -27,11 +30,12 @@ containers:
     networks:
     - meta-lava-net
     command: ["--master", "tcp://lava-master:5556", "--socket-addr", "tcp://lava-master:5555"]
-  lava-slave-02:
-    image: meta-lava/lava-dispatcher
+  meta-lava-cache:
+    image: meta-lava/cache
     networks:
     - meta-lava-net
-    command: ["--master", "tcp://lava-master:5556", "--socket-addr", "tcp://lava-master:5555"]
+    volumes:
+      cache: {"bind": "/root/cache", mode: "ro"}
 
 tests:
   xmlrpc:

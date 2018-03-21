@@ -14,16 +14,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ bcm2836-rpi-2-b.zimage }}
+         url: {{ META_LAVA_CACHE }}/bcm2836-rpi-2-b.zimage
          type: image
      ramdisk:
-         url: {{ bcm2836-rpi-2-b.ramdisk }}
+         url: {{ META_LAVA_CACHE }}/bcm2836-rpi-2-b.ramdisk
          compression: gz
      modules:
-         url: {{ bcm2836-rpi-2-b.modules }}
+         url: {{ META_LAVA_CACHE }}/bcm2836-rpi-2-b.modules
          compression: xz
      dtb:
-         url: {{ bcm2836-rpi-2-b.dtb }}
+         url: {{ META_LAVA_CACHE }}/bcm2836-rpi-2-b.dtb
      os: oe
   - boot:
      method: u-boot

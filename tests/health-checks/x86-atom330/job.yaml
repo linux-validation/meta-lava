@@ -18,12 +18,12 @@ actions:
         minutes: 10
     to: tftp
     kernel:
-        url: {{ x86-atom330.bzimage }}
+        url: {{ META_LAVA_CACHE }}/x86-atom330.bzimage
     ramdisk:
-        url: {{ x86-atom330.ramdisk }}
+        url: {{ META_LAVA_CACHE }}/x86-atom330.ramdisk
         compression: gz
     modules:
-        url: {{ x86-atom330.modules }}
+        url: {{ META_LAVA_CACHE }}/x86-atom330.modules
         compression: xz
     os: oe
 

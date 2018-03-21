@@ -15,14 +15,14 @@ actions:
       minutes: 4
     to: tftp
     kernel:
-      url: {{ b2260.uimage }}
+      url: {{ META_LAVA_CACHE }}/b2260.uimage
       type: uimage
     ramdisk:
-      url: {{ b2260.ramdisk }}
+      url: {{ META_LAVA_CACHE }}/b2260.ramdisk
       compression: gz
     os: debian
     dtb:
-      url: {{ b2260.dtb }}
+      url: {{ META_LAVA_CACHE }}/b2260.dtb
 - boot:
     method: u-boot
     commands: ramdisk

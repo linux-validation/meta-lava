@@ -15,16 +15,16 @@ actions:
        minutes: 2
      to: tftp
      kernel:
-         url: {{ r8a7796-m3ulcb.image }}
+         url: {{ META_LAVA_CACHE }}/r8a7796-m3ulcb.image
          type: image
      ramdisk:
-         url: {{ r8a7796-m3ulcb.ramdisk }}
+         url: {{ META_LAVA_CACHE }}/r8a7796-m3ulcb.ramdisk
          compression: gz
      modules:
-         url: {{ r8a7796-m3ulcb.modules }}
+         url: {{ META_LAVA_CACHE }}/r8a7796-m3ulcb.modules
          compression: xz
      dtb:
-         url: {{ r8a7796-m3ulcb.dtb }}
+         url: {{ META_LAVA_CACHE }}/r8a7796-m3ulcb.dtb
      os: oe
   - boot:
      method: u-boot
