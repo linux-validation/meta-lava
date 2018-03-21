@@ -1,0 +1,36 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+    job:
+        minutes: 10
+    action:
+        minutes: 5
+    connection:
+        minutes: 5
+
+visibility: public
+priority: medium
+
+actions:
+- deploy:
+    timeout:
+        minutes: 10
+    to: tftp
+    kernel:
+        url: {{ x86-atom330.bzimage }}
+    ramdisk:
+        url: {{ x86-atom330.ramdisk }}
+        compression: gz
+    modules:
+        url: {{ x86-atom330.modules }}
+        compression: xz
+    os: oe
+
+- boot:
+    timeout:
+        minutes: 5
+    method: ipxe
+    commands: ramdisk
+    prompts:
+    - '/ #'

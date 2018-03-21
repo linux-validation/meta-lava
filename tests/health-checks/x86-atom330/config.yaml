@@ -1,0 +1,6 @@
+device_type_prefix: x86-atom330
+description: "[health check] x86-atom330"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
