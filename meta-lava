@@ -177,6 +177,14 @@ def docker_run(client, name, config):
         return None
 
 
+def load_configuration(data):
+    config = yaml.load(data)
+    with open(config["cache"]["urls"], "r") as f_in:
+        config["cache"]["urls"] = yaml.load(f_in)
+
+    return config
+
+
 def run_test(proxy, httpd, counter, path, substitutions):
     with path.open("r") as f_conf:
         # TODO: handle errors
@@ -373,7 +381,7 @@ def main():
     LOG.info("[START] meta-lava has started")
 
     # Load configuration
-    config = yaml.load(options.config.read())
+    config = load_configuration(options.config.read())
 
     LOG.info("Connecting to docker")
     client = docker.from_env()
