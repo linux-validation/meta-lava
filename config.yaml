@@ -44,7 +44,6 @@ tests:
     sleep: 2
     workers:
     - lava-slave-01
-    - lava-slave-02
   # TODO: should be per slaves
   directories:
   - tests/health-checks/*/
