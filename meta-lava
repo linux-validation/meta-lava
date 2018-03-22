@@ -207,6 +207,12 @@ def run_test(proxy, counter, path, global_config):
     dt_prefix = config["device_type_prefix"]
     dt = dt_prefix + "-%04d" % counter
     proxy.scheduler.device_types.add(dt, "", True, False, 24, "hours")
+    # Add the device-type template if needed
+    dt_path = path.parent / "device-type.jinja2"
+    if dt_path.exists():
+        with dt_path.open("r") as f_in:
+            proxy.scheduler.device_types.set_template(dt_prefix + ".jinja2", f_in.read())
+    # Add the device dictionary
     proxy.scheduler.device_types.set_template(dt, "{%% extends '%s.jinja2' %%}" % dt_prefix)
     hostname = dt + "-01"
     LOG.debug("--> device %s (%s)", hostname, dt)
