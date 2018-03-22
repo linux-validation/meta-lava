@@ -4,4 +4,5 @@ timeout: 60
 results:
   lava.job:
     result: fail
-    error_type: Configuration
+    metadata.error_type: Configuration
+    metadata.error_msg: Missing device configuration

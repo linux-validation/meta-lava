@@ -189,6 +189,15 @@ def load_configuration(data):
     return config
 
 
+def _str_to_dict(query, data):
+    for q in query.split("."):
+        try:
+            data = data[int(q)]
+        except (KeyError, ValueError):
+            data = data.get(q)
+    return data
+
+
 def run_test(proxy, counter, path, global_config):
     with path.open("r") as f_conf:
         # TODO: handle errors
@@ -239,18 +248,20 @@ def run_test(proxy, counter, path, global_config):
                 result = yaml.load(proxy.results.get_testcase_results_yaml(job_id, suite, case))[0]
             except xmlrpc.client.Fault:
                 if config["results"][res_str] is None:
-                    LOG.info("--> %s [PASS]", res_str)
+                    LOG.info("--> %s [PASS] (missing as expected)", res_str)
                 else:
                     LOG.error("--> %s [FAIL] (not such result)", res_str)
                 continue
             if isinstance(config["results"][res_str], dict):
                 if result["result"] == config["results"][res_str]["result"]:
-                    error_type = config["results"][res_str].get("error_type")
-                    if error_type is not None:
-                        if result["metadata"]["error_type"] == error_type:
-                            LOG.info("--> %s [PASS]", res_str)
-                        else:
-                            LOG.error("--> %s [FAIL] (wrong error_type)", res_str)
+                    failing_keys = []
+                    for key in config["results"][res_str].keys():
+                        if key == "result":
+                            continue
+                        if _str_to_dict(key, result) != config["results"][res_str][key]:
+                            failing_keys.append(key)
+                    if failing_keys:
+                        LOG.error("--> %s [FAIL] (wrong %s)", res_str, ",".join(failing_keys))
                     else:
                         LOG.info("--> %s [PASS]", res_str)
                 else:

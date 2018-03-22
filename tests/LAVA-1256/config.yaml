@@ -4,5 +4,5 @@ timeout: 60
 results:
   lava.job:
     result: fail
-    error_type: Job
-    error_msg: "Invalid deploy action: 'url' is missing for 'guest'"
+    metadata.error_type: Job
+    metadata.error_msg: "Invalid deploy action: 'url' is missing for 'guest'"
