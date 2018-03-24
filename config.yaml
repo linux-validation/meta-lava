@@ -48,3 +48,4 @@ tests:
   directories:
   - tests/health-checks/*/
   - tests/LAVA-*/
+  - tests/auto-login-failure/
