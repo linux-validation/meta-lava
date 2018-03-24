@@ -131,12 +131,6 @@ def docker_build(options, client, name, config):
     if options.dispatcher_git is not None:
         buildargs["LAVA_DISPATCHER_GIT"] = options.dispatcher_git
 
-    docker_path = pathlib.Path(config["directory"])
-    for path in config.get("copy", []):
-        LOG.debug("--> copy '%s' to '%s'", path, config["directory"])
-        shutil.rmtree(docker_path / path, ignore_errors=True)
-        shutil.copytree(path, docker_path / path)
-
     LOG.debug("--> tag=%s, cache=%s, buildargs=%s", tag, not nocache,
               str(buildargs))
     # TODO: make this an absolute path
@@ -144,10 +138,6 @@ def docker_build(options, client, name, config):
     image = client.images.build(path=config["directory"], tag=tag,
                                 nocache=nocache, rm=True, buildargs=buildargs)
     LOG.debug("--> id=%s", image.id)
-
-    for path in config.get("copy", []):
-        LOG.debug("--> removing %s", path)
-        shutil.rmtree(pathlib.Path(config["directory"]) / path, ignore_errors=True)
     return image.id
 
 

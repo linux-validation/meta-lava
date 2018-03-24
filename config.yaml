@@ -5,8 +5,6 @@ images:
   lava-dispatcher:
     directory: images/lava-dispatcher
     tag: meta-lava/lava-dispatcher
-    copy:
-    - tests
   cache:
     directory: images/cache
     tag: meta-lava/cache
@@ -30,6 +28,8 @@ containers:
     networks:
     - meta-lava-net
     command: ["--master", "tcp://lava-master:5556", "--socket-addr", "tcp://lava-master:5555"]
+    volumes:
+      tests: {"bind": "/root/tests", mode: "ro"}
   meta-lava-cache:
     image: meta-lava/cache
     networks:
