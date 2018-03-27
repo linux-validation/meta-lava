@@ -44,6 +44,8 @@ tests:
     sleep: 2
     workers:
     - lava-slave-01
+  webserver:
+    port: 10081
   # TODO: should be per slaves
   directories:
   - tests/health-checks/*/

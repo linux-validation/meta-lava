@@ -40,6 +40,9 @@ class WebServer(threading.Thread):
         self.httpd = None
         self.histories = {}
 
+    def url(self):
+        return "http://%s:%s" % (self.ip_addr, self.port)
+
     def run(self):
         class LoggingHTTPHandler(http.server.BaseHTTPRequestHandler):
             def log_message(this, format, *args):
@@ -47,8 +50,9 @@ class WebServer(threading.Thread):
                 pass
 
             def do_GET(this):
-                query = urllib.parse.parse_qs(urllib.parse.urlparse(this.path).query)
-                self.histories[this.path] = query
+                parsed = urllib.parse.urlparse(this.path)
+                query = urllib.parse.parse_qs(parsed.query)
+                self.histories[parsed.path] = {"method": "GET", "data": query}
                 this.send_response(HTTPStatus.OK)
                 this.end_headers()
 
@@ -56,7 +60,7 @@ class WebServer(threading.Thread):
                 content_length = int(this.headers['Content-Length'])
                 post_data = this.rfile.read(content_length).decode("utf-8")
                 query = urllib.parse.parse_qs(post_data, keep_blank_values=1)
-                self.histories[this.path] = query
+                self.histories[this.path] = {"method": "POST", "data": query}
                 this.send_response(HTTPStatus.OK)
                 this.end_headers()
 
@@ -199,7 +203,8 @@ def _str_to_dict(query, data):
     return data
 
 
-def run_test(proxy, counter, path, global_config):
+def run_test(proxy, counter, path, global_config, httpd):
+    failures = 0
     with path.open("r") as f_conf:
         # TODO: handle errors
         config = yaml.load(f_conf)
@@ -238,7 +243,7 @@ def run_test(proxy, counter, path, global_config):
             line = line.strip("\n")
             line = line.replace("{{ META_LAVA_DT }}", dt)
             line = line.replace("{{ META_LAVA_DESCRIPTION }}", config["description"])
-            # line = line.replace("{{ META_LAVA_HTTP }}", http_url)
+            line = line.replace("{{ META_LAVA_HTTP }}", httpd.url())
             line = line.replace("{{ META_LAVA_CACHE }}", global_config["cache"]["url"])
             job.append(line)
     job_id = proxy.scheduler.jobs.submit("\n".join(job))
@@ -258,6 +263,7 @@ def run_test(proxy, counter, path, global_config):
                     LOG.info("--> %s [PASS] (missing as expected)", res_str)
                 else:
                     LOG.error("--> %s [FAIL] (not such result)", res_str)
+                    failures += 1
                 continue
             if isinstance(config["results"][res_str], dict):
                 if result["result"] == config["results"][res_str]["result"]:
@@ -269,37 +275,49 @@ def run_test(proxy, counter, path, global_config):
                             failing_keys.append(key)
                     if failing_keys:
                         LOG.error("--> %s [FAIL] (wrong %s)", res_str, ",".join(failing_keys))
+                        failures += 1
                     else:
                         LOG.info("--> %s [PASS]", res_str)
                 else:
                     LOG.error("--> %s [FAIL]", res_str)
+                    failures += 1
             else:
                 if result["result"] == config["results"][res_str]:
                     LOG.info("--> %s [PASS]", res_str)
                 else:
                     LOG.error("--> %s [FAIL]", res_str)
-        for name in config.get("callbacks", []):
+                    failures += 1
+        callbacks = config.get("callbacks", {})
+        for url in callbacks:
             try:
-                del httpd.histories[name]
-                LOG.debug("--> %s [PASS]", name)
+                data = httpd.histories[url]
+                del httpd.histories[url]
+                if data == callbacks[url]:
+                    LOG.debug("--> %s [PASS]", url)
+                else:
+                    LOG.error("--> %s [FAIL] (invalid data)", url)
+                    failures += 1
             except KeyError:
-                LOG.error("--> %s [FAIL]", name)
-        return True
+                LOG.error("--> %s [FAIL] (query not found)", url)
+                failures += 1
+        return failures
 
     LOG.error("--> unable to run the test")
-    return False
+    return failures
 
 
-def run_tests(proxy, config, cache):
+def run_tests(proxy, config, cache, httpd):
     # TODO: should be absolute
     # TODO: should be in parallel on more dispatchers (using a Queue and N threads?)
     tests_dir = pathlib.Path(".")
     counter = 1
+    failures = 0
     for d in config["tests"]["directories"]:
         for p in sorted(tests_dir.glob(d + "config.yaml")):
             LOG.info("-> %s", p.parent)
-            run_test(proxy, counter, p, config)
+            failures += run_test(proxy, counter, p, config, httpd)
             counter += 1
+    return failures
 
 
 def setup_logging(options):
@@ -443,13 +461,13 @@ def main():
             return 1
 
         LOG.info("Running tests")
-        run_tests(proxy, config, cache)
+        failures = run_tests(proxy, config, cache, httpd)
 
         if options.wait:
             LOG.info("Waiting for a signal")
             with contextlib.suppress(KeyboardInterrupt):
                 signal.pause()
-        return 0
+        return failures
 
     except Exception as exc:
         LOG.exception(exc)
