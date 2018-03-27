@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import docker
 import http.server
+from http import HTTPStatus
 import logging
 import netifaces
 import os
@@ -16,6 +17,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 import xmlrpc.client
 import yaml
 
@@ -31,31 +33,39 @@ LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
 # Helpers
 #########
 class WebServer(threading.Thread):
-    def __init__(self, ip_addr, port, base_dir):
+    def __init__(self, ip_addr, port):
         super().__init__()
         self.ip_addr = ip_addr
         self.port = port
-        self.base_dir = base_dir
         self.httpd = None
         self.histories = {}
 
     def run(self):
-        class customHTTPHandler(http.server.SimpleHTTPRequestHandler):
-            def log_message(self, format, *args):
-                # LOG.debug("[HTTP cache] " + format, *args)
+        class LoggingHTTPHandler(http.server.BaseHTTPRequestHandler):
+            def log_message(this, format, *args):
+                # LOG.debug("[HTTPd] " + format, *args)
                 pass
 
-            def log_request(selfself, code='-', size='-'):
-                if not selfself.path.startswith("/" + self.base_dir):
-                    self.histories[selfself.path] = selfself.command
-                    LOG.debug("%s", self.histories)
+            def do_GET(this):
+                query = urllib.parse.parse_qs(urllib.parse.urlparse(this.path).query)
+                self.histories[this.path] = query
+                this.send_response(HTTPStatus.OK)
+                this.end_headers()
 
-        LOG.debug("-> serving http://%s:%d/%s", self.ip_addr, self.port, self.base_dir)
+            def do_POST(this):
+                content_length = int(this.headers['Content-Length'])
+                post_data = this.rfile.read(content_length).decode("utf-8")
+                query = urllib.parse.parse_qs(post_data, keep_blank_values=1)
+                self.histories[this.path] = query
+                this.send_response(HTTPStatus.OK)
+                this.end_headers()
+
+        LOG.debug("-> serving http://%s:%d/", self.ip_addr, self.port)
         try:
-            with http.server.HTTPServer((self.ip_addr, self.port), customHTTPHandler) as self.httpd:
+            with http.server.HTTPServer((self.ip_addr, self.port), LoggingHTTPHandler) as self.httpd:
                 self.httpd.serve_forever()
         except OSError as exc:
-            LOG.error("Unable to start the web cache: %s", exc)
+            LOG.error("Unable to start the web server: %s", exc)
             LOG.exception(exc)
         LOG.info("-> httpd stopped")
 
@@ -66,11 +76,12 @@ class WebServer(threading.Thread):
 
     def wait(self, timeout=10):
         start = time.time()
-        url = "http://%s:%d/%s/" % (self.ip_addr, self.port, self.base_dir)
+        url = "http://%s:%d/" % (self.ip_addr, self.port)
         while time.time() - start < timeout:
             with contextlib.suppress(requests.exceptions.RequestException):
                 if requests.get(url).status_code == 200:
                     return True
+                time.sleep(1)
         return False
 
 
@@ -394,6 +405,7 @@ def main():
     networks = {}
     containers = {}
     cache = {}
+    httpd = None
     # Find the local address
     net_intf = netifaces.gateways()["default"][netifaces.AF_INET][1]
     localhost = netifaces.ifaddresses(net_intf)[netifaces.AF_INET][0]["addr"]
@@ -423,6 +435,13 @@ def main():
         if proxy is None:
             return 1
 
+        LOG.info("Starting the web server")
+        httpd = WebServer(localhost, config["tests"]["webserver"]["port"])
+        httpd.start()
+        if not httpd.wait():
+            LOG.error("Unable to start web server")
+            return 1
+
         LOG.info("Running tests")
         run_tests(proxy, config, cache)
 
@@ -450,6 +469,9 @@ def main():
                 client.networks.get(networks[net]).remove()
             except docker.errors.APIError as exc:
                 LOG.error("--> error: %s", str(exc))
+        if httpd is not None:
+            LOG.info("Stopping web server")
+            httpd.shutdown()
 
 
 if __name__ == "__main__":
