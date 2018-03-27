@@ -51,3 +51,4 @@ tests:
   - tests/health-checks/*/
   - tests/LAVA-*/
   - tests/auto-login-failure/
+  - tests/notifications/*/*/
