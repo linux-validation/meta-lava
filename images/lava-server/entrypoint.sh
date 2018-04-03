@@ -17,7 +17,7 @@ echo "done"
 echo
 
 echo "Starting gunicorn"
-gunicorn lava_server.wsgi&
+gunicorn3 lava_server.wsgi&
 GUNICORN_PID=$!
 echo "done"
 echo
