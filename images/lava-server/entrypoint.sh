@@ -16,7 +16,7 @@ echo "Starting postgresql"
 echo "done"
 echo
 
-echo "Starting gunicorn"
+echo "Starting gunicorn3"
 gunicorn3 lava_server.wsgi&
 GUNICORN_PID=$!
 echo "done"
@@ -41,7 +41,6 @@ echo
 
 echo "Starting lava-coordinator"
 /etc/init.d/lava-coordinator start
-LAVA_COORDINATOR=$!
 echo "done"
 echo
 
@@ -67,13 +66,6 @@ then
   echo "stopping lava-logs"
   kill $LAVA_LOGS_PID
   wait $LAVA_LOGS_PID
-fi
-
-if [ $LAVA_COORDINATOR_PID != 0 ]
-then
-  echo "stopping lava-coordinator"
-  kill $LAVA_COORDINATOR_PID
-  wait $LAVA_COORDINATOR_PID
 fi
 
 if [ $LAVA_MASTER_PID != 0 ]
