@@ -224,7 +224,7 @@ def run_test(proxy, counter, path, global_config, httpd):
     LOG.debug("--> device %s (%s)", hostname, dt)
     # TODO: slave should be set automatically
     proxy.scheduler.devices.add(hostname, dt,
-                                "lava-slave-01", "admin",
+                                "meta-lava-slave-01", "admin",
                                 None, True, "GOOD", "")
     device_dict_file = path.parent / "device.jinja2"
     if device_dict_file.exists():

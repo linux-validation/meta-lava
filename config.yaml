@@ -17,17 +17,17 @@ cache:
 networks:
   meta-lava-net:
 containers:
-  lava-master:
+  meta-lava-master:
     image: meta-lava/lava-server
     networks:
     - meta-lava-net
     ports:
       80/tcp: [localhost, 10080]
-  lava-slave-01:
+  meta-lava-slave-01:
     image: meta-lava/lava-dispatcher
     networks:
     - meta-lava-net
-    command: ["--master", "tcp://lava-master:5556", "--socket-addr", "tcp://lava-master:5555"]
+    command: ["--master", "tcp://meta-lava-master:5556", "--socket-addr", "tcp://meta-lava-master:5555"]
     volumes:
       tests: {"bind": "/root/tests", mode: "ro"}
   meta-lava-cache:
@@ -43,7 +43,7 @@ tests:
     retries: 5
     sleep: 2
     workers:
-    - lava-slave-01
+    - meta-lava-slave-01
   webserver:
     port: 10081
   # TODO: should be per slaves
