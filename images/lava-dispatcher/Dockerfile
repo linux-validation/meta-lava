@@ -34,4 +34,5 @@ RUN chmod 755 /root && \
 RUN git clone https://framagit.org/ivoire/DummySys /root/DummySys
 
 # entry point
-ENTRYPOINT ["/usr/bin/lava-slave", "--log-file", "-", "--level", "DEBUG"]
+COPY entrypoint.sh /root/
+ENTRYPOINT ["/root/entrypoint.sh"]

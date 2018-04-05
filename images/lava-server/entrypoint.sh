@@ -16,6 +16,17 @@ echo "Starting postgresql"
 echo "done"
 echo
 
+echo "Upgrading to latest version"
+cd /root/lava-server
+git pull
+cd -
+cd /root/lava-dispatcher
+git pull
+cd -
+lava-server manage migrate
+echo "done"
+echo
+
 echo "Starting gunicorn3"
 gunicorn3 lava_server.wsgi&
 GUNICORN_PID=$!
