@@ -3,7 +3,10 @@ description: "[LAVA-1257] broken signal received"
 timeout: 240
 results:
   lava.validate: pass
-  lava.job: pass
+  lava.job:
+    result: fail
+    metadata.error_type: Test
+    metadata.error_msg: Invalid TESTCASE signal
   0_smoke-tests.linux-linaro-ubuntu-pwd:
   0_smoke-tests.linux-linaro-ubuntu-uname:
   0_smoke-tests.linux-linaro-ubuntu-vmstat:
