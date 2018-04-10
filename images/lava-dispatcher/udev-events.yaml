@@ -1,0 +1,2 @@
+# juno health check
+- {'ACTION': 'add', 'SUBSYSTEM': 'usb', 'DEVTYPE': 'partition', 'ID_FS_LABEL': 'SJUNO01'}

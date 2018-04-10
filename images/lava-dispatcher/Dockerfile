@@ -6,7 +6,7 @@ ARG LAVA_DISPATCHER_GIT=https://git.linaro.org/lava/lava-dispatcher.git
 
 # Install some dependencies
 RUN apt update
-RUN apt install --no-install-recommends -y gnupg apt-transport-https git
+RUN apt install --no-install-recommends -y gnupg apt-transport-https git patch
 
 # Install lava-dispatcher from production repository (http one)
 COPY production-repo.list /etc/apt/sources.list.d/
@@ -15,6 +15,11 @@ RUN apt-key add /tmp/production-repo.key.asc && rm /tmp/production-repo.key.asc
 RUN apt update
 RUN apt install --no-install-recommends -y nfs-kernel-server tftpd-hpa unzip u-boot-tools
 RUN apt install --no-install-recommends -y -t stretch-backports lava-dispatcher
+
+# Patch pyudev monitor to always return the expected events
+COPY patches/0001-pyudev-monitor.patch /tmp/0001-pyudev-monitor.patch
+RUN patch -p0 < /tmp/0001-pyudev-monitor.patch
+COPY udev-events.yaml /root/udev-events.yaml
 
 # Add lava-coordinator configuration
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
