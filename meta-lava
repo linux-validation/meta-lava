@@ -25,13 +25,9 @@ import http.server
 from http import HTTPStatus
 import logging
 import netifaces
-import os
 import pathlib
 import requests
-import shutil
 import signal
-import socketserver
-import subprocess
 import sys
 import threading
 import time
@@ -139,7 +135,7 @@ class RequestsTransport(xmlrpc.client.Transport):
         return u.close()
 
 
-def cache_fetch(options, config):
+def cache_fetch(_, config):
     urls = config.get("cache", {}).get("urls", {})
     cache = pathlib.Path(config.get("cache", {}).get("base", "cache"))
     cache.mkdir(mode=0o755, exist_ok=True)
@@ -174,7 +170,7 @@ def docker_build(options, client, name, config):
     return image.id
 
 
-def docker_network(client, net, config):
+def docker_network(client, net, _):
     LOG.info("-> %s", net)
     # TODO: what happen when it's failing?
     network = client.networks.create(net, driver="bridge")
@@ -324,7 +320,7 @@ def run_test(proxy, counter, path, global_config, httpd):
     return failures
 
 
-def run_tests(proxy, config, cache, httpd):
+def run_tests(proxy, config, httpd):
     # TODO: should be absolute
     # TODO: should be in parallel on more dispatchers (using a Queue and N threads?)
     tests_dir = pathlib.Path(".")
@@ -440,7 +436,6 @@ def main():
     images = {}
     networks = {}
     containers = {}
-    cache = {}
     httpd = None
     # Find the local address
     net_intf = netifaces.gateways()["default"][netifaces.AF_INET][1]
@@ -452,7 +447,7 @@ def main():
             images[image] = image_id
 
         LOG.info("Fetching cache")
-        cache = cache_fetch(options, config)
+        cache_fetch(options, config)
 
         LOG.info("Creating networks")
         for net in config.get("networks"):
@@ -479,7 +474,7 @@ def main():
             return 1
 
         LOG.info("Running tests")
-        failures = run_tests(proxy, config, cache, httpd)
+        failures = run_tests(proxy, config, httpd)
 
         if options.wait:
             LOG.info("Waiting for a signal")
