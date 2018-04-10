@@ -27,7 +27,10 @@ containers:
     image: meta-lava/lava-dispatcher
     networks:
     - meta-lava-net
-    command: ["--master", "tcp://meta-lava-master:5556", "--socket-addr", "tcp://meta-lava-master:5555"]
+    command: ["python3", "/usr/bin/lava-slave",
+              "--log-file", "-", "--level", "DEBUG",
+              "--master", "tcp://meta-lava-master:5556",
+              "--socket-addr", "tcp://meta-lava-master:5555"]
     volumes:
       tests: {"bind": "/root/tests", mode: "ro"}
   meta-lava-cache:

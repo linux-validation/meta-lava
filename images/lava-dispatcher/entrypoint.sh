@@ -10,5 +10,5 @@ cd -
 echo "done"
 echo
 
-echo "Starting lava-slave"
-exec /usr/bin/lava-slave --log-file - --level DEBUG $@
+echo "Starting command"
+exec "$@"
