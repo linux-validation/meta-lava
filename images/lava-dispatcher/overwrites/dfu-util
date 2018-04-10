@@ -1,0 +1,193 @@
+#!/usr/bin/python3
+
+import argparse
+import sys
+
+
+OUTPUTS = [{"serial": "AE6642EK61804EZ",
+            "device": "8087:0aba",
+            "alt": "x86_app",
+            "output": """dfu-util 0.8
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2014 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to dfu-util@lists.gnumonks.org
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 8087:0aba
+Run-time device DFU version 0011
+Claiming USB DFU Interface...
+Setting Alternate Setting #2 ...
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 0011
+Device returned transfer size 2048
+Copying data from PC to DFU device
+
+Download	[                         ]   0%            0 bytes
+Download	[=                        ]   4%         2048 bytes
+Download	[==                       ]   9%         4096 bytes
+Download	[===                      ]  13%         6144 bytes
+Download	[====                     ]  18%         8192 bytes
+Download	[=====                    ]  22%        10240 bytes
+Download	[======                   ]  27%        12288 bytes
+Download	[========                 ]  32%        14336 bytes
+Download	[=========                ]  36%        16384 bytes
+Download	[==========               ]  41%        18432 bytes
+Download	[===========              ]  45%        20480 bytes
+Download	[============             ]  50%        22528 bytes
+Download	[=============            ]  54%        24576 bytes
+Download	[==============           ]  59%        26624 bytes
+Download	[================         ]  64%        28672 bytes
+Download	[=================        ]  68%        30720 bytes
+Download	[==================       ]  73%        32768 bytes
+Download	[===================      ]  77%        34816 bytes
+Download	[====================     ]  82%        36864 bytes
+Download	[=====================    ]  87%        38912 bytes
+Download	[======================   ]  91%        40960 bytes
+Download	[======================== ]  96%        42648 bytes
+Download	[=========================] 100%        42648 bytes
+Download done.
+state(2) = dfuIDLE, status(0) = No error condition is present
+Done!"""},
+           {"serial": "AE6642EK61804EZ",
+            "device": "8087:0aba",
+            "alt": "sensor_core",
+            "output": """dfu-util 0.8
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2014 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to dfu-util@lists.gnumonks.org
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 8087:0aba
+Run-time device DFU version 0011
+Claiming USB DFU Interface...
+Setting Alternate Setting #7 ...
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 0011
+Device returned transfer size 2048
+Copying data from PC to DFU device
+
+Download	[                         ]   0%            0 bytes
+Download	[=                        ]   5%         2048 bytes
+Download	[==                       ]  11%         4096 bytes
+Download	[====                     ]  17%         6144 bytes
+Download	[=====                    ]  23%         8192 bytes
+Download	[=======                  ]  29%        10240 bytes
+Download	[========                 ]  35%        12288 bytes
+Download	[==========               ]  41%        14336 bytes
+Download	[===========              ]  47%        16384 bytes
+Download	[=============            ]  53%        18432 bytes
+Download	[==============           ]  59%        20480 bytes
+Download	[================         ]  65%        22528 bytes
+Download	[=================        ]  71%        24576 bytes
+Download	[===================      ]  77%        26624 bytes
+Download	[====================     ]  83%        28672 bytes
+Download	[======================   ]  89%        30720 bytes
+Download	[=======================  ]  95%        32380 bytes
+Download	[=========================] 100%        32380 bytes
+Download done.
+state(2) = dfuIDLE, status(0) = No error condition is present
+Done!"""},
+           {"serial": "AE6642EK61804EZ",
+            "device": "8087:0aba",
+            "alt": "ble_core",
+            "output": """dfu-util 0.8
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2014 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to dfu-util@lists.gnumonks.org
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 8087:0aba
+Run-time device DFU version 0011
+Claiming USB DFU Interface...
+Setting Alternate Setting #8 ...
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 0011
+Device returned transfer size 2048
+Copying data from PC to DFU device
+
+Download	[                         ]   0%            0 bytes
+Download	[                         ]   2%         4096 bytes
+Download	[=                        ]   4%         6144 bytes
+Download	[==                       ]   8%        12288 bytes
+Download	[===                      ]  12%        18432 bytes
+Download	[===                      ]  14%        20480 bytes
+Download	[====                     ]  17%        24576 bytes
+Download	[====                     ]  19%        28672 bytes
+Download	[=====                    ]  21%        30720 bytes
+Download	[======                   ]  24%        34816 bytes
+Download	[======                   ]  27%        38912 bytes
+Download	[=======                  ]  28%        40960 bytes
+Download	[========                 ]  32%        47104 bytes
+Download	[=========                ]  37%        53248 bytes
+Download	[=========                ]  38%        55296 bytes
+Download	[==========               ]  41%        59392 bytes
+Download	[===========              ]  44%        63488 bytes
+Download	[============             ]  48%        69632 bytes
+Download	[============             ]  49%        71680 bytes
+Download	[=============            ]  52%        75776 bytes
+Download	[=============            ]  55%        79872 bytes
+Download	[==============           ]  57%        81920 bytes
+Download	[===============          ]  61%        88064 bytes
+Download	[===============          ]  62%        90112 bytes
+Download	[================         ]  64%        92160 bytes
+Download	[=================        ]  68%        98304 bytes
+Download	[==================       ]  72%       104448 bytes
+Download	[==================       ]  74%       106496 bytes
+Download	[===================      ]  76%       110592 bytes
+Download	[===================      ]  79%       114688 bytes
+Download	[====================     ]  81%       116736 bytes
+Download	[=====================    ]  84%       120832 bytes
+Download	[=====================    ]  85%       122880 bytes
+Download	[======================   ]  88%       126976 bytes
+Download	[======================   ]  91%       131072 bytes
+Download	[=======================  ]  92%       133120 bytes
+Download	[======================== ]  96%       139264 bytes
+Download	[======================== ]  98%       141312 bytes
+Download	[=========================] 100%       141636 bytes
+Download done.
+state(2) = dfuIDLE, status(0) = No error condition is present
+Done!"""},
+]
+
+
+def outputs(serial, device, alt):
+    for out in OUTPUTS:
+        if out["serial"] == serial:
+            if out["device"] == device:
+                if out["alt"] == alt:
+                    return out["output"]
+    return ""
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--serial", type=str, required=True)
+    parser.add_argument("--device", type=str, required=True)
+    parser.add_argument("--alt", type=str, required=True)
+    parser.add_argument("--download", type=str, required=True)
+    parser.add_argument("--reset", default=False, action="store_true")
+    options = parser.parse_args()
+
+    print(outputs(options.serial, options.device, options.alt))
+
+    if options.reset:
+        print("dfu-util: can't detach\nResetting USB to switch back to runtime mode")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

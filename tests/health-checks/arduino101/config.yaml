@@ -1,0 +1,12 @@
+device_type_prefix: arduino101
+description: "[health check] arduino101"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
+  simple-service.kernel_service_request_overhead: pass
+  simple-service.signal_semaphore: pass
+  simple-service.signal_to_waiting_high_pri_task: pass
+  simple-service.average_lock_and_unlock_mutex: pass
+  simple-service.average_alloc_and_dealloc_memory_page: pass
+  simple-service.average_alloc_and_dealloc_memory_pool_block: pass

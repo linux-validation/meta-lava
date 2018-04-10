@@ -2,6 +2,11 @@ apq8016-sbc.image: http://ironhide.bounceme.net/health-checks/apq8016-sbc/Image
 apq8016-sbc.ramdisk: http://ironhide.bounceme.net/health-checks/apq8016-sbc/rootfs.cpio.gz
 apq8016-sbc.modules: http://ironhide.bounceme.net/health-checks/apq8016-sbc/modules.tar.xz
 apq8016-sbc.dtb: http://ironhide.bounceme.net/health-checks/apq8016-sbc/apq8016-sbc.dtb
+
+arduino101.app: http://images.validation.linaro.org/functional-test-images/zephyr/arduino_101/app_kernel-zephyr.bin
+arduino101.sensor_core: http://images.validation.linaro.org/functional-test-images/zephyr/arduino_101/sensor_core-arc.bin
+arduino101.ble_core: http://images.validation.linaro.org/functional-test-images/zephyr/arduino_101/ble_core-image.bin
+
 arndale.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/vmlinuz
 arndale.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/initramfs.cpio.gz
 arndale.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz

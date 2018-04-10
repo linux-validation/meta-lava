@@ -1,0 +1,45 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 6
+  action:
+    minutes: 5
+  actions:
+    lava-test-monitor:
+      seconds: 300
+    wait-usb-device:
+      seconds: 20
+    flash-dfu:
+      seconds: 60
+  connections:
+    lava-test-monitor:
+      seconds: 300
+priority: medium
+visibility: public
+actions:
+- deploy:
+    timeout:
+      minutes: 3
+    to: tmpfs
+    images:
+        app:
+          image_arg: --alt x86_app --download {app}
+          url: {{ META_LAVA_CACHE }}/arduino101.app
+        sensor_core:
+          image_arg: --alt sensor_core --download {sensor_core}
+          url: {{ META_LAVA_CACHE }}/arduino101.sensor_core
+        ble_core:
+          image_arg: --alt ble_core --download {ble_core}
+          url: {{ META_LAVA_CACHE }}/arduino101.ble_core
+- boot:
+    method: dfu
+    timeout:
+      minutes: 10
+- test:
+    monitors:
+    - name: simple-service
+      start: S I M P L E   S E R V I C E    M E A S U R E M E N T S
+      end: M A I L B O X   M E A S U R E M E N T S
+      pattern: '\| (?P<test_case_id>[a-z ]+) +\| +(?P<measurement>\d+)\|' 

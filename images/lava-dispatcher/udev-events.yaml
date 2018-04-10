@@ -1,2 +1,2 @@
-# juno health check
-- {'ACTION': 'add', 'SUBSYSTEM': 'usb', 'DEVTYPE': 'partition', 'ID_FS_LABEL': 'SJUNO01'}
+# arduino101 health check
+- {'ACTION': 'add',  'SUBSYSTEM': 'usb', 'DEVTYPE': 'usb_device', 'ID_VENDOR_ID': '8087', 'ID_MODEL_ID': '0aba', 'ID_SERIAL_SHORT': 'AE6642EK61804EZ'}
