@@ -46,7 +46,7 @@ mustang.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/compon
 mustang.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/initrd.img-4.9.0-2-arm64
 mustang.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/modules.tar.gz
 mustang.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/stretch-arm64-nfs.tar.gz
-nucleo-64.zephyr: http://images.validation.linaro.org/snapshots.linaro.org/components/kernel/zephyr/master/zephyr/nucleo_l476rg/latest/tests/kernel/common/test/zephyr.bin
+nucleo-l476rg.zephyr: http://images.validation.linaro.org/snapshots.linaro.org/components/kernel/zephyr/master/zephyr/nucleo_l476rg/latest/tests/kernel/common/test/zephyr.bin
 odroid-xu3.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
 odroid-xu3.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
 odroid-xu3.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz

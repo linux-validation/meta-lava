@@ -15,7 +15,7 @@ actions:
     to: tmpfs
     images:
         zephyr:
-          url: {{ META_LAVA_CACHE }}/nucleo-64.zephyr
+          url: {{ META_LAVA_CACHE }}/nucleo-l476gr.zephyr
 - boot:
     method: cmsis-dap
     timeout:
