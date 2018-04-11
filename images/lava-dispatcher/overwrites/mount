@@ -1,8 +1,11 @@
-#!/bin/sh
-echo "Dummy mount '$1' '$2'"
+#!/bin/bash
+from="${@: -2}"
+to="${@: -1}"
 
-if [ ! -d "$2" ]; then
-  echo "mount point '$2' does not exist."
+echo "Dummy mount '$from' '$to'"
+
+if [ ! -d "$to" ]; then
+  echo "mount point '$to' does not exist."
   exit 1
 fi
 

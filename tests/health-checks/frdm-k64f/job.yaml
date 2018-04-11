@@ -1,0 +1,35 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 6
+  action:
+    minutes: 3
+  actions:
+    wait-usb-device:
+      seconds: 40
+
+priority: medium
+visibility: public
+actions:
+- deploy:
+    timeout:
+      minutes: 3
+    to: tmpfs
+    images:
+        zephyr:
+          url: {{ META_LAVA_CACHE }}/frdm-k64f.zephyr
+- boot:
+    method: cmsis-dap
+    timeout:
+      minutes: 10
+- test:
+    monitors:
+    - name: tests
+      start: Nanokernel Latency Benchmark
+      end: PROJECT EXECUTION SUCCESSFUL
+      pattern: '(?P<test_case_id>\d+ *- [^-]+) (?P<measurement>\d+) tcs = [0-9]+ nsec'
+      fixupdict:
+        PASS: pass
+        FAIL: fail

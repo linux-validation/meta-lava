@@ -4,7 +4,7 @@ echo "Dummy umount '$1'"
 
 if [ ! -d "$1" ]; then
   echo "Directory $1 not found"
-  exit 1
+  exit 0
 fi
 
 exec rm -rf $1

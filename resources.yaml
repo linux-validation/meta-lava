@@ -32,6 +32,7 @@ cubietruck.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/com
 cubietruck.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/modules.tar.gz
 cubietruck.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/jessie-armhf-nfs.tar.gz
 cubietruck.dtb: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/jessie/armhf/4/dtbs/sun7i-a20-cubietruck.dtb
+frdm-k64f.zephyr: http://images.validation.linaro.org/functional-test-images/frdm-k64f/latency_measure/zephyr.bin
 imx6q-sabrelite.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
 imx6q-sabrelite.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
 imx6q-sabrelite.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
