@@ -1,0 +1,11 @@
+device_type_prefix: frdm-kw41z
+description: "[health check] frdm-kw41z"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
+  tests.limits_test: pass
+  tests.stdbool_test: pass
+  tests.stddef_test: pass
+  tests.stdint_test: pass
+  tests.string_test: pass

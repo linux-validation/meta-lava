@@ -1,0 +1,17 @@
+device_type_prefix: nucleo-64
+description: "[health check] nucleo-64"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
+  tests.byteorder_test_memcpy_swap: pass
+  tests.byteorder_test_mem_swap: pass
+  tests.atomic_test: pass
+  tests.printk_test: pass
+  tests.ring_buffer_test: pass
+  tests.slist_test: pass
+  tests.dlist_test: pass
+  tests.rand32_test: pass
+  tests.intmath_test: pass
+  tests.timeout_order_test: pass
+  tests.clock_test: pass
