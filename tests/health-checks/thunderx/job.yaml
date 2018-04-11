@@ -1,0 +1,48 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 90
+  action:
+   minutes: 60
+priority: medium
+visibility: public
+
+actions:
+  - deploy:
+      timeout:
+        minutes: 10
+      to: tftp
+      kernel:
+          url: {{ META_LAVA_CACHE }}/thunderx.vmlinuz
+          type: zimage
+      dtb:
+          url: {{ META_LAVA_CACHE }}/thunderx.dtb
+      modules:
+          url: {{ META_LAVA_CACHE }}/thunderx.modules
+          compression: gz
+      ramdisk:
+          url: {{ META_LAVA_CACHE }}/thunderx.ramdisk
+          compression: gz
+      os: oe
+  - boot:
+      timeout:
+        minutes: 15
+      method: grub
+      commands: ramdisk
+      parameters:
+        shutdown-message: "reboot: Restarting system"
+      prompts:
+        - '\(initramfs\)'
+        - 'linaro-test'
+        - 'root@linaro-developer:'
+  - test:
+      failure_retry: 3
+      timeout:
+        minutes: 5
+      definitions:
+        - repository: http://git.linaro.org/lava-team/lava-functional-tests.git
+          from: git
+          path: lava-test-shell/smoke-tests-basic.yaml
+          name: smoke-tests

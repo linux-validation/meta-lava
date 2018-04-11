@@ -72,6 +72,10 @@ tegra124.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/ar
 tegra124.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
 tegra124.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
 tegra124.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/tegra124-nyan-big.dtb
+thunderx.vmlinuz: http://images.validation.linaro.org/thunderx/vmlinuz-4.12.0-rc4-arm64
+thunderx.dtb: http://images.validation.linaro.org/thunderx/thunder-88xx.dtb
+thunderx.modules: http://images.validation.linaro.org/thunderx/modules-4.12.rc4-RP17-08.tar.gz
+thunderx.ramdisk: http://images.validation.linaro.org/thunderx/initramfs-4.12-rc4.cpio.gz
 x86-atom330.bzimage: http://ironhide.bounceme.net/health-checks/x86-atom330/bzImage
 x86-atom330.modules: http://ironhide.bounceme.net/health-checks/x86-atom330/modules.tar.xz
 x86-atom330.ramdisk: http://ironhide.bounceme.net/health-checks/x86-atom330/rootfs.cpio.gz
