@@ -1,0 +1,72 @@
+#!/usr/bin/python3
+
+import argparse
+import sys
+
+OUTPUTS = [{"type": "kw41z4",
+            "board": "0201000032254e4500178002ab9a0009c0b1000097969900",
+            "output": """DEBUG:root:init board <pyOCD.board.mbed_board.MbedBoard object at 0x7fc031b91a90>
+DEBUG:root:Started loading SVD
+DEBUG:root:Completed loading SVD
+INFO:root:DAP SWD MODE initialized
+INFO:root:KW41Z4 not in secure state
+INFO:root:ROM table #0 @ 0xf0002000 cidr=b105100d pidr=8e000
+INFO:root:[0]<f0000000:MTB-M0+ cidr=b105900d, pidr=4001bb932, class=9, devtype=31, devid=0>
+INFO:root:[1]<f0001000:MTBDWT cidr=b105900d, pidr=8e000, class=9, devtype=4, devid=0>
+INFO:root:[2]<e00ff000:ROM cidr=b105100d, pidr=4000bb4c0, class=1>
+INFO:root:ROM table #1 @ 0xe00ff000 cidr=b105100d pidr=4000bb4c0
+INFO:root:[0]<e000e000:SCS-M0+ cidr=b105e00d, pidr=4000bb008, class=14>
+INFO:root:[1]<e0001000:DWT-M0+ cidr=b105e00d, pidr=4000bb00a, class=14>
+INFO:root:[2]<e0002000:BPU cidr=b105e00d, pidr=4000bb00b, class=14>
+INFO:root:CPU core is Cortex-M0+
+INFO:root:2 hardware breakpoints, 0 literal comparators
+DEBUG:root:fpb has been disabled
+INFO:root:2 hardware watchpoints
+DEBUG:root:reset stop on Reset
+DEBUG:root:Analyze time: 0.031849
+DEBUG:root:Chip erase count 12, Page erase est count 0
+DEBUG:root:Chip erase weight 2.038200, Page erase weight 0.307200
+
+[                    ]   0%
+[=                   ]   8%
+[===                 ]  17%
+[====                ]  25%
+[======              ]  33%
+[========            ]  42%
+[=========           ]  50%
+[===========         ]  58%
+[=============       ]  67%
+[===============     ]  75%
+[================    ]  83%
+[==================  ]  92%
+[====================] 100%DEBUG:root:Estimated page erase count: 0
+DEBUG:root:Actual page erase count: 0
+DEBUG:root:reset stop on Reset
+INFO:root:Programmed 12168 bytes (12 pages) at 28.27 kB/s
+DEBUG:root:uninit board <pyOCD.board.mbed_board.MbedBoard object at 0x7fc031b91a90>
+DEBUG:root:closing interface
+"""}]
+
+
+def outputs(type_str, board):
+    for out in OUTPUTS:
+        if out["type"] == type_str:
+            if out["board"] == board:
+                return out["output"]
+    return ""
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-d", default=None)
+    parser.add_argument("-t", type=str, required=True)
+    parser.add_argument("-f", type=int, required=True)
+    parser.add_argument("--board", type=str, required=True)
+    parser.add_argument("filename", type=str)
+
+    options = parser.parse_args()
+    print(outputs(options.t, options.board))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
