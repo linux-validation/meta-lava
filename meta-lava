@@ -200,10 +200,13 @@ def docker_run(client, name, config):
         return None
 
 
-def load_configuration(data):
-    config = yaml.load(data)
+def load_configuration(options):
+    config = yaml.load(options.config.read())
     with open(config["cache"]["resources"], "r") as f_in:
         config["cache"]["urls"] = yaml.load(f_in)
+
+    if options.tests:
+        config["tests"]["directories"] = options.tests
 
     return config
 
@@ -337,7 +340,7 @@ def run_tests(proxy, config, httpd):
     counter = 1
     failures = 0
     for d in config["tests"]["directories"]:
-        for p in sorted(tests_dir.glob(d + "config.yaml")):
+        for p in sorted(tests_dir.glob(d + "/config.yaml")):
             LOG.info("-> %s", p.parent)
             failures += run_test(proxy, counter, p, config, httpd)
             counter += 1
@@ -429,6 +432,9 @@ def main():
     git_parser.add_argument("--dispatcher-git", default=None,
                             help="Git repository for lava-dispatcher")
 
+    parser.add_argument("tests", type=str, nargs="*",
+                        help="tests pattern")
+
     # Parse the command line
     options = parser.parse_args()
 
@@ -438,7 +444,7 @@ def main():
     LOG.info("[START] meta-lava has started")
 
     # Load configuration
-    config = load_configuration(options.config.read())
+    config = load_configuration(options)
 
     LOG.info("Connecting to docker")
     client = docker.from_env()
