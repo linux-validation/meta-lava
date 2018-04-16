@@ -1,5 +1,5 @@
-device_type_prefix: nucleo-64
-description: "[health check] nucleo-64"
+device_type_prefix: nucleo-l476rg
+description: "[health check] nucleo-l476rg"
 timeout: 240
 results:
   lava.validate: pass
