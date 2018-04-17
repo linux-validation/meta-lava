@@ -323,6 +323,14 @@ def run_test(proxy, counter, path, global_config, httpd):
         callbacks = config.get("callbacks", {})
         for url in callbacks:
             try:
+                if callbacks[url].get("missing", False):
+                    if url in httpd.histories:
+                        LOG.error("--> %s [FAIL] (should not exists)")
+                        failures += 1
+                    else:
+                        LOG.debug("--> %s [PASS] (not called as expected)", url)
+                    continue
+
                 new_failures = 0
                 method = httpd.histories[url]["method"]
                 if callbacks[url].get("format") == "json":
