@@ -44,7 +44,7 @@ tests:
   xmlrpc:
     url: http://admin:admin@localhost:10080/RPC2
     retries: 5
-    sleep: 3
+    sleep: 5
     workers:
     - meta-lava-slave-01
   webserver:
