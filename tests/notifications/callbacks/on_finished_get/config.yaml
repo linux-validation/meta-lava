@@ -1,5 +1,5 @@
 device_type_prefix: beaglebone-black
-description: "[notifications] callbacks on success"
+description: "[notifications] callbacks on finished (get)"
 timeout: 240
 results:
   lava.validate: pass

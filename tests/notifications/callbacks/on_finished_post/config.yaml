@@ -1,5 +1,5 @@
 device_type_prefix: beaglebone-black
-description: "[notifications] callbacks on success"
+description: "[notifications] callbacks on finished (post)"
 timeout: 240
 results:
   lava.validate: pass
@@ -15,7 +15,7 @@ callbacks:
     method: "POST"
     format: json
     exact:
-      description: "[notifications] callbacks on success"
+      description: "[notifications] callbacks on finished (post)"
       failure_comment:
       health: 1
       health_string: "Complete"
