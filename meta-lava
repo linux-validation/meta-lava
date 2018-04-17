@@ -23,6 +23,7 @@ import contextlib
 import docker
 import http.server
 from http import HTTPStatus
+import json
 import logging
 import netifaces
 import pathlib
@@ -66,7 +67,8 @@ class WebServer(threading.Thread):
             def do_GET(this):
                 parsed = urllib.parse.urlparse(this.path)
                 query = urllib.parse.parse_qs(parsed.query)
-                self.histories[parsed.path] = {"method": "GET", "data": query}
+                self.histories[parsed.path] = {"method": "GET",
+                                               "query": query}
                 this.send_response(HTTPStatus.OK)
                 this.end_headers()
 
@@ -74,7 +76,12 @@ class WebServer(threading.Thread):
                 content_length = int(this.headers['Content-Length'])
                 post_data = this.rfile.read(content_length).decode("utf-8")
                 query = urllib.parse.parse_qs(post_data, keep_blank_values=1)
-                self.histories[this.path] = {"method": "POST", "data": query}
+                j_data = None
+                with contextlib.suppress(Exception):
+                    j_data = json.loads(post_data)
+                self.histories[this.path] = {"method": "POST",
+                                             "query": query,
+                                             "json": j_data}
                 this.send_response(HTTPStatus.OK)
                 this.end_headers()
 
@@ -316,14 +323,30 @@ def run_test(proxy, counter, path, global_config, httpd):
         callbacks = config.get("callbacks", {})
         for url in callbacks:
             try:
-                LOG.debug(httpd.histories)
-                data = httpd.histories[url]
-                del httpd.histories[url]
-                if data == callbacks[url]:
-                    LOG.debug("--> %s [PASS]", url)
+                new_failures = 0
+                method = httpd.histories[url]["method"]
+                if callbacks[url].get("format") == "json":
+                    data = httpd.histories[url]["json"]
                 else:
-                    LOG.error("--> %s [FAIL] (invalid data)", url)
-                    failures += 1
+                    data = httpd.histories[url]["query"]
+
+                if method != callbacks[url]["method"]:
+                    LOG.error("--> %s [FAIL] (wrong method)", url)
+                    new_failures += 1
+
+                for k in callbacks[url].get("exact", {}).keys():
+                    if data.get(k) != callbacks[url]["exact"][k]:
+                        LOG.error("--> %s [FAIL] (invalid data %s)", url, k)
+                        new_failures += 1
+                for k in callbacks[url].get("present", []):
+                    if k not in data:
+                        LOG.error("--> %s [FAIL] (missing data %s)", url, k)
+                        new_failures += 1
+
+                del httpd.histories[url]
+                if new_failures == 0:
+                    LOG.debug("--> %s [PASS]", url)
+                failures += new_failures
             except KeyError:
                 LOG.error("--> %s [FAIL] (query not found)", url)
                 failures += 1
