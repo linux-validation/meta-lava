@@ -13,6 +13,7 @@ results:
 callbacks:
   "/notifications/callbacks/on_finished/get/":
     method: "GET"
-    data:
+    format: query
+    exact:
       status: ["2"]
       status_string: ["complete"]
