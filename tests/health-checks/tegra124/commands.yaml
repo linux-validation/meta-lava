@@ -78,6 +78,19 @@
   - "Using sms0 device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{vmlinux}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{vmlinux}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x81000000"
   - "Loading: *EHCI timed out on TD - token=0x8008d80"
   - "T #################################################################"
@@ -102,6 +115,19 @@
   - "Using sms0 device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{ramdisk}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{ramdisk}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x82800000"
   - "Loading: *EHCI timed out on TD - token=0x88008d80"
   - "T #################################################################"
@@ -131,6 +157,19 @@
   - "Using sms0 device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{dtb}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{dtb}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x83f80000"
   - "Loading: *EHCI timed out on TD - token=0x8008d80"
   - "T #####"

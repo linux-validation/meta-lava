@@ -68,6 +68,19 @@
   - "Using smsc95xx_eth device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{vmlinux}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{vmlinux}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x1000000"
   - "Loading: *##################################################  15.7 MiB"
   - "	 2.4 MiB/s"
@@ -84,6 +97,19 @@
   - "Using smsc95xx_eth device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{ramdisk}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{ramdisk}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x4000000"
   - "Loading: *##################################################  8.3 MiB"
   - "	 2.1 MiB/s"
@@ -104,6 +130,19 @@
   - "Using smsc95xx_eth device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{dtb}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{dtb}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x100"
   - "Loading: *##################################################  12.3 KiB"
   - "	 725.6 KiB/s"

@@ -58,6 +58,19 @@
   - "Using sms0 device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{vmlinux}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{vmlinux}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x1000000"
   - "Loading: *##################################################  4.4 MiB"
   - "	 707 KiB/s"
@@ -89,6 +102,19 @@
   - "Using sms0 device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{dtb}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{dtb}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x3f00000"
   - "Loading: *##################################################  17.3 KiB"
   - "	 2.9 KiB/s"

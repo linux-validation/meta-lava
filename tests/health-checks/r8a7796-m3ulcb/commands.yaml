@@ -78,6 +78,19 @@
   - "Using ravb device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{vmlinux}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{vmlinux}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x48080000"
   - "Loading: *#################################################################"
   - "	 #################################################################"
@@ -111,6 +124,19 @@
   - "Using ravb device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{ramdisk}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{ramdisk}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x4a000000"
   - "Loading: *#################################################################"
   - "	 #################################################################"
@@ -141,6 +167,19 @@
   - "Using ravb device"
   - "TFTP from server {serverip}; our IP address is {board_ip}"
   - "Filename '{dtb}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{dtb}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
   - "Load address: 0x48000000"
   - "Loading: *#"
   - "	 915 KiB/s"

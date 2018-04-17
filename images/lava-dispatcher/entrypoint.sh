@@ -10,5 +10,8 @@ cd -
 echo "done"
 echo
 
+echo "Starting tftpd"
+/etc/init.d/tftpd-hpa start
+
 echo "Starting command"
 exec "$@"

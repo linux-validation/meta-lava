@@ -6,7 +6,7 @@ ARG LAVA_DISPATCHER_GIT=https://git.linaro.org/lava/lava-dispatcher.git
 
 # Install some dependencies
 RUN apt update
-RUN apt install --no-install-recommends -y apt-transport-https dfu-util gnupg git patch
+RUN apt install --no-install-recommends -y apt-transport-https dfu-util gnupg git patch tftp
 
 # Install lava-dispatcher from production repository (http one)
 COPY production-repo.list /etc/apt/sources.list.d/
