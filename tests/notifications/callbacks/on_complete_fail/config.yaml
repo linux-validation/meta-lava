@@ -1,0 +1,15 @@
+device_type_prefix: beaglebone-black
+description: "[notifications] callbacks on success"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: fail
+  0_smoke-tests.linux-linaro-ubuntu-pwd:
+  0_smoke-tests.linux-linaro-ubuntu-uname:
+  0_smoke-tests.linux-linaro-ubuntu-vmstat:
+  0_smoke-tests.linux-linaro-ubuntu-ifconfig:
+  0_smoke-tests.linux-linaro-ubuntu-lscpu:
+  0_smoke-tests.linux-linaro-ubuntu-lsb_release:
+callbacks:
+  "/notifications/callbacks/on_complete_fail/get/":
+    missing: true
