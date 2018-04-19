@@ -162,10 +162,8 @@ def docker_build(options, client, name, config):
     tag = config.get("tag")
     nocache = not config.get("cache", options.cache)
     buildargs = {}
-    if options.server_git is not None:
-        buildargs["LAVA_SERVER_GIT"] = options.server_git
-    if options.dispatcher_git is not None:
-        buildargs["LAVA_DISPATCHER_GIT"] = options.dispatcher_git
+    if options.git is not None:
+        buildargs["LAVA_GIT"] = options.git
 
     LOG.debug("--> tag=%s, cache=%s, buildargs=%s", tag, not nocache,
               str(buildargs))
@@ -338,6 +336,8 @@ def run_test(proxy, counter, path, global_config, httpd):
                 else:
                     data = httpd.histories[url]["query"]
 
+                #for k in data.keys():
+                #    LOG.debug("- %s: %s", k, data[k])
                 if method != callbacks[url]["method"]:
                     LOG.error("--> %s [FAIL] (wrong method)", url)
                     new_failures += 1
@@ -458,10 +458,8 @@ def main():
                         help="configuration file")
 
     git_parser = parser.add_argument_group("git trees")
-    git_parser.add_argument("--server-git", default=None,
-                            help="Git repository for lava-server")
-    git_parser.add_argument("--dispatcher-git", default=None,
-                            help="Git repository for lava-dispatcher")
+    git_parser.add_argument("--git", default=None,
+                            help="Git repository for lava")
 
     parser.add_argument("tests", type=str, nargs="*",
                         help="tests pattern")

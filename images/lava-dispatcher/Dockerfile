@@ -2,7 +2,7 @@ FROM debian:stretch-backports
 
 LABEL maintener="Rémi Duraffort <remi.duraffort@linaro.org>"
 
-ARG LAVA_DISPATCHER_GIT=https://git.linaro.org/lava/lava-dispatcher.git
+ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
 
 # Install some dependencies
 RUN apt update
@@ -19,16 +19,15 @@ RUN apt install --no-install-recommends -y -t stretch-backports lava-dispatcher
 # Add lava-coordinator configuration
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
-# Install lava-server and lava-dispatcher from git
+# Install lava from git
 RUN chmod 755 /root && \
-    git clone $LAVA_DISPATCHER_GIT /root/lava-dispatcher && \
-    rm -rf /usr/lib/python2.7/dist-packages/lava_dispatcher && \
+    git clone $LAVA_GIT /root/lava && \
     rm -rf /usr/lib/python3/dist-packages/lava_dispatcher && \
-    rm -rf /usr/bin/lava-slave /usr/sbin/lava-run && \
-    ln -s /root/lava-dispatcher/lava_dispatcher /usr/lib/python2.7/dist-packages/lava_dispatcher && \
-    ln -s /root/lava-dispatcher/lava_dispatcher /usr/lib/python3/dist-packages/lava_dispatcher && \
-    ln -s /root/lava-dispatcher/lava/dispatcher/lava-slave /usr/bin/lava-slave && \
-    ln -s /root/lava-dispatcher/lava/dispatcher/lava-run /usr/sbin/lava-run
+    rm -rf /usr/bin/lava-slave && \
+    rm -rf /usr/sbin/lava-run && \
+    ln -s /root/lava/lava_dispatcher /usr/lib/python3/dist-packages/lava_dispatcher && \
+    ln -s /root/lava/lava/dispatcher/lava-slave /usr/bin/lava-slave && \
+    ln -s /root/lava/lava/dispatcher/lava-run /usr/sbin/lava-run
 
 # Install DummySys
 RUN git clone https://framagit.org/ivoire/DummySys /root/DummySys

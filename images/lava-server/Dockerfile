@@ -7,8 +7,7 @@ EXPOSE 5500
 EXPOSE 5555
 EXPOSE 5556
 
-ARG LAVA_SERVER_GIT=https://git.linaro.org/lava/lava-server.git
-ARG LAVA_DISPATCHER_GIT=https://git.linaro.org/lava/lava-dispatcher.git
+ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
 
 # Install postgresql first
 RUN apt update
@@ -41,42 +40,31 @@ COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
-    git clone $LAVA_SERVER_GIT /root/lava-server && \
-    rm -rf /usr/lib/python2.7/dist-packages/lava_results_app && \
+    git clone $LAVA_GIT /root/lava && \
     rm -rf /usr/lib/python3/dist-packages/lava_results_app && \
-    rm -rf /usr/lib/python2.7/dist-packages/lava_scheduler_app && \
     rm -rf /usr/lib/python3/dist-packages/lava_scheduler_app && \
-    rm -rf /usr/lib/python2.7/dist-packages/lava_server && \
     rm -rf /usr/lib/python3/dist-packages/lava_server && \
-    rm -rf /usr/lib/python2.7/dist-packages/linaro_django_xmlrpc && \
     rm -rf /usr/lib/python3/dist-packages/linaro_django_xmlrpc && \
     rm -rf /etc/lava-server/dispatcher-config/device-types && \
     rm -f /usr/bin/lava-server && \
-    ln -s /root/lava-server/lava_results_app /usr/lib/python2.7/dist-packages/lava_results_app && \
-    ln -s /root/lava-server/lava_results_app /usr/lib/python3/dist-packages/lava_results_app && \
-    ln -s /root/lava-server/lava_scheduler_app /usr/lib/python2.7/dist-packages/lava_scheduler_app && \
-    ln -s /root/lava-server/lava_scheduler_app /usr/lib/python3/dist-packages/lava_scheduler_app && \
-    ln -s /root/lava-server/lava_server /usr/lib/python2.7/dist-packages/lava_server && \
-    ln -s /root/lava-server/lava_server /usr/lib/python3/dist-packages/lava_server && \
-    ln -s /root/lava-server/linaro_django_xmlrpc /usr/lib/python2.7/dist-packages/linaro_django_xmlrpc && \
-    ln -s /root/lava-server/linaro_django_xmlrpc /usr/lib/python3/dist-packages/linaro_django_xmlrpc && \
-    ln -s /root/lava-server/lava_scheduler_app/tests/device-types /etc/lava-server/dispatcher-config/device-types && \
-    ln -s /root/lava-server/lava_server/manage.py /usr/bin/lava-server && \
+    ln -s /root/lava/lava_results_app /usr/lib/python3/dist-packages/lava_results_app && \
+    ln -s /root/lava/lava_scheduler_app /usr/lib/python3/dist-packages/lava_scheduler_app && \
+    ln -s /root/lava/lava_server /usr/lib/python3/dist-packages/lava_server && \
+    ln -s /root/lava/linaro_django_xmlrpc /usr/lib/python3/dist-packages/linaro_django_xmlrpc && \
+    ln -s /root/lava/lava_scheduler_app/tests/device-types /etc/lava-server/dispatcher-config/device-types && \
+    ln -s /root/lava/lava_server/manage.py /usr/bin/lava-server && \
     service postgresql start && lava-server manage migrate && service postgresql stop && \
-    git clone $LAVA_DISPATCHER_GIT /root/lava-dispatcher && \
-    rm -rf /usr/lib/python2.7/dist-packages/lava_dispatcher && \
     rm -rf /usr/lib/python3/dist-packages/lava_dispatcher && \
     rm -rf /usr/bin/lava-slave /usr/sbin/lava-run && \
-    ln -s /root/lava-dispatcher/lava_dispatcher /usr/lib/python2.7/dist-packages/lava_dispatcher && \
-    ln -s /root/lava-dispatcher/lava_dispatcher /usr/lib/python3/dist-packages/lava_dispatcher && \
-    ln -s /root/lava-dispatcher/lava/dispatcher/lava-slave /usr/bin/lava-slave && \
-    ln -s /root/lava-dispatcher/lava/dispatcher/lava-run /usr/sbin/lava-run
+    ln -s /root/lava/lava_dispatcher /usr/lib/python3/dist-packages/lava_dispatcher && \
+    ln -s /root/lava/lava/dispatcher/lava-slave /usr/bin/lava-slave && \
+    ln -s /root/lava/lava/dispatcher/lava-run /usr/sbin/lava-run
 
 # Create minified files
 COPY minify.sh /root/
-RUN /root/minify.sh /root/lava-server/lava_results_app && \
-    /root/minify.sh /root/lava-server/lava_server && \
-    /root/minify.sh /root/lava-server/lava_scheduler_app
+RUN /root/minify.sh /root/lava/lava_results_app && \
+    /root/minify.sh /root/lava/lava_server && \
+    /root/minify.sh /root/lava/lava_scheduler_app
 
 # Add the entry point
 COPY entrypoint.sh /root/
