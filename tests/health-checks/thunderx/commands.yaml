@@ -233,12 +233,32 @@
   prompt: "grub> "
 
 - cmd: wait
-  for: "linux \\(tftp,\\d+\\.\\d+\\.\\d+\\.\\d+\\)/(?P<kernel>\\d+/[\\w_-]+/kernel/thunderx.vmlinuz) rdinit=/init acpi=force crashkernel=256M@32M console=ttyAMA0 ip=dhcp"
+  for: "linux \\(tftp,(?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)\\)/(?P<kernel>\\d+/[\\w_-]+/kernel/thunderx.vmlinuz) rdinit=/init acpi=force crashkernel=256M@32M console=ttyAMA0 ip=dhcp"
   prompt: "grub> "
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{kernel}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
 
 - cmd: wait
   for: "initrd \\(tftp,\\d+\\.\\d+\\.\\d+\\.\\d+\\)/(?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz)"
   prompt: "grub> "
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{ramdisk}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
 
 - cmd: print
   lines:
@@ -253,6 +273,16 @@
   for: "devicetree \\(tftp,\\d+\\.\\d+\\.\\d+\\.\\d+\\)/(?P<dtb>\\d+/[\\w_-]+/dtb/thunderx.dtb)"
   prompt: "grub> "
 
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{dtb}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
 - cmd: print
   lines:
   - "[25;07Hd[25;08H[25;08He[25;09H[25;09Hv[25;10H[25;10Hi[25;11H[25;11Hc[25;12H[25;12He[25;13H[25;13Ht[25;14H[25;14Hr[25;15H[25;15He[25;16H[25;16He[25;17H[25;17H [25;18H[25;18H([25;19H[25;19Ht[25;20H[25;20Hf[25;21H[25;21Ht[25;22H[25;22Hp[25;23H[25;23H,[25;24H[25;24H1[25;25H[25;25H7[25;26H[25;26H2[25;27H[25;27H.[25;28H[25;28H2[25;29H[25;29H7[25;30H[25;30H.[25;31H[25;31H1[25;32H[25;32H6[25;33H[25;33H.[25;34H[25;34H1[25;35H[25;35H0[25;36H[25;36H)[25;37H[25;37H/[25;38H[25;38H2[25;39H[25;39H5[25;40H[25;40H3[25;41H[25;41H2[25;42H[25;42H1[25;43H[25;43H/[25;44H[25;44Ht[25;45H[25;45Hf[25;46H[25;46Ht[25;47H[25;47Hp[25;48H[25;48H-[25;49H[25;49Hd[25;50H[25;50He[25;51H[25;51Hp[25;52H[25;52Hl[25;53H[25;53Ho[25;54H[25;54Hy[25;55H[25;55H-[25;56H[25;56Hk[25;57H[25;57Ho[25;58H[25;58Hh[25;59H[25;59H3[25;60H[25;60HL[25;61H[25;61H2[25;62H[25;62H/[25;63H[25;63Hd[25;64H[25;64Ht[25;65H[25;65Hb[25;66H[25;66H/[25;67H[25;67Ht[25;68H[25;68Hh[25;69H[25;69Hu[25;70H[25;70Hn[25;71H[25;71Hd[25;72H[25;72He[25;73H[25;73Hr[25;74H[25;74H-[25;75H[25;75H8[25;76H[25;76H8[25;77H[25;77Hx[25;78H[25;78Hx[25;79H[25;79H."
@@ -262,9 +292,6 @@
 - cmd: wait
   for: "boot"
   prompt: "grub> "
-
-
-
 
 - cmd: print
   lines:

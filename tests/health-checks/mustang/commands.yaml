@@ -69,8 +69,18 @@
   prompt: "grub> "
 
 - cmd: wait
-  for: "linux \\(tftp,\\d+\\.\\d+\\.\\d+\\.\\d+\\)/\\d+/[\\w_-]+/kernel/mustang.vmlinuz console=ttyS0,115200n8 debug root=/dev/nfs rw nfsroot=\\d+\\.\\d+\\.\\d+\\.\\d+:/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+,tcp,hard,intr ip=:::::eth0:dhcp "
+  for: "linux \\(tftp,(?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)\\)/(?P<vmlinux>\\d+/[\\w_-]+/kernel/mustang.vmlinuz) console=ttyS0,115200n8 debug root=/dev/nfs rw nfsroot=\\d+\\.\\d+\\.\\d+\\.\\d+:(?P<nfsrootfs>/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+),tcp,hard,intr ip=:::::eth0:dhcp "
   prompt: "grub> "
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{vmlinux}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
 
 - cmd: print
   lines:
@@ -79,8 +89,18 @@
   - "[11;80H[11;80Hr"
 
 - cmd: wait
-  for: "initrd \\(tftp,\\d+\\.\\d+\\.\\d+\\.\\d+\\)/\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz"
+  for: "initrd \\(tftp,\\d+\\.\\d+\\.\\d+\\.\\d+\\)/(?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz)"
   prompt: "grub> "
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{ramdisk}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
 
 - cmd: print
   lines:
@@ -165,10 +185,10 @@
   - "[    0.000165] Calibrating delay loop (skipped), value calculated using timer frequency.. 100.00 BogoMIPS (lpj=200000)"
   - "[    0.000170] pid_max: default: 32768 minimum: 301"
   - "[    0.000196] ACPI: Core revision 20160831"
-  - "[    0.003552] ACPI Error: Method parse/execution failed [\_SB.ET00._STA] (Node ffff8003ed46a7a8), AE_CTRL_PARSE_CONTINUE (20160831/psparse-543)"
+  - "[    0.003552] ACPI Error: Method parse/execution failed [\\_SB.ET00._STA] (Node ffff8003ed46a7a8), AE_CTRL_PARSE_CONTINUE (20160831/psparse-543)"
   - "[    0.003566] ACPI Error: Invalid zero thread count in method (20160831/dsmethod-790)"
   - "[    0.003570] ACPI Error: Invalid OwnerId: 0x00 (20160831/utownerid-186)"
-  - "[    0.003609] ACPI Error: Method parse/execution failed [\_SB.ET01._STA] (Node ffff8003ed46a8c0), AE_CTRL_PARSE_CONTINUE (20160831/psparse-543)"
+  - "[    0.003609] ACPI Error: Method parse/execution failed [\\_SB.ET01._STA] (Node ffff8003ed46a8c0), AE_CTRL_PARSE_CONTINUE (20160831/psparse-543)"
   - "[    0.003615] ACPI Error: Invalid zero thread count in method (20160831/dsmethod-790)"
   - "[    0.003619] ACPI Error: Invalid OwnerId: 0x00 (20160831/utownerid-186)"
   - "[    0.004021] ACPI: 4 ACPI AML tables successfully acquired and loaded"
@@ -325,6 +345,17 @@
   - "[    2.679338] PM: Hibernation image not present or could not be loaded."
   - "[    2.686298] Freeing unused kernel memory: 3392K (ffff800000b90000 - ffff800000ee0000)"
   - "Loading, please wait..."
+
+- cmd: execute
+  args:
+  - "./share/utils/checksum"
+  - "{nfsrootfs}/bin/bash"
+  - "430f4b7d65e90d7b1c56492a21eb12d3dd282738b94f4b67b99097b71882be23"
+  quit_on:
+    1: "Wrong hash for /bin/bash"
+
+- cmd: print
+  lines:
   - "[    2.715488] systemd-udevd[113]: starting version 232"
   - "[    2.721171] random: systemd-udevd: uninitialized urandom read (16 bytes read)"
   - "[    2.722823] random: udevadm: uninitialized urandom read (16 bytes read)"
