@@ -31,6 +31,18 @@
   - "Hit any key to stop autoboot:  0  "
 
 - cmd: wait
+  for: "setenv autoload no"
+  prompt: "sun7i# "
+
+- cmd: wait
+  for: "setenv initrd_high 0xffffffff"
+  prompt: "sun7i# "
+
+- cmd: wait
+  for: "setenv fdt_high 0xffffffff"
+  prompt: "sun7i# "
+
+- cmd: wait
   for: dhcp
   prompt: "sun7i# "
 
@@ -132,6 +144,10 @@
   - "Bytes transferred = 34995256 (215fc38 hex)"
 
 - cmd: wait
+  for: "setenv initrd_size \\${filesize}"
+  prompt: "sun7i# "
+
+- cmd: wait
   for: "tftp 0x43000000 (?P<dtb>\\d+/[\\w_-]+/dtb/cubietruck.dtb)"
   prompt: "sun7i# "
 
@@ -160,6 +176,10 @@
   - "done"
   - "Bytes transferred = 23728 (5cb0 hex)"
   - "Load address: 0x41f00000"
+
+- cmd: wait
+  for: "setenv bootargs 'console=ttyS0,115200n8 root=/dev/nfs rw nfsroot=\\d+.\\d+.\\d+.\\d+:(?P<nfsrootfs>/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+),tcp,hard,intr  ip=dhcp'"
+  prompt: "sun7i# "
 
 - cmd: wait
   for: "bootz 0x42000000 0x43300000 0x43000000"
@@ -336,6 +356,17 @@
   - "[    4.005296] vcc3v0: disabling"
   - "[    4.009509] Freeing unused kernel memory: 688K (c0877000 - c0923000)"
   - "Loading, please wait..."
+
+- cmd: execute
+  args:
+  - "./share/utils/checksum"
+  - "{nfsrootfs}/bin/bash"
+  - "c4732445a93dc31a6ecdfa1db4daf3016ea6139489a1e90ba99a3c2b899bcc9d"
+  quit_on:
+    1: "Wrong hash for /bin/bash"
+
+- cmd: print
+  lines:
   - "[    4.090184] systemd-udevd[61]: starting version 215"
   - "[    4.097829] random: systemd-udevd: uninitialized urandom read (16 bytes read, 0 bits of entropy available)"
   - "[    4.152094] sunxi-mmc 1c0f000.mmc: No vqmmc regulator found"
