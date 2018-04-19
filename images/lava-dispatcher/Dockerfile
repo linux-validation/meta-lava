@@ -34,7 +34,8 @@ RUN git clone https://framagit.org/ivoire/DummySys /root/DummySys
 
 # Patch pyudev monitor to always return the expected events
 COPY patches/0001-pyudev-monitor.patch /tmp/0001-pyudev-monitor.patch
-RUN patch -p0 < /tmp/0001-pyudev-monitor.patch
+RUN patch -p0 < /tmp/0001-pyudev-monitor.patch && \
+    rm /tmp/0001-pyudev-monitor.patch
 COPY udev-events.yaml /root/udev-events.yaml
 
 # Overwrite some binaries
