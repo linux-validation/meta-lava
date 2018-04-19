@@ -68,6 +68,7 @@ rk3288-veyron-jaq.zimage: https://images.collabora.co.uk/qa/kernel/linux-v4.14-2
 rk3288-veyron-jaq.ramdisk: https://people.collabora.com/~gtucker/lava/rootfs/rootfs-kernelci-armhf.cpio.xz
 rk3288-veyron-jaq.modules: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/modules.tar.xz
 rk3288-veyron-jaq.dtb: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/arm/dtbs/rk3288-veyron-jaq.dtb
+sun8i-h2-plus-bananapi-m2-zero.rootfs: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-master/bananapi-zero/124/mbl/mbl-console-image-test-bananapi-zero-20180417171658-124.rootfs.sunxi-sdimg
 tegra124.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
 tegra124.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
 tegra124.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz

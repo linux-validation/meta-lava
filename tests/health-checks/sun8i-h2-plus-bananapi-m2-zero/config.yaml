@@ -1,0 +1,12 @@
+device_type_prefix: sun8i-h2-plus-bananapi-m2-zero
+description: "[health check] sun8i-h2-plus-bananapi-m2-zero"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
+  0_smoke-tests.linux-linaro-ubuntu-pwd: pass
+  0_smoke-tests.linux-linaro-ubuntu-uname: pass
+  0_smoke-tests.linux-linaro-ubuntu-vmstat: fail
+  0_smoke-tests.linux-linaro-ubuntu-ifconfig: pass
+  0_smoke-tests.linux-linaro-ubuntu-lscpu: fail
+  0_smoke-tests.linux-linaro-ubuntu-lsb_release: fail

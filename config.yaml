@@ -33,6 +33,9 @@ containers:
               "--socket-addr", "tcp://meta-lava-master:5555"]
     volumes:
       tests: {"bind": "/root/tests", mode: "ro"}
+      # Allow supermin to work
+      /boot: {"bind": "/boot", "mode": "ro"}
+      /lib/modules: {"bind": "/lib/modules", "mode": "ro"}
   meta-lava-cache:
     image: meta-lava/cache
     networks:
