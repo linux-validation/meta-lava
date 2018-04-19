@@ -33,6 +33,7 @@ run a2ensite lava-server && a2enmod proxy_http
 
 # Copy lava settings
 COPY settings.conf /etc/lava-server/settings.conf
+COPY env.yaml /etc/lava-server/env.yaml
 
 # Install lava-coordinator
 RUN apt install --no-install-recommends -y -t stretch-backports lava-coordinator

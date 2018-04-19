@@ -39,10 +39,10 @@ RUN patch -p0 < /tmp/0001-pyudev-monitor.patch && \
 COPY udev-events.yaml /root/udev-events.yaml
 
 # Overwrite some binaries
-COPY overwrites/dfu-util /usr/bin/dfu-util
-COPY overwrites/mount /bin/mount
-COPY overwrites/pyocd-flashtool /usr/bin/pyocd-flashtool
-COPY overwrites/umount /bin/umount
+COPY overwrites/dfu-util /root/bin/dfu-util
+COPY overwrites/mount /root/bin/mount
+COPY overwrites/pyocd-flashtool /root/bin/pyocd-flashtool
+COPY overwrites/umount /root/bin/umount
 
 # entry point
 COPY entrypoint.sh /root/
