@@ -39,6 +39,14 @@
   prompt: ""
   newline: False
 
+- cmd: execute
+  args:
+  - "./share/utils/du"
+  - "/tmp/usb-Linux_UMS_disk_0_bananapi-m2-zero-02c000422bd9dfde-0:0"
+  - "402653184"
+  quit_on:
+    1: "Wrong size"
+
 - cmd: print
   lines:
   - "UMS: LUN 0, dev 0, hwpart 0, sector 0x0, count 0x1dacc00"
