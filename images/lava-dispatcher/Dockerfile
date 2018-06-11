@@ -5,16 +5,16 @@ LABEL maintener="Rémi Duraffort <remi.duraffort@linaro.org>"
 ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
 
 # Install some dependencies
-RUN apt update
-RUN apt install --no-install-recommends -y apt-transport-https dfu-util gnupg git patch tftp
+RUN apt-get update && \
+    apt-get install --no-install-recommends -y apt-transport-https ca-certificates dfu-util gnupg git patch tftp
 
 # Install lava-dispatcher from production repository (http one)
 COPY production-repo.list /etc/apt/sources.list.d/
 COPY production-repo.key.asc /tmp
 RUN apt-key add /tmp/production-repo.key.asc && rm /tmp/production-repo.key.asc
-RUN apt update
-RUN apt install --no-install-recommends -y nfs-kernel-server tftpd-hpa unzip u-boot-tools
-RUN apt install --no-install-recommends -y -t stretch-backports lava-dispatcher
+RUN apt-get update && \
+    apt-get install --no-install-recommends -y nfs-kernel-server tftpd-hpa unzip u-boot-tools && \
+    apt-get install --no-install-recommends -y -t stretch-backports lava-dispatcher
 
 # Add lava-coordinator configuration
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf

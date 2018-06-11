@@ -1,7 +1,7 @@
 #!/bin/sh
 
 echo "Upgrading to latest version"
-cd /root/lava-dispatcher
+cd /root/lava
 git pull
 cd -
 cd /root/DummySys
