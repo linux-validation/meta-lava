@@ -17,10 +17,7 @@ echo "done"
 echo
 
 echo "Upgrading to latest version"
-cd /root/lava-server
-git pull
-cd -
-cd /root/lava-dispatcher
+cd /root/lava
 git pull
 cd -
 lava-server manage migrate

@@ -10,21 +10,21 @@ EXPOSE 5556
 ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
 
 # Install postgresql first
-RUN apt update
-RUN apt install --no-install-recommends -y postgresql
+RUN apt-get update && \
+    apt-get install --no-install-recommends -y postgresql
 
 # Install some dependencies
-RUN apt install --no-install-recommends -y gnupg apt-transport-https wget git node-uglify
+RUN apt-get install --no-install-recommends -y ca-certificates gnupg apt-transport-https wget git node-uglify
 
 # Install lava-server from production repository (http one)
 COPY production-repo.list /etc/apt/sources.list.d/
 COPY production-repo.key.asc /tmp
 RUN apt-key add /tmp/production-repo.key.asc && rm /tmp/production-repo.key.asc
-RUN apt update
-RUN service postgresql start && \
-    apt install --no-install-recommends -y gunicorn3 python3-dateutil && \
-    apt install --no-install-recommends -y -t stretch-backports python-django-tables2 python3-django-tables2 && \
-    apt install --no-install-recommends -y -t stretch-backports lava-server lava-server-doc && \
+RUN apt-get update && \
+    service postgresql start && \
+    apt-get install --no-install-recommends -y gunicorn3 python3-dateutil && \
+    apt-get install --no-install-recommends -y -t stretch-backports python-django-tables2 python3-django-tables2 && \
+    apt-get install --no-install-recommends -y -t stretch-backports lava-server lava-server-doc && \
     service postgresql stop
 
 # Activate the apache2 configuration and module
@@ -36,7 +36,7 @@ COPY settings.conf /etc/lava-server/settings.conf
 COPY env.yaml /etc/lava-server/env.yaml
 
 # Install lava-coordinator
-RUN apt install --no-install-recommends -y -t stretch-backports lava-coordinator
+RUN apt-get install --no-install-recommends -y -t stretch-backports lava-coordinator
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
 # Install lava-server and lava-dispatcher from git
