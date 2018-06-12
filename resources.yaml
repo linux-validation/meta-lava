@@ -42,6 +42,8 @@ jetson-tk1.zimage: http://ironhide.bounceme.net/health-checks/jetson-tk1/zImage
 jetson-tk1.ramdisk: http://ironhide.bounceme.net/health-checks/jetson-tk1/rootfs.cpio.gz
 jetson-tk1.modules: http://ironhide.bounceme.net/health-checks/jetson-tk1/modules.tar.xz
 jetson-tk1.dtb: http://ironhide.bounceme.net/health-checks/jetson-tk1/tegra124-jetson-tk1.dtb
+juno.recovery: http://releases.linaro.org/members/arm/platforms/17.04/juno-latest-oe-uboot.zip
+juno.rootfs: http://people.linaro.org/~neil.williams/arm64/debian-jessie-arm64-rootfs.tar.gz
 mustang.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/vmlinuz-4.9.0-2-arm64
 mustang.ramdisk: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/initrd.img-4.9.0-2-arm64
 mustang.modules: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/modules.tar.gz

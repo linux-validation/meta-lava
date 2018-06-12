@@ -1,0 +1,14 @@
+device_type_prefix: juno
+description: "[bootloader] juno"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.http-download: pass
+  lava.pdu-reboot: pass
+  lava.enter-vexpress-mcc: fail
+  lava.vexpress-fw-deploy: fail
+  lava.power-off: pass
+  lava.job:
+    result: fail
+    metadata.error_type: Infrastructure
+    metadata.error_msg: "MCC: Unable to interrupt auto-run"
