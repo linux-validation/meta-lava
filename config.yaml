@@ -58,3 +58,4 @@ tests:
   - tests/LAVA-*/
   - tests/auto-login-failure/
   - tests/notifications/*/*/
+  - tests/bootloader/*/

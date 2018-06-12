@@ -1,0 +1,144 @@
+- cmd: print
+  delay: 0.0001
+  lines:
+  - "Trying 10.0.2.1..."
+  - "Connected to serial1.lavalab."
+  - "Escape character is '^]'."
+  - "Type the hot key to suspend the connection: <CTRL>Z"
+  - "U-Boot SPL 2015.04+dfsg1-2 (May 26 2015 - 05:33:36)"
+  - "OMAP4430 ES2.1"
+  - "SPL: Please implement spl_start_uboot() for your board"
+  - "SPL: Direct Linux boot not active!"
+  - "reading u-boot.img"
+  - "reading u-boot.img"
+  - "U-Boot 2015.04+dfsg1-2 (May 26 2015 - 05:33:36)"
+  - "CPU  : OMAP4430 ES2.1"
+  - "Board: OMAP4 Panda"
+  - "I2C:   ready"
+  - "DRAM:  1 GiB"
+  - "MMC:   OMAP SD/MMC: 0"
+  - "reading uboot.env"
+  - "** Unable to read \"uboot.env\" from mmc0:1 **"
+  - "Using default environment"
+  - "Net:   No ethernet found."
+  - "Hit any key to stop autoboot:  3"
+
+- cmd: print
+  delay: 0.001
+  interrupt: True
+  lines:
+  - "Hit any key to stop autoboot:  2  "
+  - "Hit any key to stop autoboot:  1  "
+  - "Hit any key to stop autoboot:  0  "
+
+- cmd: wait
+  for: "usb start"
+  prompt: "U-Boot# "
+
+- cmd: print
+  lines:
+  - "starting USB..."
+  - "USB0:   USB EHCI 1.00"
+  - "scanning bus 0 for devices... 3 USB Device(s) found"
+  - "       scanning usb for storage devices... 0 Storage Device(s) found"
+  - "       scanning usb for ethernet devices... 1 Ethernet Device(s) found"
+
+- cmd: wait
+  for: "dhcp"
+  prompt: "U-Boot# "
+
+- cmd: print
+  lines:
+  - "Waiting for Ethernet connection... done."
+  - "BOOTP broadcast 1"
+  - "BOOTP broadcast 2"
+  - "BOOTP broadcast 3"
+  - "DHCP client bound to address {board_ip} (1400 ms)"
+
+- cmd: wait
+  for: "setenv serverip (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
+  prompt: "U-Boot# "
+
+- cmd: wait
+  for: "tftp 0x82000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/panda.vmlinuz)"
+  prompt: "U-Boot# "
+
+- cmd: print
+  lines:
+  - "Waiting for Ethernet connection... done."
+  - "Using sms0 device"
+  - "TFTP from server {serverip}; our IP address is {board_ip}"
+  - "Filename '{vmlinux}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{vmlinux}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
+  - "Load address: 0x82000000"
+  - "Loading: *EHCI timed out on TD - token=0x8008d80"
+  - "T #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #######################"
+  - "	 320.3 KiB/s"
+  - "done"
+
+- cmd: wait
+  for: "tftp 0x84000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
+  prompt: "U-Boot# "
+
+- cmd: print
+  lines:
+  - "Waiting for Ethernet connection... done."
+  - "Using sms0 device"
+  - "TFTP from server {serverip}; our IP address is {board_ip}"
+  - "Filename '{ramdisk}'."
+
+- cmd: execute
+  args:
+  - "./share/utils/tftp.get.py"
+  - "--host"
+  - "{serverip}"
+  - "{ramdisk}"
+  quit_on:
+    1: "Unable to download the file"
+    2: "Unable to find the script"
+
+- cmd: print
+  lines:
+  - "Load address: 0x84000000"
+  - "Loading: *T #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 #################################################################"
+  - "	 ###################################################T T T T T T T T T"
+  - "Retry count exceeded; starting again"
+
+- cmd: sleep
+  value: 5

@@ -1,0 +1,13 @@
+device_type_prefix: cubietruck
+description: "[bootloader] dhcp failure"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.bootloader: fail
+  lava.uboot-retry: fail
+  lava.uboot-action: fail
+  lava.power-off: pass
+  lava.job:
+    result: fail
+    metadata.error_type: Infrastructure
+    metadata.error_msg: "matched a bootloader error message"

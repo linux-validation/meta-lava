@@ -1,0 +1,53 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+    minutes: 5
+  connection:
+    minutes: 5
+priority: medium
+visibility: public
+
+actions:
+- deploy:
+    timeout:
+      minutes: 5
+    to: tftp
+    kernel:
+      url: {{ META_LAVA_CACHE }}/cubietruck.vmlinuz
+    ramdisk:
+      url: {{ META_LAVA_CACHE }}/cubietruck.ramdisk
+      compression: gz
+      # the bootloader needs a u-boot header on the modified ramdisk
+      add-header: u-boot
+    modules:
+      url: {{ META_LAVA_CACHE }}/cubietruck.modules
+      compression: gz
+    nfsrootfs:
+      url: {{ META_LAVA_CACHE }}/cubietruck.nfsrootfs
+      compression: gz
+    os: debian
+    dtb:
+      url: {{ META_LAVA_CACHE }}/cubietruck.dtb
+- boot:
+    method: u-boot
+    commands: nfs
+    type: bootz
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+    prompts:
+    - 'root@jessie:'
+    timeout:
+      minutes: 5
+- test:
+    timeout:
+      minutes: 5
+    definitions:
+    - repository: http://git.linaro.org/lava-team/lava-functional-tests.git
+      from: git
+      path: lava-test-shell/smoke-tests-basic.yaml
+      name: smoke-tests

@@ -1,0 +1,55 @@
+- cmd: print
+  delay: 0.0001
+  lines:
+  - "Trying ::1..."
+  - "Connected to localhost."
+  - "Escape character is '^]'."
+  - "Cubietruck 7118 [115200 N81]"
+  - "U-Boot SPL 2014.10+dfsg1-3 (Feb 21 2015 - 21:59:32)"
+  - "DRAM: 2048 MiB"
+  - "CPU: 960000000Hz, AXI/AHB/APB: 3/2/2"
+  - "U-Boot 2014.10+dfsg1-3 (Feb 21 2015 - 21:59:32) Allwinner Technology"
+  - "CPU:   Allwinner A20 (SUN7I)"
+  - "I2C:   ready"
+  - "DRAM:  2 GiB"
+  - "MMC:   SUNXI SD/MMC: 0"
+  - "In:    serial"
+  - "Out:   serial"
+  - "Err:   serial"
+  - "SCSI:  SUNXI SCSI INIT"
+  - "SATA link 0 timeout."
+  - "AHCI 0001.0100 32 slots 1 ports 3 Gbps 0x1 impl SATA mode"
+  - "flags: ncq stag pm led clo only pmp pio slum part ccc apst"
+  - "Net:   dwmac.1c50000"
+  - "Hit any key to stop autoboot:  3"
+
+- cmd: print
+  delay: 0.001
+  interrupt: True
+  lines:
+  - "Hit any key to stop autoboot:  1  "
+  - "Hit any key to stop autoboot:  0  "
+
+- cmd: wait
+  for: "setenv autoload no"
+  prompt: "sun7i# "
+
+- cmd: wait
+  for: "setenv initrd_high 0xffffffff"
+  prompt: "sun7i# "
+
+- cmd: wait
+  for: "setenv fdt_high 0xffffffff"
+  prompt: "sun7i# "
+
+- cmd: wait
+  for: dhcp
+  prompt: "sun7i# "
+
+- cmd: print
+  lines:
+  - "dwmac.1c50000 Waiting for PHY auto negotiation to complete......... TIMEOUT !"
+  - "dwmac.1c50000: No link."
+
+- cmd: sleep
+  value: 5
