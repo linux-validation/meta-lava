@@ -238,7 +238,7 @@ def check_result(name, result, config):
             if _str_to_dict(key, result) != config[key]:
                 failing_keys.append(key)
         if failing_keys:
-            LOG.error("--> %s [FAIL] (wrong %s)", name, ",".join(failing_keys))
+            LOG.error("--> %s [FAIL] (wrong %s)", name, ", ".join(failing_keys))
             return 1
         else:
             LOG.info("--> %s [PASS]", name)
