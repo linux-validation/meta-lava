@@ -1,5 +1,5 @@
-device_type_prefix: cubietruck
-description: "[bootloader] dhcp failure"
+device_type_prefix: panda
+description: "[bootloader] dhcp failure 2"
 timeout: 240
 results:
   lava.validate: pass
