@@ -403,10 +403,7 @@
   - "[   14.946387] Segment Routing with IPv6"
   - "OK"
   - "/bin/sh: can't access tty; job control turned off"
-
-- cmd: wait
-  for: "export PS1=\"lava-test: # \""
-  prompt: "/ # "
+  - "/ # "
 
 - cmd: sleep
   value: 5

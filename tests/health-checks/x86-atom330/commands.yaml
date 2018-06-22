@@ -451,7 +451,7 @@
   - "/bin/sh: can't access tty; job control turned off"
 
 - cmd: wait
-  for: "export PS1=\"lava-test: # \""
+  for: "export SHELL=/bin/bash"
   prompt: "/ # "
 
 - cmd: print

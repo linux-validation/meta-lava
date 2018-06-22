@@ -549,12 +549,12 @@
   - "permitted by applicable law."
 
 - cmd: wait
-  for: "export PS1=\"lava-test: # \""
+  for: "export SHELL=/bin/bash"
   prompt: "root@jessie:~# "
 
 - cmd: wait
   for: "/lava-\\d+/bin/lava-test-runner /lava-(?P<job_id>\\d+)/0"
-  prompt: "lava-test: # "
+  prompt: "root@jessie:~# "
 
 - cmd: print
   lines:
@@ -627,8 +627,7 @@
   - "+ set +x"
   - "<LAVA_SIGNAL_ENDRUN 0_smoke-tests {job_id}_1.6.2.4.1>"
   - "<LAVA_TEST_RUNNER>: 0_smoke-tests exited with: 0"
-  - "0_smoke-tests-946684815"
-  - "<LAVA_TEST_RUNNER>: exiting lava-test-runner"
+  - "<LAVA_TEST_RUNNER EXIT>"
 
 - cmd: sleep
   value: 5

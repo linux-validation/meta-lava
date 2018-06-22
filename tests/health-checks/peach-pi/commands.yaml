@@ -673,10 +673,7 @@
   - "[    9.110890] Console: switching to colour frame buffer device 240x67"
   - "[    9.228077] exynos-drm exynos-drm: fb0:  frame buffer device"
   - "/bin/sh: can't access tty; job control turned off"
-
-- cmd: wait
-  for: "export PS1=\"lava-test: # \""
-  prompt: "/ # "
+  - "/ # "
 
 - cmd: print
   lines:
