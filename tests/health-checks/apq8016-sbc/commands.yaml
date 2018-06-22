@@ -179,14 +179,6 @@
   prompt: "=> "
 
 - cmd: wait
-  for: "setenv initrd_high 0xffffffffffffffff"
-  prompt: "=> "
-
-- cmd: wait
-  for: "setenv fdt_high 0xffffffffffffffff"
-  prompt: "=> "
-
-- cmd: wait
   for: "dhcp"
   prompt: "=> "
 
@@ -244,7 +236,7 @@
   - "done"
 
 - cmd: wait
-  for: "tftp 0x82000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
+  for: "tftp 0x82e00000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "=> "
 
 - cmd: print
@@ -285,7 +277,7 @@
   prompt: "=> "
 
 - cmd: wait
-  for: "tftp 0x81e00000 (?P<dtb>\\d+/[\\w_-]+/dtb/apq8016-sbc.dtb)"
+  for: "tftp 0x82000000 (?P<dtb>\\d+/[\\w_-]+/dtb/apq8016-sbc.dtb)"
   prompt: "=> "
 
 - cmd: print
@@ -317,7 +309,7 @@
   prompt: "=> "
 
 - cmd: wait
-  for: "booti 0x80080000 0x82000000 0x81e00000"
+  for: "booti 0x80080000 0x82e00000 0x82000000"
   prompt: "=> "
 
 - cmd: print
