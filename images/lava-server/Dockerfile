@@ -42,24 +42,27 @@ COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 # Install lava-server and lava-dispatcher from git
 RUN chmod 755 /root && \
     git clone $LAVA_GIT /root/lava && \
+    rm -rf /etc/lava-server/dispatcher-config/device-types && \
+    rm -rf /usr/lib/python3/dist-packages/lava_common && \
+    rm -rf /usr/lib/python3/dist-packages/lava_dispatcher && \
     rm -rf /usr/lib/python3/dist-packages/lava_results_app && \
     rm -rf /usr/lib/python3/dist-packages/lava_scheduler_app && \
     rm -rf /usr/lib/python3/dist-packages/lava_server && \
     rm -rf /usr/lib/python3/dist-packages/linaro_django_xmlrpc && \
-    rm -rf /etc/lava-server/dispatcher-config/device-types && \
+    rm -f /usr/sbin/lava-run && \
     rm -f /usr/bin/lava-server && \
+    rm -f /usr/bin/lava-slave && \
+    ln -s /root/lava/lava_scheduler_app/tests/device-types /etc/lava-server/dispatcher-config/device-types && \
+    ln -s /root/lava/lava_dispatcher /usr/lib/python3/dist-packages/lava_dispatcher && \
+    ln -s /root/lava/lava_common /usr/lib/python3/dist-packages/lava_common && \
     ln -s /root/lava/lava_results_app /usr/lib/python3/dist-packages/lava_results_app && \
     ln -s /root/lava/lava_scheduler_app /usr/lib/python3/dist-packages/lava_scheduler_app && \
     ln -s /root/lava/lava_server /usr/lib/python3/dist-packages/lava_server && \
     ln -s /root/lava/linaro_django_xmlrpc /usr/lib/python3/dist-packages/linaro_django_xmlrpc && \
-    ln -s /root/lava/lava_scheduler_app/tests/device-types /etc/lava-server/dispatcher-config/device-types && \
+    ln -s /root/lava/lava/dispatcher/lava-run /usr/sbin/lava-run && \
     ln -s /root/lava/lava_server/manage.py /usr/bin/lava-server && \
-    service postgresql start && lava-server manage migrate && service postgresql stop && \
-    rm -rf /usr/lib/python3/dist-packages/lava_dispatcher && \
-    rm -rf /usr/bin/lava-slave /usr/sbin/lava-run && \
-    ln -s /root/lava/lava_dispatcher /usr/lib/python3/dist-packages/lava_dispatcher && \
     ln -s /root/lava/lava/dispatcher/lava-slave /usr/bin/lava-slave && \
-    ln -s /root/lava/lava/dispatcher/lava-run /usr/sbin/lava-run
+    service postgresql start && lava-server manage migrate && service postgresql stop
 
 # Create minified files
 COPY minify.sh /root/
