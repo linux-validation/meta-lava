@@ -206,9 +206,9 @@ def docker_run(client, name, config):
 
 
 def load_configuration(options):
-    config = yaml.load(options.config.read())
+    config = yaml.safe_load(options.config.read())
     with open(config["cache"]["resources"], "r") as f_in:
-        config["cache"]["urls"] = yaml.load(f_in)
+        config["cache"]["urls"] = yaml.safe_load(f_in)
 
     if options.tests:
         config["tests"]["directories"] = options.tests
@@ -255,7 +255,7 @@ def run_test(proxy, counter, path, global_config, httpd):
     failures = 0
     with path.open("r") as f_conf:
         # TODO: handle errors
-        config = yaml.load(f_conf)
+        config = yaml.safe_load(f_conf)
 
     # Build uniq device-type
     dt_prefix = config["device_type_prefix"]
@@ -305,7 +305,7 @@ def run_test(proxy, counter, path, global_config, httpd):
         for res_str in config["results"]:
             suite, case = res_str.split(".")
             try:
-                results = yaml.load(proxy.results.get_testcase_results_yaml(job_id, suite, case))
+                results = yaml.safe_load(proxy.results.get_testcase_results_yaml(job_id, suite, case))
             except xmlrpc.client.Fault as exc:
                 if config["results"][res_str] is None:
                     LOG.info("--> %s [PASS] (missing as expected)", res_str)
