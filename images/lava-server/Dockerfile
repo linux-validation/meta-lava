@@ -22,7 +22,7 @@ COPY production-repo.key.asc /tmp
 RUN apt-key add /tmp/production-repo.key.asc && rm /tmp/production-repo.key.asc
 RUN apt-get update && \
     service postgresql start && \
-    apt-get install --no-install-recommends -y gunicorn3 python3-dateutil && \
+    apt-get install --no-install-recommends -y gunicorn3 python3-dateutil python3-nose && \
     apt-get install --no-install-recommends -y -t stretch-backports python-django-tables2 python3-django-tables2 && \
     apt-get install --no-install-recommends -y -t stretch-backports lava-server lava-server-doc && \
     service postgresql stop
