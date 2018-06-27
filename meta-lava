@@ -331,16 +331,14 @@ def run_test(proxy, counter, path, global_config, httpd):
 
                 new_failures = 0
                 method = httpd.histories[url]["method"]
+                if method != callbacks[url]["method"]:
+                    LOG.error("--> %s [FAIL] (wrong method)", url)
+                    new_failures += 1
+
                 if callbacks[url].get("format") == "json":
                     data = httpd.histories[url]["json"]
                 else:
                     data = httpd.histories[url]["query"]
-
-                #for k in data.keys():
-                #    LOG.debug("- %s: %s", k, data[k])
-                if method != callbacks[url]["method"]:
-                    LOG.error("--> %s [FAIL] (wrong method)", url)
-                    new_failures += 1
 
                 for k in callbacks[url].get("exact", {}).keys():
                     if data.get(k) != callbacks[url]["exact"][k]:
@@ -349,6 +347,21 @@ def run_test(proxy, counter, path, global_config, httpd):
                 for k in callbacks[url].get("present", []):
                     if k not in data:
                         LOG.error("--> %s [FAIL] (missing data %s)", url, k)
+                        new_failures += 1
+
+                if "definition" in callbacks[url]:
+                    job_def = data[callbacks[url]["definition"]]
+                    ref_def = "\n".join(job)
+                    if yaml.safe_load(job_def) != yaml.safe_load(ref_def):
+                        LOG.error("--> %s [FAIL] (wrong definition)", url)
+                        new_failures += 1
+
+                if "logs" in callbacks[url]:
+                    job_logs = yaml.load(data[callbacks[url]["logs"]])
+                    (_, ref_logs) = proxy.scheduler.jobs.logs(job_id, 0)
+                    ref_logs = yaml.load(str(ref_logs))
+                    if job_logs != ref_logs:
+                        LOG.error("--> %s [FAIL] (wrong logs)", url)
                         new_failures += 1
 
                 del httpd.histories[url]
@@ -457,7 +470,7 @@ def main():
     parser.add_argument("config", type=argparse.FileType("r"),
                         help="configuration file")
 
-    git_parser = parser.add_argument_group("git trees")
+    git_parser = parser.add_argument_group("git tree")
     git_parser.add_argument("--git", default=None,
                             help="Git repository for lava")
 
