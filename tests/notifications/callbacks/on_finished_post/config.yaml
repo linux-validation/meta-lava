@@ -35,3 +35,5 @@ callbacks:
     - end_time
     - submit_time
     - actual_device_id
+    logs: log
+    definition: definition
