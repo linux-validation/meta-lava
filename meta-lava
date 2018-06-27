@@ -361,7 +361,7 @@ def run_test(proxy, counter, path, global_config, httpd):
         return failures
 
     LOG.error("--> unable to run the test")
-    return failures
+    return failures + 1
 
 
 def run_tests(proxy, config, httpd):
