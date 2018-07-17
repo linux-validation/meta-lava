@@ -2,10 +2,10 @@
 
 echo "Upgrading to latest version"
 cd /root/lava
-git pull
+git pull --rebase
 cd -
 cd /root/DummySys
-git pull
+git pull --rebase
 cd -
 echo "done"
 echo

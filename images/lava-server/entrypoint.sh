@@ -18,7 +18,7 @@ echo
 
 echo "Upgrading to latest version"
 cd /root/lava
-git pull
+git pull --rebase
 cd -
 lava-server manage migrate
 echo "done"
