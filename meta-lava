@@ -343,6 +343,7 @@ def run_test(proxy, counter, path, global_config, httpd):
                 for k in callbacks[url].get("exact", {}).keys():
                     if data.get(k) != callbacks[url]["exact"][k]:
                         LOG.error("--> %s [FAIL] (invalid data %s)", url, k)
+                        LOG.debug("---> %s", data.get(k))
                         new_failures += 1
                 for k in callbacks[url].get("present", []):
                     if k not in data:
