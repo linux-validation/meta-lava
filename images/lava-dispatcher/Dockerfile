@@ -2,8 +2,6 @@ FROM debian:stretch-backports
 
 LABEL maintener="Rémi Duraffort <remi.duraffort@linaro.org>"
 
-ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
-
 # Install some dependencies
 RUN apt-get update && \
     apt-get install --no-install-recommends -y apt-transport-https ca-certificates dfu-util gnupg git patch tftp
@@ -20,6 +18,7 @@ RUN apt-get update && \
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
 # Install lava from git
+ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
 RUN chmod 755 /root && \
     git clone $LAVA_GIT /root/lava && \
     rm -rf /usr/lib/python3/dist-packages/lava_common && \

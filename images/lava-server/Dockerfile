@@ -7,8 +7,6 @@ EXPOSE 5500
 EXPOSE 5555
 EXPOSE 5556
 
-ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
-
 # Install postgresql first
 RUN apt-get update && \
     apt-get install --no-install-recommends -y postgresql
@@ -40,6 +38,7 @@ RUN apt-get install --no-install-recommends -y -t stretch-backports lava-coordin
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
 # Install lava-server and lava-dispatcher from git
+ARG LAVA_GIT=https://git.linaro.org/lava/lava.git
 RUN chmod 755 /root && \
     git clone $LAVA_GIT /root/lava && \
     rm -rf /etc/lava-server/dispatcher-config/device-types && \
