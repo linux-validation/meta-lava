@@ -16,7 +16,6 @@ actions:
      to: tftp
      kernel:
          url: {{ META_LAVA_CACHE }}/tegra124.zimage
-         type: image
      ramdisk:
          url: {{ META_LAVA_CACHE }}/tegra124.ramdisk
          compression: gz

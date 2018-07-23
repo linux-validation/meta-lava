@@ -48,7 +48,7 @@
   - "in-header: 03 59 00 00 04 00 00 00 "
   - "in-data: 80 20 00 00 "
   - "Phase 1"
-  - "FMAP: Found \\"FLASH\\" version 1.1 at 100000."
+  - "FMAP: Found \"FLASH\" version 1.1 at 100000."
   - "FMAP: base = 0 size = 400000 #areas = 21"
   - "FMAP: area GBB found @ 101000 (978688 bytes)"
   - "VB2:vb2_check_recovery() Recovery reason from previous boot: 0x0 / 0x0"
@@ -112,7 +112,7 @@
   - "sdram_size_mb: Total SDRAM (MB): 2048"
   - "Manufacturer: ef"
   - "SF: Detected W25Q32DW with sector size 0x1000, total 0x400000"
-  - "FMAP: Found \\"FLASH\\" version 1.1 at 100000."
+  - "FMAP: Found \"FLASH\" version 1.1 at 100000."
   - "FMAP: base = 0 size = 400000 #areas = 21"
   - "FMAP: area RO_VPD found @ 1f0000 (65536 bytes)"
   - "WARNING: RO_VPD is uninitialized or empty."
@@ -811,6 +811,7 @@
   - "Starting network..."
   - "Starting dropbear sshd: OK"
   - "/bin/sh: can't access tty; job control turned off"
+  - "/ # "
 
 - cmd: sleep
   value: 5
