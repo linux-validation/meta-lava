@@ -29,9 +29,8 @@ actions:
   - boot:
      timeout:
        minutes: 2
-     method: u-boot
+     method: depthcharge
      commands: ramdisk
-     type: image
      prompts:
        - 'linaro-test'
        - '/ #'

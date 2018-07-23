@@ -1,0 +1,6 @@
+device_type_prefix: tegra124-nyan-big
+description: "[health check] tegra124-nyan-big"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
