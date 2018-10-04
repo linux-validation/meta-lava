@@ -169,7 +169,7 @@ def docker_build(options, client, name, config):
               str(buildargs))
     # TODO: make this an absolute path
     # TODO: what happen when it's failing?
-    image = client.images.build(path=config["directory"], tag=tag,
+    image, _ = client.images.build(path=config["directory"], tag=tag,
                                 nocache=nocache, rm=True, buildargs=buildargs)
     LOG.debug("--> id=%s", image.id)
     return image.id
