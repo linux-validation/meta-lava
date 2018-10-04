@@ -1,10 +1,13 @@
 FROM debian:stretch-backports
 
-LABEL maintener="Rémi Duraffort <remi.duraffort@linaro.org>"
+LABEL maintainer="Rémi Duraffort <remi.duraffort@linaro.org>"
+
+ENV DEBIAN_FRONTEND noninteractive
 
 # Install some dependencies
-RUN apt update
-RUN apt install --no-install-recommends -y python3
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends --yes python3 && \
+    apt-get clean
 
 # Entry point
 COPY entrypoint.sh /root/
