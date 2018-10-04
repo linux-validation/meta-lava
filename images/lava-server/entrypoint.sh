@@ -1,5 +1,9 @@
 #!/bin/sh
 
+set -e
+
+[ -n "$1" ] && exec "$@"
+
 # Install signal handler
 trap "echo '\\nSignal received...'" HUP INT QUIT TERM
 
@@ -12,6 +16,11 @@ LAVA_PUBLISHER_PID=0
 # Start all services
 echo "Starting postgresql"
 /etc/init.d/postgresql start
+echo "done"
+echo
+
+echo "Applying migrations"
+lava-server manage migrate
 echo "done"
 echo
 
