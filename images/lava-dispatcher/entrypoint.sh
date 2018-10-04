@@ -3,9 +3,7 @@
 set -e
 
 echo "Upgrading to latest version"
-cd /root/DummySys
-git pull --rebase
-cd -
+(cd /root/DummySys && git pull --rebase)
 echo "done"
 echo
 
@@ -17,7 +15,7 @@ echo
 echo "Starting command"
 if [ -n "$1" ]
 then
-  exec $@
+  exec "$@"
 else
   exec bash
 fi

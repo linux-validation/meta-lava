@@ -1,26 +1,17 @@
 #!/bin/sh
 
-LEAVING=0
+# Install signal handler
+trap "echo '\\nSignal received...'" HUP INT QUIT TERM
 
+# Keep track of the PIDs
 GUNICORN_PID=0
 LAVA_LOGS_PID=0
 LAVA_MASTER_PID=0
 LAVA_PUBLISHER_PID=0
 
-# Trap signals
-trap "LEAVING=1" HUP INT QUIT TERM
-
 # Start all services
 echo "Starting postgresql"
 /etc/init.d/postgresql start
-echo "done"
-echo
-
-echo "Upgrading to latest version"
-cd /root/lava
-git pull --rebase
-cd -
-lava-server manage migrate
 echo "done"
 echo
 
@@ -58,43 +49,38 @@ LAVA_MASTER_PID=$!
 echo "done"
 echo
 
-# Create the user and token
-lava-server manage shell -c "from django.contrib.auth.models import User; User.objects.create_superuser('admin', 'admin@example.com', 'admin')"
+# Create an admin token
 lava-server manage tokens add --user admin --secret admin
 
-echo "Waiting for a signal"
-while [ $LEAVING = 0 ]
-do
-  sleep 5
-done
+echo "Wait for a signal"
+cd /var/log/lava-server
+tail -f --retry django.log gunicorn.log lava-logs.log lava-master.log lava-publisher.log
 
 # Stopping services
-if [ $LAVA_LOGS_PID != 0 ]
-then
-  echo "stopping lava-logs"
-  kill $LAVA_LOGS_PID
-  wait $LAVA_LOGS_PID
-fi
+echo "killing:"
+echo "* lava-logs \$$LAVA_LOGS_PID"
+kill $LAVA_LOGS_PID
+echo "* lava-master \$$LAVA_MASTER_PID"
+kill $LAVA_MASTER_PID
+echo "* lava-publisher \$$LAVA_PUBLISHER_PID"
+kill $LAVA_PUBLISHER_PID
+echo "* gunicorn \$$GUNICORN_PID"
+kill $GUNICORN_PID
+echo "* apache2"
+/etc/init.d/apache2 stop
+echo "* lava-coordinator"
+/etc/init.d/lava-coordinator stop
 
-if [ $LAVA_MASTER_PID != 0 ]
-then
-  echo "stopping lava-master"
-  kill $LAVA_MASTER_PID
-  wait $LAVA_MASTER_PID
-fi
+echo "Waiting for:"
+echo "* lava-logs"
+wait $LAVA_LOGS_PID || true
+echo "* lava-master"
+wait $LAVA_MASTER_PID || true
+echo "* lava-publisher"
+wait $LAVA_PUBLISHER_PID || true
+echo "* gunicorn"
+wait $GUNICORN_PID || true
 
-if [ $LAVA_PUBLISHER_PID != 0 ]
-then
-  echo "stopping lava-publisher"
-  kill $LAVA_PUBLISHER_PID
-  wait $LAVA_PUBLISHER_PID
-fi
-
-if [ $GUNICORN_PID != 0 ]
-then
-  echo "stopping gunicorn"
-  kill $GUNICORN_PID
-  wait $GUNICORN_PID
-fi
-
-echo "exited $0"
+echo "killing postgresql"
+/etc/init.d/postgresql stop
+echo "done"
