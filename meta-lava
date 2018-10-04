@@ -120,7 +120,7 @@ class RequestsTransport(xmlrpc.client.Transport):
         try:
             response = None
             response = requests.post(url, data=data, headers=headers,
-                                     timeout=20)
+                                     timeout=60)
             response.raise_for_status()
             return self.parse_response(response)
         except xmlrpc.client.Fault:
