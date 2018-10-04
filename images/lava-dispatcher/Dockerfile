@@ -4,8 +4,11 @@ FROM hub.lavasoftware.org/lava/lava/lava-dispatcher$VERSION
 ENV DEBIAN_FRONTEND noninteractive
 
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends --yes dfu-util git patch tftp && \
+    apt-get install --no-install-recommends --yes git patch tftp && \
     apt-get clean
+
+# Add lava-coordinator configuration
+COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
 # Install DummySys
 RUN git clone https://framagit.org/ivoire/DummySys /root/DummySys

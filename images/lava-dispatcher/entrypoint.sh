@@ -1,9 +1,8 @@
 #!/bin/sh
 
+set -e
+
 echo "Upgrading to latest version"
-cd /root/lava
-git pull --rebase
-cd -
 cd /root/DummySys
 git pull --rebase
 cd -
@@ -12,6 +11,13 @@ echo
 
 echo "Starting tftpd"
 /etc/init.d/tftpd-hpa start
+echo "done"
+echo
 
 echo "Starting command"
-exec "$@"
+if [ -n "$1" ]
+then
+  exec $@
+else
+  exec bash
+fi
