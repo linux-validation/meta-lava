@@ -161,10 +161,7 @@ def docker_build(options, client, name, config):
     LOG.info("-> %s", name)
     tag = config.get("tag")
     nocache = not config.get("cache", options.cache)
-    buildargs = {}
-    if options.git is not None:
-        buildargs["LAVA_GIT"] = options.git
-
+    buildargs = {"VERSION": options.version}
     LOG.debug("--> tag=%s, cache=%s, buildargs=%s", tag, not nocache,
               str(buildargs))
     # TODO: make this an absolute path
@@ -470,10 +467,8 @@ def main():
                         help="Wait for user input when tests has ran")
     parser.add_argument("config", type=argparse.FileType("r"),
                         help="configuration file")
-
-    git_parser = parser.add_argument_group("git tree")
-    git_parser.add_argument("--git", default=None,
-                            help="Git repository for lava")
+    parser.add_argument("version", type=str,
+                        help="lava version to use")
 
     parser.add_argument("tests", type=str, nargs="*",
                         help="tests pattern")
