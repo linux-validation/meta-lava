@@ -26,6 +26,8 @@ codestyle:
 sast:
   stage: analyze
   image: docker:stable
+  tags:
+  - dind
   variables:
     DOCKER_DRIVER: overlay2
   allow_failure: true
