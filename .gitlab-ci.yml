@@ -4,15 +4,6 @@ stages:
 ###########
 # Analyze #
 ###########
-codestyle:
-  stage: analyze
-  image: debian:9
-  before_script:
-  - apt-get update -qq
-  - apt-get install --no-install-recommends -y pycodestyle
-  script:
-  - pycodestyle --ignore=E501,W503 meta-lava
-
 black:
   stage: analyze
   image: debian:buster
@@ -22,3 +13,30 @@ black:
   - pip3 install black
   script:
   - LC_ALL=C.UTF-8 LANG=C.UTF-8 black --check meta-lava
+
+codestyle:
+  stage: analyze
+  image: debian:9
+  before_script:
+  - apt-get update -qq
+  - apt-get install --no-install-recommends -y pycodestyle
+  script:
+  - pycodestyle --ignore=E501,W503 meta-lava
+
+sast:
+  stage: analyze
+  image: docker:stable
+  variables:
+    DOCKER_DRIVER: overlay2
+  allow_failure: true
+  services:
+    - docker:stable-dind
+  script:
+    - export SP_VERSION=$(echo "$CI_SERVER_VERSION" | sed 's/^\([0-9]*\)\.\([0-9]*\).*/\1-\2-stable/')
+    - docker run
+        --env SAST_CONFIDENCE_LEVEL="${SAST_CONFIDENCE_LEVEL:-3}"
+        --volume "$PWD:/code"
+        --volume /var/run/docker.sock:/var/run/docker.sock
+        "registry.gitlab.com/gitlab-org/security-products/sast:$SP_VERSION" /app/bin/run /code
+  artifacts:
+    paths: [gl-sast-report.json]
