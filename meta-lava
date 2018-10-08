@@ -166,6 +166,8 @@ def docker_build(options, client, name, config):
     tag = config.get("tag")
     nocache = not config.get("cache", options.cache)
     buildargs = {"VERSION": options.version}
+    if options.hub is not None:
+        buildargs["HUB"] = options.hub
     LOG.debug("--> tag=%s, cache=%s, buildargs=%s", tag, not nocache, str(buildargs))
     # TODO: make this an absolute path
     # TODO: what happen when it's failing?
@@ -495,6 +497,7 @@ def main():
         action="store_false",
         help="Do not use docker caching",
     )
+    parser.add_argument("--hub", default=None, help="docker hub to use for base images")
     parser.add_argument(
         "--wait",
         default=False,

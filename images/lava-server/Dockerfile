@@ -1,5 +1,6 @@
+ARG HUB=hub.lavasoftware.org/lava/lava/
 ARG VERSION
-FROM hub.lavasoftware.org/lava/lava/lava-server$VERSION
+FROM ${HUB}lava-server${VERSION}
 
 EXPOSE 80
 EXPOSE 5500
