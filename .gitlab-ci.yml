@@ -6,19 +6,12 @@ stages:
 ###########
 black:
   stage: analyze
-  image: debian:buster
-  before_script:
-  - apt-get update -qq
-  - apt-get install --no-install-recommends -y python3-pip python3-setuptools
-  - pip3 install black
+  image: hub.lavasoftware.org/lava/ci-images/codestyle
   script:
   - LC_ALL=C.UTF-8 LANG=C.UTF-8 black --check meta-lava
 
 codestyle:
   stage: analyze
-  image: debian:9
-  before_script:
-  - apt-get update -qq
-  - apt-get install --no-install-recommends -y pycodestyle
+  image: hub.lavasoftware.org/lava/ci-images/codestyle
   script:
   - pycodestyle --ignore=E501,W503 meta-lava
