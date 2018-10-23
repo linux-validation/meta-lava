@@ -262,6 +262,24 @@ def check_result(name, result, config):
     return 0
 
 
+def publish(options, failures):
+    # TODO: set the token
+    headers = {}
+    # Build a lava like notification payload
+    md = {
+        "device.type": "meta-lava",
+        "device.name": "meta-lava",
+        "job.name": "meta-lava",
+        "job.type": "meta",
+        "lab.name": "meta-lava",
+        "slave.version": options.version.lstrip("/:"),
+    }
+    data = {"id": 0, "definition": yaml.safe_dump({"metadata": md})}
+    if failures == 0:
+        data["health_string"] = "Incomplete" if failures else "Complete"
+    requests.post(options.publish_url, json=data, timeout=10, headers=headers)
+
+
 def run_test(proxy, counter, path, global_config, httpd):
     failures = 0
     with path.open("r") as f_conf:
@@ -498,11 +516,20 @@ def main():
         help="Do not use docker caching",
     )
     parser.add_argument("--hub", default=None, help="docker hub to use for base images")
-    parser.add_argument(
+    exclusive = parser.add_mutually_exclusive_group()
+    exclusive.add_argument(
         "--wait",
         default=False,
         action="store_true",
         help="Wait for user input when tests has ran",
+    )
+    exclusive.add_argument(
+        "--publish", default=False, action="store_true", help="Publish the result"
+    )
+    parser.add_argument(
+        "--publish-url",
+        default="https://federation.lavasoftware.org/api/v0.1/jobs/",
+        help="Url where to publish results",
     )
     parser.add_argument(
         "config", type=argparse.FileType("r"), help="configuration file"
@@ -574,6 +601,9 @@ def main():
             LOG.info("Waiting for a signal")
             with contextlib.suppress(KeyboardInterrupt):
                 signal.pause()
+        elif options.publish:
+            LOG.info("Publishing results to %s", options.publish_url)
+            publish(options, failures)
         return failures
 
     except Exception as exc:
