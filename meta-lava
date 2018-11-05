@@ -276,8 +276,7 @@ def publish(options, failures):
         "slave.arch": "amd64",
     }
     data = {"id": 0, "definition": yaml.safe_dump({"metadata": md})}
-    if failures == 0:
-        data["health_string"] = "Incomplete" if failures else "Complete"
+    data["health_string"] = "Incomplete" if failures else "Complete"
     requests.post(options.publish_url, json=data, timeout=10, headers=headers)
 
 
