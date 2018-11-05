@@ -273,6 +273,7 @@ def publish(options, failures):
         "job.type": "meta",
         "lab.name": "meta-lava",
         "slave.version": options.version.lstrip("/:"),
+        "slave.arch": "amd64",
     }
     data = {"id": 0, "definition": yaml.safe_dump({"metadata": md})}
     if failures == 0:
