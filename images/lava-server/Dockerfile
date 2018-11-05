@@ -1,6 +1,6 @@
-ARG HUB=hub.lavasoftware.org/lava/lava/
+ARG HUB=hub.lavasoftware.org/lava/lava/amd64/
 ARG VERSION
-FROM ${HUB}lava-server${VERSION}
+FROM ${HUB}lava-server:${VERSION}
 
 EXPOSE 80
 EXPOSE 5500

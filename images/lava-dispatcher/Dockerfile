@@ -1,6 +1,6 @@
-ARG HUB=hub.lavasoftware.org/lava/lava/
+ARG HUB=hub.lavasoftware.org/lava/lava/amd64/
 ARG VERSION
-FROM ${HUB}lava-dispatcher${VERSION}
+FROM ${HUB}lava-dispatcher:${VERSION}
 
 ENV DEBIAN_FRONTEND noninteractive
 
