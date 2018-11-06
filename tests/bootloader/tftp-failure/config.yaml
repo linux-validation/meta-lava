@@ -10,4 +10,4 @@ results:
   lava.job:
     result: fail
     metadata.error_type: Infrastructure
-    metadata.error_msg: "matched a bootloader error message: Retry count exceeded 4"
+    metadata.error_msg: "matched a bootloader error message: 'Retry count exceeded' (4)"

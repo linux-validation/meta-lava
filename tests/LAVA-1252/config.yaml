@@ -1,8 +1,0 @@
-device_type_prefix: qemu
-description: "[LAVA-1252] device without configuration"
-timeout: 60
-results:
-  lava.job:
-    result: fail
-    metadata.error_type: Configuration
-    metadata.error_msg: Missing device configuration
