@@ -236,6 +236,64 @@ def _str_to_dict(query, data):
     return data
 
 
+def check_callbacks(config, httpd, job, job_id, proxy):
+    callbacks = config.get("callbacks", {})
+    failures = 0
+    for url in callbacks:
+        try:
+            if callbacks[url].get("missing", False):
+                if url in httpd.histories:
+                    LOG.error("--> %s [FAIL] (should not exists)")
+                    failures += 1
+                else:
+                    LOG.debug("--> %s [PASS] (not called as expected)", url)
+                continue
+
+            new_failures = 0
+            method = httpd.histories[url]["method"]
+            if method != callbacks[url]["method"]:
+                LOG.error("--> %s [FAIL] (wrong method)", url)
+                new_failures += 1
+
+            data = httpd.histories[url]["query"]
+            if callbacks[url].get("format") == "json":
+                data = httpd.histories[url]["json"]
+
+            for k in callbacks[url].get("exact", {}).keys():
+                if data.get(k) != callbacks[url]["exact"][k]:
+                    LOG.error("--> %s [FAIL] (invalid data %s)", url, k)
+                    LOG.debug("---> %s", data.get(k))
+                    new_failures += 1
+            for k in callbacks[url].get("present", []):
+                if k not in data:
+                    LOG.error("--> %s [FAIL] (missing data %s)", url, k)
+                    new_failures += 1
+
+            if "definition" in callbacks[url]:
+                job_def = data[callbacks[url]["definition"]]
+                ref_def = "\n".join(job)
+                if yaml.safe_load(job_def) != yaml.safe_load(ref_def):
+                    LOG.error("--> %s [FAIL] (wrong definition)", url)
+                    new_failures += 1
+
+            if "logs" in callbacks[url]:
+                job_logs = yaml.load(data[callbacks[url]["logs"]])
+                (_, ref_logs) = proxy.scheduler.jobs.logs(job_id, 0)
+                ref_logs = yaml.load(str(ref_logs))
+                if job_logs != ref_logs:
+                    LOG.error("--> %s [FAIL] (wrong logs)", url)
+                    new_failures += 1
+
+            del httpd.histories[url]
+            if new_failures == 0:
+                LOG.debug("--> %s [PASS]", url)
+            failures += new_failures
+        except KeyError:
+            LOG.error("--> %s [FAIL] (query not found)", url)
+            failures += 1
+    return failures
+
+
 def check_result(name, result, config):
     if isinstance(config, dict):
         # Start by checking the result
@@ -355,61 +413,7 @@ def run_test(proxy, counter, path, global_config, httpd):
             for result in results:
                 failures += check_result(res_str, result, config["results"][res_str])
 
-        callbacks = config.get("callbacks", {})
-        for url in callbacks:
-            try:
-                if callbacks[url].get("missing", False):
-                    if url in httpd.histories:
-                        LOG.error("--> %s [FAIL] (should not exists)")
-                        failures += 1
-                    else:
-                        LOG.debug("--> %s [PASS] (not called as expected)", url)
-                    continue
-
-                new_failures = 0
-                method = httpd.histories[url]["method"]
-                if method != callbacks[url]["method"]:
-                    LOG.error("--> %s [FAIL] (wrong method)", url)
-                    new_failures += 1
-
-                if callbacks[url].get("format") == "json":
-                    data = httpd.histories[url]["json"]
-                else:
-                    data = httpd.histories[url]["query"]
-
-                for k in callbacks[url].get("exact", {}).keys():
-                    if data.get(k) != callbacks[url]["exact"][k]:
-                        LOG.error("--> %s [FAIL] (invalid data %s)", url, k)
-                        LOG.debug("---> %s", data.get(k))
-                        new_failures += 1
-                for k in callbacks[url].get("present", []):
-                    if k not in data:
-                        LOG.error("--> %s [FAIL] (missing data %s)", url, k)
-                        new_failures += 1
-
-                if "definition" in callbacks[url]:
-                    job_def = data[callbacks[url]["definition"]]
-                    ref_def = "\n".join(job)
-                    if yaml.safe_load(job_def) != yaml.safe_load(ref_def):
-                        LOG.error("--> %s [FAIL] (wrong definition)", url)
-                        new_failures += 1
-
-                if "logs" in callbacks[url]:
-                    job_logs = yaml.load(data[callbacks[url]["logs"]])
-                    (_, ref_logs) = proxy.scheduler.jobs.logs(job_id, 0)
-                    ref_logs = yaml.load(str(ref_logs))
-                    if job_logs != ref_logs:
-                        LOG.error("--> %s [FAIL] (wrong logs)", url)
-                        new_failures += 1
-
-                del httpd.histories[url]
-                if new_failures == 0:
-                    LOG.debug("--> %s [PASS]", url)
-                failures += new_failures
-            except KeyError:
-                LOG.error("--> %s [FAIL] (query not found)", url)
-                failures += 1
-        return failures
+        return failures + check_callbacks(config, httpd, job, job_id, proxy)
 
     LOG.error("--> unable to run the test")
     return failures + 1
