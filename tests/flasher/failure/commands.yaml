@@ -1,0 +1,7 @@
+- cmd: print
+  delay: 0.0001
+  lines:
+  - "Trying ::1..."
+  - "Connected to localhost."
+  - "Escape character is '^]'."
+  - "Connection closed by foreign host."

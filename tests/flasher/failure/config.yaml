@@ -1,0 +1,9 @@
+device_type_prefix: b2260
+description: "[flasher] failure"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job:
+    result: fail
+    metadata.error_type: Job
+    metadata.error_msg: Unable to flash the device

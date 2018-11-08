@@ -1,0 +1,29 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  connection:
+    minutes: 2
+priority: medium
+visibility: public
+
+actions:
+- deploy:
+    timeout:
+      minutes: 4
+    to: flasher
+    os: oe
+    images:
+      kernel:
+        url: {{ META_LAVA_CACHE }}/b2260.uimage
+      ramdisk:
+        url: {{ META_LAVA_CACHE }}/b2260.ramdisk
+      dtb:
+        url: {{ META_LAVA_CACHE }}/b2260.dtb
+
+- boot:
+    method: minimal
+    prompts:
+    - '/ #'
