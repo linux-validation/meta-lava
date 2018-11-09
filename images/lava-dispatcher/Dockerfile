@@ -25,6 +25,7 @@ COPY overwrites/dfu-util /root/bin/dfu-util
 COPY overwrites/mount /root/bin/mount
 COPY overwrites/pyocd-flashtool /root/bin/pyocd-flashtool
 COPY overwrites/umount /root/bin/umount
+RUN ln -s /bin/true "/bin/same with spaces"
 
 # entry point
 COPY entrypoint.sh /root/

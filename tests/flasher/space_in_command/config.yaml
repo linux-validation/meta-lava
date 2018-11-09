@@ -1,0 +1,6 @@
+device_type_prefix: b2260
+description: "[flasher] whitespaces in commands"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
