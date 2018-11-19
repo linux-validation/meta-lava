@@ -1,5 +1,6 @@
 stages:
 - analyze
+- lavafed
 
 ###########
 # Analyze #
@@ -15,3 +16,33 @@ codestyle:
   image: hub.lavasoftware.org/lava/ci-images/amd64/codestyle
   script:
   - pycodestyle --ignore=E501,W503 meta-lava
+
+#################
+# Run the tests #
+#################
+.lavafed: &lavafed
+  only: [schedules]
+  stage: lavafed
+  image: docker:dind
+  variables:
+    DOCKER_DRIVER: overlay2
+  before_script:
+  - apk add docker-py py3-netifaces py3-yaml
+  script:
+  - 'dockerd -l fatal &'
+  - 'while [ -z "$(docker ps 2>/dev/null)" ]; do echo "waiting"; sleep 1; done'
+  - 'python3 meta-lava --lavafed --publish-token $LAVAFED_TOKEN config.yaml'
+
+lavafed-amd64:
+  <<: *lavafed
+  tags:
+  - amd64
+  - dind
+  environment:
+    name: lavafed-amd64
+# lava-coordinator does not exists on aarch64 yet
+#lavafed-aarch64:
+#  <<: *lavafed
+#  tags:
+#  - aarch64
+#  - dind
