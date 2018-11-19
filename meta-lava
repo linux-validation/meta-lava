@@ -27,6 +27,7 @@ import json
 import logging
 import netifaces
 import pathlib
+import re
 import requests
 import signal
 import sys
@@ -164,15 +165,14 @@ def cache_fetch(_, config):
 def docker_build(options, client, name, config):
     LOG.info("-> %s", name)
     tag = config.get("tag")
-    nocache = not config.get("cache", options.cache)
     buildargs = {"VERSION": options.version}
     if options.hub is not None:
         buildargs["HUB"] = options.hub
-    LOG.debug("--> tag=%s, cache=%s, buildargs=%s", tag, not nocache, str(buildargs))
+    LOG.debug("--> tag=%s, buildargs=%s", tag, str(buildargs))
     # TODO: make this an absolute path
     # TODO: what happen when it's failing?
     image, _ = client.images.build(
-        path=config["directory"], tag=tag, nocache=nocache, rm=True, buildargs=buildargs
+        path=config["directory"], tag=tag, rm=True, buildargs=buildargs
     )
     LOG.debug("--> id=%s", image.id)
     return image.id
@@ -223,6 +223,7 @@ def load_configuration(options):
 
     if options.tests:
         config["tests"]["directories"] = options.tests
+    config["cache"]["use"] = options.cache
 
     return config
 
@@ -379,13 +380,24 @@ def run_test(proxy, counter, path, global_config, httpd):
         proxy.scheduler.devices.set_dictionary(hostname, "\n".join(device_dict))
 
     job = []
+    pattern = re.compile(r"\s+url: {{ META_LAVA_CACHE }}/(.+)$")
+    pattern_replace = re.compile(r"{{ META_LAVA_CACHE }}/.+$")
     with open(path.parent / "job.yaml", "r") as f_job:
         for line in f_job.readlines():
             line = line.strip("\n")
             line = line.replace("{{ META_LAVA_DT }}", dt)
             line = line.replace("{{ META_LAVA_DESCRIPTION }}", config["description"])
             line = line.replace("{{ META_LAVA_HTTP }}", httpd.url())
-            line = line.replace("{{ META_LAVA_CACHE }}", global_config["cache"]["url"])
+            if global_config["cache"]["use"]:
+                line = line.replace(
+                    "{{ META_LAVA_CACHE }}", global_config["cache"]["url"]
+                )
+            else:
+                m = pattern.match(line)
+                if m:
+                    key = m.groups()[0]
+                    value = global_config["cache"]["urls"][key]
+                    line = pattern_replace.sub(value, line)
             job.append(line)
     job_id = proxy.scheduler.jobs.submit("\n".join(job))
     LOG.debug("--> id=%s", job_id)
@@ -517,7 +529,7 @@ def main():
         dest="cache",
         default=True,
         action="store_false",
-        help="Do not use docker caching",
+        help="Do not use caching",
     )
     parser.add_argument("--hub", default=None, help="docker hub to use for base images")
     exclusive = parser.add_mutually_exclusive_group()
@@ -570,7 +582,10 @@ def main():
             images[image] = image_id
 
         LOG.info("Fetching cache")
-        cache_fetch(options, config)
+        if options.cache:
+            cache_fetch(options, config)
+        else:
+            LOG.debug("=> skipped")
 
         LOG.info("Creating networks")
         for net in config.get("networks"):
