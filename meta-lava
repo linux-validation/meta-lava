@@ -340,8 +340,9 @@ def check_result(name, result, config):
 
 
 def publish(options, failures):
-    # TODO: set the token
     headers = {}
+    if options.publish_token:
+        headers["Authorization"] = options.publish_token
     # Build a lava like notification payload
     md = {
         "device.type": "meta-lava",
@@ -571,6 +572,7 @@ def main():
         action="store_true",
         help="Only run if the result was not already submitted",
     )
+    parser.add_argument("--publish-token", default=None, help="Publishing token")
     parser.add_argument(
         "--publish-url",
         default="https://federation.lavasoftware.org/api/v0.1/jobs/",
