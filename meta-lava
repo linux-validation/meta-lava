@@ -42,6 +42,7 @@ import yaml
 # Constants
 ###########
 LAVAFED_URL = "https://federation.lavasoftware.org/lava/RPC2"
+LAVAFED_VERSION_URL = "https://federation.lavasoftware.org/api/v0.1/versions/%s/"
 LOG = logging.getLogger("meta-lava")
 LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
 VERSION_RE = r"(?P<tag>\d{4}\.\d+)\.(?P<commits>\d+)\.g(?P<hash>\w{9})"
@@ -221,6 +222,17 @@ def docker_run(client, name, config):
         LOG.error("--> Unable to run")
         LOG.exception(exc)
         return None
+
+
+def lavafed_version_exists(options):
+    ret = requests.get(LAVAFED_VERSION_URL % options.version)
+    if ret.status_code == 404:
+        return False
+    jobs = json.loads(ret.content)
+    for job in jobs:
+        if job["device_type"] == "meta-lava" and job["type"] == "META":
+            return True
+    return False
 
 
 def load_configuration(options):
@@ -553,6 +565,12 @@ def main():
     exclusive.add_argument(
         "--publish", default=False, action="store_true", help="Publish the result"
     )
+    exclusive.add_argument(
+        "--lavafed",
+        default=False,
+        action="store_true",
+        help="Only run if the result was not already submitted",
+    )
     parser.add_argument(
         "--publish-url",
         default="https://federation.lavasoftware.org/api/v0.1/jobs/",
@@ -571,11 +589,18 @@ def main():
     # Setup logger
     setup_logging(options)
 
+    LOG.info("[START] meta-lava has started")
     # Grab version
     if options.version is None:
         options.version = grab_version(options)
+    LOG.info("version: %s", options.version)
 
-    LOG.info("[START] meta-lava has started")
+    if options.lavafed:
+        # Force publication
+        options.publish = True
+        if lavafed_version_exists(options):
+            LOG.info("Already ran: skip")
+            return 0
 
     # Load configuration
     config = load_configuration(options)
