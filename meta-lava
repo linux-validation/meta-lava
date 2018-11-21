@@ -41,9 +41,11 @@ import yaml
 ###########
 # Constants
 ###########
+LAVAFED_URL = "https://federation.lavasoftware.org/lava/RPC2"
 LOG = logging.getLogger("meta-lava")
 LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
-
+VERSION_RE = r"(?P<tag>\d{4}\.\d+)\.(?P<commits>\d+)\.g(?P<hash>\w{9})"
+VERSION_TAGS_RE = r"(?P<tag>\d{4}\.\d+)"
 
 #########
 # Helpers
@@ -115,13 +117,17 @@ class WebServer(threading.Thread):
 
 
 class RequestsTransport(xmlrpc.client.Transport):
+    def __init__(self, scheme):
+        super().__init__()
+        self.scheme = scheme
+
     def request(self, host, handler, data, verbose=False):
         headers = {
             "User-Agent": "meta-lava",
             "Content-Type": "text/xml",
             "Accept-Encoding": "gzip",
         }
-        url = "http://%s%s" % (host, handler)
+        url = "%s://%s%s" % (self.scheme, host, handler)
         try:
             response = None
             response = requests.post(url, data=data, headers=headers, timeout=60)
@@ -445,6 +451,28 @@ def run_tests(proxy, config, httpd):
     return failures
 
 
+def grab_version(options):
+    proxy = xmlrpc.client.ServerProxy(
+        LAVAFED_URL,
+        allow_none=True,
+        transport=RequestsTransport(urllib.parse.urlparse(LAVAFED_URL).scheme),
+    )
+
+    version = proxy.system.version()
+
+    match = re.compile(VERSION_RE).match(version)
+    if match is not None:
+        data = match.groupdict()
+        # TODO: allow for other branches
+        return "%s.%s.g%s-master" % (data["tag"], data["commits"], data["hash"])
+
+    match = re.compile(VERSION_TAGS_RE).match(version)
+    if match is not None:
+        data = match.groupdict()
+        return match.groupdict()["tag"]
+    raise Exception("Unable to match version '%s'" % version)
+
+
 def setup_logging(options):
     """
     Setup the log handler and the log level
@@ -470,7 +498,9 @@ def setup_wait_xmlrpc(config):
     master_url = config["tests"]["xmlrpc"]["url"]
     LOG.debug("--> %s", master_url)
     proxy = xmlrpc.client.ServerProxy(
-        master_url, allow_none=True, transport=RequestsTransport()
+        master_url,
+        allow_none=True,
+        transport=RequestsTransport(urllib.parse.urlparse(master_url).scheme),
     )
 
     retries = config["tests"]["xmlrpc"]["retries"]
@@ -547,10 +577,10 @@ def main():
         default="https://federation.lavasoftware.org/api/v0.1/jobs/",
         help="Url where to publish results",
     )
+    parser.add_argument("--version", type=str, default=None, help="lava version to use")
     parser.add_argument(
         "config", type=argparse.FileType("r"), help="configuration file"
     )
-    parser.add_argument("version", type=str, help="lava version to use")
 
     parser.add_argument("tests", type=str, nargs="*", help="tests pattern")
 
@@ -559,6 +589,10 @@ def main():
 
     # Setup logger
     setup_logging(options)
+
+    # Grab version
+    if options.version is None:
+        options.version = grab_version(options)
 
     LOG.info("[START] meta-lava has started")
 
