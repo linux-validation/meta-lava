@@ -172,15 +172,14 @@ def cache_fetch(_, config):
 def docker_build(options, client, name, config):
     LOG.info("-> %s", name)
     tag = config.get("tag")
-    nocache = not config.get("cache", options.cache)
     buildargs = {"VERSION": options.version}
     if options.hub is not None:
         buildargs["HUB"] = options.hub
-    LOG.debug("--> tag=%s, cache=%s, buildargs=%s", tag, not nocache, str(buildargs))
+    LOG.debug("--> tag=%s, buildargs=%s", tag, str(buildargs))
     # TODO: make this an absolute path
     # TODO: what happen when it's failing?
     image, _ = client.images.build(
-        path=config["directory"], tag=tag, nocache=nocache, rm=True, buildargs=buildargs
+        path=config["directory"], tag=tag, rm=True, buildargs=buildargs
     )
     LOG.debug("--> id=%s", image.id)
     return image.id
@@ -542,14 +541,6 @@ def main():
     )
     loggrp.add_argument(
         "--log-file", type=str, default="-", help="Log file, default to stdout"
-    )
-
-    parser.add_argument(
-        "--no-cache",
-        dest="cache",
-        default=True,
-        action="store_false",
-        help="Do not use docker caching",
     )
     parser.add_argument("--hub", default=None, help="docker hub to use for base images")
     exclusive = parser.add_mutually_exclusive_group()
