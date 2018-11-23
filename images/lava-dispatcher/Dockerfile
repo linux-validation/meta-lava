@@ -22,6 +22,7 @@ COPY udev-events.yaml /root/udev-events.yaml
 
 # Overwrite some binaries
 COPY overwrites/dfu-util /root/bin/dfu-util
+COPY overwrites/dpkg-query /root/bin/dpkg-query
 COPY overwrites/mount /root/bin/mount
 COPY overwrites/pyocd-flashtool /root/bin/pyocd-flashtool
 COPY overwrites/umount /root/bin/umount

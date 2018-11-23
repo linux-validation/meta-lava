@@ -1,0 +1,12 @@
+#!/bin/sh
+
+if [ "$1" = "-S" ]
+then
+  if [ "$2" = "/root/bin/pyocd-flashtool" ]
+  then
+    echo "python3-pyocd: /root/bin/pyocd-flashtool"
+    exit 0
+  fi
+fi
+
+exec /usr/bin/dpkg-query "$@"
