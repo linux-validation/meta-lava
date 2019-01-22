@@ -14,7 +14,9 @@ COPY settings.conf /etc/lava-server/settings.conf
 COPY env.yaml /etc/lava-server/env.yaml
 
 # Install lava-coordinator
-RUN apt-get install --no-install-recommends -y -t stretch-backports lava-coordinator
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y -t stretch-backports lava-coordinator && \
+    apt-get clean
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
 # Add the entry point
