@@ -4,7 +4,7 @@ visibility: public
 
 timeouts:
   job:
-    minutes: 1
+    minutes: 5
 priority: medium
 
 context:
