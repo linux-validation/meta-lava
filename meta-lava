@@ -321,7 +321,7 @@ def check_callbacks(config, httpd, job, job_id, proxy):
 
             del httpd.histories[url]
             if new_failures == 0:
-                LOG.debug("--> %s [PASS]", url)
+                LOG.info("--> %s [PASS]", url)
             failures += new_failures
         except KeyError:
             LOG.error("--> %s [FAIL] (query not found)", url)
