@@ -27,7 +27,9 @@ codestyle:
   variables:
     DOCKER_DRIVER: overlay2
   before_script:
-  - apk add docker-py py3-netifaces py3-yaml
+  - apk add gcc python3-dev
+  - apk add docker-py py3-netifaces
+  - python3 -m pip install pyyaml
   script:
   - 'dockerd -l fatal &'
   - 'while [ -z "$(docker ps 2>/dev/null)" ]; do echo "waiting"; sleep 1; done'
