@@ -368,7 +368,12 @@ def publish(options, failures):
         "lab.name": "meta-lava",
         "slave.version": options.version.lstrip("/:"),
         "slave.arch": arch(),
+        "features.0.name": "notifications",
+        "features.0.type": "generic",
+        "features.0.description": "HTTP notifications",
+        "features.0.action": "none",
     }
+    # TODO: set the job number based on $CI_JOB_ID
     data = {"id": 0, "definition": yaml.safe_dump({"metadata": md})}
     data["health_string"] = "Incomplete" if failures else "Complete"
     requests.post(options.publish_url, json=data, timeout=10, headers=headers)
