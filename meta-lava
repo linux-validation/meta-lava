@@ -376,7 +376,8 @@ def publish(options, failures):
     }
     data = {"id": option.publish_job_id, "definition": yaml.safe_dump({"metadata": md})}
     data["health_string"] = "Incomplete" if failures else "Complete"
-    requests.post(options.publish_url, json=data, timeout=10, headers=headers)
+    res = requests.post(options.publish_url, json=data, timeout=10, headers=headers)
+    LOG.debug("-> HTTP status code: %d", res.status_code)
 
 
 def run_test(proxy, counter, path, global_config, httpd):
