@@ -361,20 +361,20 @@ def publish(options, failures):
         headers["Authorization"] = options.publish_token
     # Build a lava like notification payload
     md = {
-        "device.type": "meta-lava",
         "device.name": "meta-lava",
+        "device.type": "meta-lava",
+        "job.url": options.publish_job_url,
         "job.name": "meta-lava",
         "job.type": "meta",
         "lab.name": "meta-lava",
-        "slave.version": options.version.lstrip("/:"),
         "slave.arch": arch(),
+        "slave.version": options.version.lstrip("/:"),
         "features.0.name": "notifications",
         "features.0.type": "generic",
         "features.0.description": "HTTP notifications",
         "features.0.action": "none",
     }
-    # TODO: set the job number based on $CI_JOB_ID
-    data = {"id": 0, "definition": yaml.safe_dump({"metadata": md})}
+    data = {"id": option.publish_job_id, "definition": yaml.safe_dump({"metadata": md})}
     data["health_string"] = "Incomplete" if failures else "Complete"
     requests.post(options.publish_url, json=data, timeout=10, headers=headers)
 
@@ -598,6 +598,10 @@ def main():
         default="https://federation.lavasoftware.org/api/v0.1/jobs/",
         help="Url where to publish results",
     )
+    parser.add_argument(
+        "--publish-job-url", default="{id}", help="The base url of the job"
+    )
+    parser.add_argument("--publish-job-id", default=0, help="The job id")
     parser.add_argument("--version", type=str, default=None, help="lava version to use")
     parser.add_argument(
         "config", type=argparse.FileType("r"), help="configuration file"
