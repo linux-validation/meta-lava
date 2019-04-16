@@ -374,7 +374,10 @@ def publish(options, failures):
         "features.0.description": "HTTP notifications",
         "features.0.action": "none",
     }
-    data = {"id": option.publish_job_id, "definition": yaml.safe_dump({"metadata": md})}
+    data = {
+        "id": options.publish_job_id,
+        "definition": yaml.safe_dump({"metadata": md}),
+    }
     data["health_string"] = "Incomplete" if failures else "Complete"
     res = requests.post(options.publish_url, json=data, timeout=10, headers=headers)
     LOG.debug("-> HTTP status code: %d", res.status_code)
