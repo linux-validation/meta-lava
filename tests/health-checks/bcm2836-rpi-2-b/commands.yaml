@@ -96,7 +96,7 @@
   - "Bytes transferred = 7193536 (6dc3c0 hex)"
 
 - cmd: wait
-  for: "tftp 0x02100000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
+  for: "tftp 0x02200000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "U-Boot> "
 
 - cmd: print
@@ -170,7 +170,7 @@
   prompt: "U-Boot> "
 
 - cmd: wait
-  for: "bootm 0x01000000 0x02100000 0x00000100"
+  for: "bootm 0x01000000 0x02200000 0x00000100"
   prompt: "U-Boot> "
 
 - cmd: print
