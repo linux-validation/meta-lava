@@ -177,6 +177,10 @@ def cache_fetch(_, config):
         LOG.debug("-> %s: %s", key, urls[key])
         with (cache / key).open("wb") as f_out:
             r = requests.get(urls[key], stream=True)
+            if r.status_code != 200:
+                raise Exception(
+                    "Unable to fetch %s (%d) at %s" % (key, r.status_code, urls[key])
+                )
             for chunk in r.iter_content(chunk_size=128):
                 f_out.write(chunk)
 
