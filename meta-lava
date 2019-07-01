@@ -469,8 +469,6 @@ def run_test(proxy, counter, path, global_config, httpd):
 
 
 def run_tests(proxy, config, httpd):
-    # TODO: should be absolute
-    # TODO: should be in parallel on more dispatchers (using a Queue and N threads?)
     tests_dir = pathlib.Path(".")
     counter = 1
     failures = 0
