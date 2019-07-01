@@ -26,6 +26,7 @@ from http import HTTPStatus
 import json
 import logging
 import netifaces
+import os
 import pathlib
 import platform
 import re
@@ -38,6 +39,7 @@ import urllib.parse
 import xmlrpc.client
 import yaml
 
+from bs4 import BeautifulSoup
 
 ###########
 # Constants
@@ -468,11 +470,72 @@ def run_test(proxy, counter, path, global_config, httpd):
     return failures + 1
 
 
+def run_meta_tests(proxy, counter, path, global_config, httpd):
+    failures = 0
+    base_url = global_config["tests"]["xmlrpc"]["base_url"]
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+
+    css = set()
+    js = set()
+
+    LOG.info("--> testing urls (base=%s)", base_url)
+    for url in config["urls"]:
+        ret = requests.get(base_url + url)
+        if ret.status_code == 200:
+            LOG.debug("---> %s [OK]", url)
+            # Parse the content for local css and js
+            html = BeautifulSoup(ret.content, features="lxml")
+            for d in html.select("head link"):
+                if d["href"].startswith("/"):
+                    css.add(d["href"])
+                elif d["href"].startswith("_static"):
+                    # Parse the url
+                    css.add(os.path.split(url)[0] + "/" + d["href"])
+            for d in html.select("script"):
+                if d.get("src", "").startswith("/"):
+                    js.add(d["src"])
+                elif d.get("src", "").startswith("_static"):
+                    # Parse the url
+                    js.add(os.path.split(url)[0] + "/" + d["src"])
+        else:
+            failures += 1
+            LOG.debug("---> %s [NOK]", url)
+            LOG.debug("----> %d", ret.status_code)
+
+    LOG.info("--> testing css")
+    for url in sorted(css):
+        ret = requests.get(base_url + url)
+        if ret.status_code == 200:
+            LOG.debug("---> %s [OK]", url)
+        else:
+            failures += 1
+            LOG.debug("---> %s [NOK]", url)
+            LOG.debug("----> %d", ret.status_code)
+
+    LOG.info("--> testing js")
+    for url in sorted(js):
+        ret = requests.get(base_url + url)
+        if ret.status_code == 200:
+            LOG.debug("---> %s [OK]", url)
+        else:
+            failures += 1
+            LOG.debug("---> %s [NOK]", url)
+            LOG.debug("----> %d", ret.status_code)
+
+    return failures
+
+
 def run_tests(proxy, config, httpd):
     tests_dir = pathlib.Path(".")
     counter = 1
     failures = 0
+    # Run tests from the configuration
     for d in config["tests"]["directories"]:
+        if d.split("/")[-1] == "meta.yaml":
+            LOG.info("-> meta.yaml")
+            failures += run_meta_tests(proxy, counter, tests_dir / d, config, httpd)
+            counter += 1
+
         for p in sorted(tests_dir.glob(d + "/config.yaml")):
             LOG.info("-> %s", p.parent)
             failures += run_test(proxy, counter, p, config, httpd)

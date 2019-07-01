@@ -45,6 +45,7 @@ containers:
 
 tests:
   xmlrpc:
+    base_url: http://localhost:10080
     url: http://admin:admin@localhost:10080/RPC2
     retries: 5
     sleep: 5
@@ -60,3 +61,4 @@ tests:
   - tests/notifications/*/*/
   - tests/bootloader/*/
   - tests/flasher/*/
+  - tests/meta.yaml
