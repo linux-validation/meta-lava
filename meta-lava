@@ -391,9 +391,8 @@ def publish(options, failures):
 
 def run_test(proxy, counter, path, global_config, httpd):
     failures = 0
-    with path.open("r") as f_conf:
-        # TODO: handle errors
-        config = yaml.safe_load(f_conf)
+    # TODO: handle errors
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     # Build uniq device-type
     dt_prefix = config["device_type_prefix"]
