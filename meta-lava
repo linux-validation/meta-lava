@@ -379,6 +379,10 @@ def publish(options, failures):
         "features.0.type": "generic",
         "features.0.description": "HTTP notifications",
         "features.0.action": "none",
+        "features.1.name": "documentation",
+        "features.1.type": "generic",
+        "features.1.description": "Embedded documentation",
+        "features.1.action": "none",
     }
     data = {
         "id": options.publish_job_id,
