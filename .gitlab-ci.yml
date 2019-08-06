@@ -23,11 +23,12 @@ codestyle:
 # Run the tests #
 #################
 .lavafed: &lavafed
-  only: [schedules]
+  #only: [schedules]
   stage: lavafed
   image: docker:dind
   variables:
     DOCKER_DRIVER: overlay2
+    DOCKER_HOST: "unix:///var/run/docker.sock"
   before_script:
   - apk add gcc python3-dev
   - apk add docker-py py3-beautifulsoup4 py3-lxml py3-netifaces
