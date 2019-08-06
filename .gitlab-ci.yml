@@ -23,7 +23,7 @@ codestyle:
 # Run the tests #
 #################
 .lavafed: &lavafed
-  #only: [schedules]
+  only: [schedules]
   stage: lavafed
   image: docker:dind
   variables:
