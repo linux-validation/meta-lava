@@ -26,7 +26,6 @@ visibility: public
 
 context:
    bootloader_prompt: juno#
-   extra_nfsroot_args: ",vers=3"
 
 actions:
 - deploy:
