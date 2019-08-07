@@ -512,8 +512,8 @@ def run_meta_tests(proxy, counter, path, global_config, httpd):
             LOG.debug("---> %s [OK]", url)
         else:
             failures += 1
-            LOG.debug("---> %s [NOK]", url)
-            LOG.debug("----> %d", ret.status_code)
+            LOG.error("---> %s [NOK]", url)
+            LOG.error("----> %d", ret.status_code)
 
     LOG.info("--> testing js")
     for url in sorted(js):
