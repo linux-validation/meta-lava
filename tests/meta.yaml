@@ -65,7 +65,6 @@ urls:
 - /static/docs/v2/hacking-session.html
 - /static/docs/v2/healthchecks.html
 - /static/docs/v2/hiddentypes.html
-- /static/docs/v2/hijack-user.html
 - /static/docs/v2/index.html
 - /static/docs/v2/installing_on_debian.html
 - /static/docs/v2/integrate-fastboot.html
