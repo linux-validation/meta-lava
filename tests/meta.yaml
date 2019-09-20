@@ -28,6 +28,7 @@ urls:
 - /static/docs/v2/admin-secondary-media.html
 - /static/docs/v2/advanced-installation.html
 - /static/docs/v2/authentication.html
+- /static/docs/v2/authorization.html
 - /static/docs/v2/bootimages.html
 - /static/docs/v2/bootloaders.html
 - /static/docs/v2/code-of-conduct.html
