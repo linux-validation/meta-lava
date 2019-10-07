@@ -536,12 +536,22 @@ def run_tests(proxy, config, httpd):
     for d in config["tests"]["directories"]:
         if d.split("/")[-1] == "meta.yaml":
             LOG.info("-> meta.yaml")
-            failures += run_meta_tests(proxy, counter, tests_dir / d, config, httpd)
+            try:
+                failures += run_meta_tests(proxy, counter, tests_dir / d, config, httpd)
+            except Exception as exc:
+                LOG.error("--> unable to run")
+                LOG.exception(exc)
+                failures += 1
             counter += 1
 
         for p in sorted(tests_dir.glob(d + "/config.yaml")):
             LOG.info("-> %s", p.parent)
-            failures += run_test(proxy, counter, p, config, httpd)
+            try:
+                failures += run_test(proxy, counter, p, config, httpd)
+            except Exception as exc:
+                LOG.error("--> unable to run")
+                LOG.exception(exc)
+                failures += 1
             counter += 1
     return failures
 
