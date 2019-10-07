@@ -1,7 +1,13 @@
-apq8016-sbc.image: http://ironhide.bounceme.net/health-checks/apq8016-sbc/Image
-apq8016-sbc.ramdisk: http://ironhide.bounceme.net/health-checks/apq8016-sbc/rootfs.cpio.gz
-apq8016-sbc.modules: http://ironhide.bounceme.net/health-checks/apq8016-sbc/modules.tar.xz
-apq8016-sbc.dtb: http://ironhide.bounceme.net/health-checks/apq8016-sbc/apq8016-sbc.dtb
+# FIXME: should be reverted once ironhide is back online
+#apq8016-sbc.image: http://ironhide.bounceme.net/health-checks/apq8016-sbc/Image
+#apq8016-sbc.ramdisk: http://ironhide.bounceme.net/health-checks/apq8016-sbc/rootfs.cpio.gz
+#apq8016-sbc.modules: http://ironhide.bounceme.net/health-checks/apq8016-sbc/modules.tar.xz
+#apq8016-sbc.dtb: http://ironhide.bounceme.net/health-checks/apq8016-sbc/apq8016-sbc.dtb
+apq8016-sbc.image: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/Image
+apq8016-sbc.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/arm64/rootfs.cpio.gz
+apq8016-sbc.modules: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/modules.tar.xz
+apq8016-sbc.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/dtb/qcom/apq8016-sbc.dtb
+
 arduino101.app: http://images.validation.linaro.org/functional-test-images/zephyr/arduino_101/app_kernel-zephyr.bin
 arduino101.sensor_core: http://images.validation.linaro.org/functional-test-images/zephyr/arduino_101/sensor_core-arc.bin
 arduino101.ble_core: http://images.validation.linaro.org/functional-test-images/zephyr/arduino_101/ble_core-image.bin
@@ -21,10 +27,17 @@ bcm2836-rpi-2-b.zimage: https://images.collabora.co.uk/singularity/health-check/
 bcm2836-rpi-2-b.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
 bcm2836-rpi-2-b.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
 bcm2836-rpi-2-b.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/bcm2836-rpi-2-b.dtb
-bcm2837-rpi-3-b.image: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/Image
-bcm2837-rpi-3-b.ramdisk: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/rootfs.cpio.gz
-bcm2837-rpi-3-b.modules: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/modules.tar.xz
-bcm2837-rpi-3-b.dtb: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/bcm2837-rpi-3-b.dtb
+
+# FIXME: should be reverted once ironhide is back online
+#bcm2837-rpi-3-b.image: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/Image
+#bcm2837-rpi-3-b.ramdisk: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/rootfs.cpio.gz
+#bcm2837-rpi-3-b.modules: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/modules.tar.xz
+#bcm2837-rpi-3-b.dtb: http://ironhide.bounceme.net/health-checks/bcm2837-rpi-3-b/bcm2837-rpi-3-b.dtb
+bcm2837-rpi-3-b.image: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/Image
+bcm2837-rpi-3-b.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/arm64/rootfs.cpio.gz
+bcm2837-rpi-3-b.modules: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/modules.tar.xz
+bcm2837-rpi-3-b.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/arm64/dtb/broadcom/bcm2837-rpi-3-b.dtb
+
 bcm2837-rpi-3-b-32.uimage: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/uImage-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.bin
 bcm2837-rpi-3-b-32.modules: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/modules-1-4.9.50+git0+46e2d4d1bd-r0-raspberrypi3-20171109202053-31.tgz
 bcm2837-rpi-3-b-32.nfsrootfs: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/mbl/linaro-pyro-pinned/raspberrypi3/31/rpb/rpb-console-image-raspberrypi3-20171109202053-31.rootfs.tar.xz
@@ -40,10 +53,17 @@ imx6q-sabrelite.zimage: https://images.collabora.co.uk/singularity/health-check/
 imx6q-sabrelite.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
 imx6q-sabrelite.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
 imx6q-sabrelite.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/imx6q-sabrelite.dtb
-jetson-tk1.zimage: http://ironhide.bounceme.net/health-checks/jetson-tk1/zImage
-jetson-tk1.ramdisk: http://ironhide.bounceme.net/health-checks/jetson-tk1/rootfs.cpio.gz
-jetson-tk1.modules: http://ironhide.bounceme.net/health-checks/jetson-tk1/modules.tar.xz
-jetson-tk1.dtb: http://ironhide.bounceme.net/health-checks/jetson-tk1/tegra124-jetson-tk1.dtb
+
+# FIXME: should be reverted once ironhide is back online
+#jetson-tk1.zimage: http://ironhide.bounceme.net/health-checks/jetson-tk1/zImage
+#jetson-tk1.ramdisk: http://ironhide.bounceme.net/health-checks/jetson-tk1/rootfs.cpio.gz
+#jetson-tk1.modules: http://ironhide.bounceme.net/health-checks/jetson-tk1/modules.tar.xz
+#jetson-tk1.dtb: http://ironhide.bounceme.net/health-checks/jetson-tk1/tegra124-jetson-tk1.dtb
+jetson-tk1.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/zImage
+jetson-tk1.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
+jetson-tk1.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
+jetson-tk1.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/tegra124-jetson-tk1.dtb
+
 juno.recovery: http://releases.linaro.org/members/arm/platforms/17.04/juno-latest-oe-uboot.zip
 juno.rootfs: http://images.validation.linaro.org/juno/debian-jessie-arm64-rootfs.tar.gz
 mustang.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/vmlinuz-4.9.0-2-arm64
@@ -81,6 +101,11 @@ thunderx.vmlinuz: http://images.validation.linaro.org/thunderx/vmlinuz-4.12.0-rc
 thunderx.dtb: http://images.validation.linaro.org/thunderx/thunder-88xx.dtb
 thunderx.modules: http://images.validation.linaro.org/thunderx/modules-4.12.rc4-RP17-08.tar.gz
 thunderx.ramdisk: http://images.validation.linaro.org/thunderx/initramfs-4.12-rc4.cpio.gz
-x86-atom330.bzimage: http://ironhide.bounceme.net/health-checks/x86-atom330/bzImage
-x86-atom330.modules: http://ironhide.bounceme.net/health-checks/x86-atom330/modules.tar.xz
-x86-atom330.ramdisk: http://ironhide.bounceme.net/health-checks/x86-atom330/rootfs.cpio.gz
+
+# FIXME: should be reverted once ironhide is back online
+#x86-atom330.bzimage: http://ironhide.bounceme.net/health-checks/x86-atom330/bzImage
+#x86-atom330.modules: http://ironhide.bounceme.net/health-checks/x86-atom330/modules.tar.xz
+#x86-atom330.ramdisk: http://ironhide.bounceme.net/health-checks/x86-atom330/rootfs.cpio.gz
+x86-atom330.bzimage: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/x86_64/bzImage
+x86-atom330.modules: https://images.collabora.co.uk/qa/kernel/linux-v4.14-200/x86_64/modules.tar.xz
+x86-atom330.ramdisk: https://images.collabora.co.uk/singularity/health-check/qemu/ramdisk-5/rootfs.cpio.gz
