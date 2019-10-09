@@ -93,7 +93,7 @@
   - "Bytes transferred = 7193536 (6dc3c0 hex)"
 
 - cmd: wait
-  for: "tftp 0x12800000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
+  for: "tftp 0x14000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "=> "
 
 - cmd: print
@@ -114,7 +114,7 @@
 
 - cmd: print
   lines:
-  - "Load address: 0x12800000"
+  - "Load address: 0x14000000"
   - "Loading: *#################################################################"
   - "	 #################################################################"
   - "	 #################################################################"
@@ -133,7 +133,7 @@
   prompt: "=> "
 
 - cmd: wait
-  for: "tftp 0x13f80000 (?P<dtb>\\d+/[\\w_-]+/dtb/imx6q-sabrelite.dtb)"
+  for: "tftp 0x13f00000 (?P<dtb>\\d+/[\\w_-]+/dtb/imx6q-sabrelite.dtb)"
   prompt: "=> "
 
 - cmd: print
@@ -154,7 +154,7 @@
 
 - cmd: print
   lines:
-  - "Load address: 0x13f80000"
+  - "Load address: 0x13f00000"
   - "Loading: *###"
   - "	 1.6 MiB/s"
   - "done"
@@ -165,7 +165,7 @@
   prompt: "=> "
 
 - cmd: wait
-  for: "bootm 0x10000000 0x12800000 0x13f80000"
+  for: "bootm 0x10000000 0x14000000 0x13f00000"
   prompt: "=> "
 
 - cmd: print
@@ -184,8 +184,8 @@
   - "   Load Address: 00000000"
   - "   Entry Point:  00000000"
   - "   Verifying Checksum ... OK"
-  - "## Flattened Device Tree blob at 13f80000"
-  - "   Booting using the fdt blob at 0x13f80000"
+  - "## Flattened Device Tree blob at 13f00000"
+  - "   Booting using the fdt blob at 0x13f00000"
   - "   Loading Kernel Image ... OK"
   - "   Using Device Tree in place at 13f80000, end 13f8c3e2"
   - "Starting kernel ..."
