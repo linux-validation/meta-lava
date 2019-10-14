@@ -19,6 +19,8 @@ COPY patches/0001-pyudev-monitor.patch /tmp/0001-pyudev-monitor.patch
 RUN patch -p0 < /tmp/0001-pyudev-monitor.patch && \
     rm /tmp/0001-pyudev-monitor.patch
 COPY udev-events.yaml /root/udev-events.yaml
+# Do not test the /dev directories as we can't fake it
+RUN sed -i "s#not os.path.exists(device_path)#False#" /usr/lib/python3/dist-packages/lava_dispatcher/actions/deploy/vemsd.py
 
 # Overwrite some binaries
 COPY overwrites/dfu-util /root/bin/dfu-util
