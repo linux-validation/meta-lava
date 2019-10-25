@@ -6,5 +6,3 @@ if [ ! -d "$1" ]; then
   echo "Directory $1 not found"
   exit 0
 fi
-
-exec rm -rf $1

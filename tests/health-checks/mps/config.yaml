@@ -1,0 +1,7 @@
+device_type_prefix: mps
+description: "[health check] mps"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
+  basic_test.secure_image_initializing: pass

@@ -1,0 +1,49 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 20
+  action:
+    minutes: 5
+  actions:
+    power-off:
+      minutes: 1
+  connections:
+    lava-test-monitor:
+      minutes: 3
+
+priority: medium
+visibility: public
+
+actions:
+    - deploy:
+        to: mps
+        images:
+          recovery_image:
+            url: {{ META_LAVA_CACHE }}/mps2.tar.gz
+            compression: gz
+          test_binary_1:
+            url: {{ META_LAVA_CACHE }}/tfm_sign.bin
+          test_binary_2:
+            url: {{ META_LAVA_CACHE }}/mcuboot.bin
+        namespace: target
+
+    - boot:
+        method: minimal
+        reset: false
+        timeout:
+          minutes: 10
+        namespace: target
+
+    - test:
+        timeout:
+          minutes: 5
+        namespace: target
+        monitors:
+        - name: "basic_test"
+          start: "Jumping to the first image slot"
+          end: "End of Non-secure test suites"
+          pattern: "\\[1;34m\\[Sec Thread\\] (?P<test_case_id>Secure image initializing)(?P<result>!)"
+          fixupdict:
+             '!': pass
