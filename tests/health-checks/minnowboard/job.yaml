@@ -1,0 +1,33 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 30
+  action:
+   minutes: 15
+priority: medium
+visibility: public
+
+actions:
+  - deploy:
+      to: tftp
+      timeout:
+        minutes: 2
+      kernel:
+        url: {{ META_LAVA_CACHE }}/minnowboard.bzImage
+        image_arg: -kernel {kernel} -serial stdio --append "console=ttyS0"
+        type: zimage
+      ramdisk:
+        url: {{ META_LAVA_CACHE }}/minnowboard.ramdisk
+        image_arg: -initrd {ramdisk}
+        compression: gz
+      os: oe
+      root_partition: 1
+  - boot:
+      method: grub
+      commands: ramdisk
+      auto_login:
+        login_prompt: 'buildroot login:'
+        username: root
+      prompts: ['# ']

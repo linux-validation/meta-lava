@@ -1,0 +1,6 @@
+device_type_prefix: minnowboard
+description: "[health check] minnowboard"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
