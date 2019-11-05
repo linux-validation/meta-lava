@@ -10,7 +10,15 @@
   args:
   - "./share/utils/checksum"
   - "/mnt/V2M_MPS/tfm_sign.bin"
-  - "89218d5a7a20a3c9cf0a196305f80dd4571ee272609958fa893a31e0c1396b27"
+  - "9a3d516def4f83ef08af44ebd391e1cd207d47372b2e4648544c99ad4e31707b"
+  quit_on:
+    1: "Wrong checksum"
+
+- cmd: execute
+  args:
+  - "./share/utils/checksum"
+  - "/mnt/V2M_MPS/mcuboot.bin"
+  - "6b455f22bfd2e1ca11c7c675f9eafc9267069eb10d4de11fd1b9c01c5929a102"
   quit_on:
     1: "Wrong checksum"
 
