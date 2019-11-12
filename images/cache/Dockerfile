@@ -1,4 +1,4 @@
-FROM debian:stretch-backports
+FROM debian:buster
 
 LABEL maintainer="Rémi Duraffort <remi.duraffort@linaro.org>"
 
