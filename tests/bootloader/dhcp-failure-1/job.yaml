@@ -18,6 +18,7 @@ actions:
     to: tftp
     kernel:
       url: {{ META_LAVA_CACHE }}/cubietruck.vmlinuz
+      type: zimage
     ramdisk:
       url: {{ META_LAVA_CACHE }}/cubietruck.ramdisk
       compression: gz
@@ -35,7 +36,6 @@ actions:
 - boot:
     method: u-boot
     commands: nfs
-    type: bootz
     auto_login:
       login_prompt: 'login:'
       username: root
