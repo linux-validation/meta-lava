@@ -319,9 +319,9 @@ def check_callbacks(config, httpd, job, job_id, proxy):
                     new_failures += 1
 
             if "logs" in callbacks[url]:
-                job_logs = yaml.full_load(data[callbacks[url]["logs"]])
+                job_logs = yaml.unsafe_load(data[callbacks[url]["logs"]])
                 (_, ref_logs) = proxy.scheduler.jobs.logs(job_id, 0)
-                ref_logs = yaml.full_load(str(ref_logs))
+                ref_logs = yaml.unsafe_load(str(ref_logs))
                 if job_logs != ref_logs:
                     LOG.error("--> %s [FAIL] (wrong logs)", url)
                     new_failures += 1
