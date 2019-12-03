@@ -163,6 +163,7 @@
 - cmd: wait
   for: "usb start"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -177,10 +178,12 @@
 - cmd: wait
   for: "setenv autoload no"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "dhcp"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -191,10 +194,12 @@
 - cmd: wait
   for: "setenv serverip (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x80080000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/apq8016-sbc.image)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -238,6 +243,7 @@
 - cmd: wait
   for: "tftp 0x82e00000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -275,10 +281,12 @@
 - cmd: wait
   for: "setenv initrd_size \\${filesize}"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x82000000 (?P<dtb>\\d+/[\\w_-]+/dtb/apq8016-sbc.dtb)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -307,10 +315,12 @@
 - cmd: wait
   for: "setenv bootargs 'console=ttyMSM0,115200n8 root=/dev/ram0 debug loglevel=7 ip=dhcp'"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "booti 0x80080000 0x82e00000 0x82000000"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
