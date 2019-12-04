@@ -27,6 +27,7 @@
 - cmd: wait
   for: "set net_default_server=(?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
   prompt: "grub> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -35,6 +36,7 @@
 - cmd: wait
   for: "linux \\(tftp\\)/(?P<kernel>\\d+/[\\w_-]+/kernel/minnowboard.bzImage) console=tty0 console=ttyS0,115200 root=/dev/ram0 ip=:::::eth0:dhcp"
   prompt: "grub> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -55,6 +57,7 @@
 - cmd: wait
   for: "initrd \\(tftp\\)/(?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz)"
   prompt: "grub> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -73,6 +76,7 @@
 - cmd: wait
   for: "boot"
   prompt: "grub> "
+  retries: 0
 
 - cmd: print
   lines:
