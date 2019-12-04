@@ -24,7 +24,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
-  delay: 0.001
+  delay: 0.01
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
@@ -34,6 +34,7 @@
 - cmd: wait
   for: "usb start"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -44,8 +45,24 @@
   - "       scanning usb for ethernet devices... 1 Ethernet Device(s) found"
 
 - cmd: wait
+  for: setenv autoload no
+  prompt: "U-Boot# "
+  retries: 0
+
+- cmd: wait
+  for: setenv initrd_high 0xffffffff
+  prompt: "U-Boot# "
+  retries: 0
+
+- cmd: wait
+  for: setenv fdt_high 0xffffffff
+  prompt: "U-Boot# "
+  retries: 0
+
+- cmd: wait
   for: "dhcp"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -58,10 +75,12 @@
 - cmd: wait
   for: "setenv serverip (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x82000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/panda.vmlinuz)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -94,6 +113,7 @@
 - cmd: wait
   for: "tftp 0x84000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -143,8 +163,14 @@
   - "Bytes transferred = 35086107 (2175f1b hex)"
 
 - cmd: wait
+  for: "setenv initrd_size \\${filesize}"
+  prompt: "U-Boot# "
+  retries: 0
+
+- cmd: wait
   for: "tftp 0x83f00000 (?P<dtb>\\d+/[\\w_-]+/dtb/panda.dtb)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -171,9 +197,16 @@
   - "	 9.8 KiB/s"
   - "done"
   - "Bytes transferred = 55135 (d75f hex)"
+
+- cmd: wait
+  for: "setenv bootargs 'console=ttyO2,115200n8 root=/dev/ram0 fixrtc nocompcache vram=48M omapfb.vram=0:24M mem=456M@0x80000000 mem=512M@0xA0000000 rootdelay=5 ip=dhcp'"
+  prompt: "U-Boot# "
+  retries: 0
+
 - cmd: wait
   for: "bootz 0x82000000 0x84000000 0x83f00000"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -557,6 +590,12 @@
 - cmd: wait
   for: "export SHELL=/bin/sh"
   prompt: "(initramfs) "
+  retries: 2
+
+- cmd: wait
+  for: "/lava-\\d+/environment"
+  prompt: "(initramfs) "
+  retries: 0
 
 - cmd: wait
   for: "/lava-\\d+/bin/lava-test-runner /lava-(?P<job_id>\\d+)/0"
