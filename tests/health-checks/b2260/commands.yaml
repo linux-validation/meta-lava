@@ -27,7 +27,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
-  delay: 0.001
+  delay: 0.01
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
@@ -35,8 +35,29 @@
   - "Hit any key to stop autoboot:  0  "
 
 - cmd: wait
+  for: setenv autoload no
+  prompt: "=> "
+  retries: 0
+
+- cmd: wait
+  for: setenv initrd_high 0xffffffff
+  prompt: "=> "
+  retries: 0
+
+- cmd: wait
+  for: setenv fdt_high 0xffffffff
+  prompt: "=> "
+  retries: 0
+
+- cmd: wait
+  for: setenv ethaddr
+  prompt: "=> "
+  retries: 0
+
+- cmd: wait
   for: dhcp
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -54,10 +75,12 @@
 - cmd: wait
   for: "setenv serverip (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x60000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/b2260.uimage)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -94,6 +117,7 @@
 - cmd: wait
   for: "tftp 0x45000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -127,8 +151,14 @@
   - "CACHE: Misaligned operation at range [45000000, 453ee199]"
 
 - cmd: wait
+  for: "setenv initrd_size \\${filesize}"
+  prompt: "=> "
+  retries: 0
+
+- cmd: wait
   for: "tftp 0x47000000 (?P<dtb>\\d+/[\\w_-]+/dtb/b2260.dtb)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -160,8 +190,14 @@
   - "CACHE: Misaligned operation at range [47000000, 4700caba]"
 
 - cmd: wait
+  for: "setenv bootargs 'console=ttyAS1,115200n8 root=/dev/ram0 consoleblank=0 mem=992M@0x40000000 vmalloc=256m clk_ignore_unused earlyprintk ip=::::stiH410::dhcp kmac=dev:eth0,addr:\\${ethaddr}'"
+  prompt: "=> "
+  retries: 0
+
+- cmd: wait
   for: "bootm 0x60000000 0x45000000 0x47000000"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -594,10 +630,17 @@
 - cmd: wait
   for: "export SHELL=/bin/bash"
   prompt: "/ # "
+  retries: 2
+
+- cmd: wait
+  for: "/lava-\\d+/environment"
+  prompt: "/ # "
+  retries: 0
 
 - cmd: wait
   for: "/lava-\\d+/bin/lava-test-runner /lava-(?P<job_id>\\d+)/0"
   prompt: "/ # "
+  retries: 0
 
 - cmd: print
   lines:
