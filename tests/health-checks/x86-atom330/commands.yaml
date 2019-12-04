@@ -23,7 +23,7 @@
   - "Configuring (net0 84:2b:2b:88:02:25)..... ok"
 
 - cmd: wait
-  for: "set console console=ttyS0,115200n8 lava_mac={LAVA_MAC}"
+  for: "set console console=ttyS0,115200n8 lava_mac=00:90:05:af:00:9d"
   prompt: "iPXE> "
 
 - cmd: wait
