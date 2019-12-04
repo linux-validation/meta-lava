@@ -17,7 +17,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
-  delay: 0.001
+  delay: 0.01
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
@@ -27,14 +27,17 @@
 - cmd: wait
   for: "usb start"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: wait
   for: "setenv autoload no"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: wait
   for: dhcp
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: print
   lines:
@@ -47,10 +50,12 @@
 - cmd: wait
   for: "setenv serverip (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x42000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/uImage)"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: print
   lines:
@@ -88,6 +93,7 @@
 - cmd: wait
   for: "tftp 0x43300000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: print
   lines:
@@ -125,10 +131,12 @@
 - cmd: wait
   for: "setenv initrd_size \\${filesize}"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x43000000 (?P<dtb>\\d+/[\\w_-]+/dtb/odroid-xu3.dtb)"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: print
   lines:
@@ -160,10 +168,12 @@
 - cmd: wait
   for: "setenv bootargs 'console=ttySAC2,115200n8 root=/dev/ram0  ip=:::::eth0:dhcp'"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: wait
   for: "bootm 0x42000000 0x43300000 0x43000000"
   prompt: "ODROID-XU3 # "
+  retries: 0
 
 - cmd: print
   lines:

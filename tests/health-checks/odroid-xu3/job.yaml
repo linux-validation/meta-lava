@@ -28,7 +28,6 @@ actions:
   - boot:
      method: u-boot
      commands: ramdisk
-     type: image
      prompts:
        - 'linaro-test'
        - '/ #'
