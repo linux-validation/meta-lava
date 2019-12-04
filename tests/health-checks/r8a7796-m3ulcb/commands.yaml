@@ -31,7 +31,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
-  delay: 0.001
+  delay: 0.01
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
@@ -41,18 +41,22 @@
 - cmd: wait
   for: "setenv autoload no"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "setenv initrd_high 0xffffffff"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "setenv fdt_high 0xffffffff"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: dhcp
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -65,10 +69,12 @@
 - cmd: wait
   for: "setenv serverip (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x48080000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/r8a7796-m3ulcb.image)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -115,6 +121,7 @@
 - cmd: wait
   for: "tftp 0x4a000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -154,10 +161,12 @@
 - cmd: wait
   for: "setenv initrd_size \\${filesize}"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x48000000 (?P<dtb>\\d+/[\\w_-]+/dtb/r8a7796-m3ulcb.dtb)"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -189,10 +198,12 @@
 - cmd: wait
   for: "setenv bootargs 'console=ttySC0,115200n8 root=/dev/ram0  ip=dhcp'"
   prompt: "=> "
+  retries: 0
 
 - cmd: wait
   for: "booti 0x48080000 0x4a000000 0x48000000"
   prompt: "=> "
+  retries: 0
 
 - cmd: print
   lines:
