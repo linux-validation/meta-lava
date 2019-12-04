@@ -27,8 +27,6 @@ actions:
     ramdisk:
       url: {{ META_LAVA_CACHE }}/bbb.ramdisk
       compression: gz
-      # the bootloader needs a u-boot header on the modified ramdisk
-      add-header: u-boot
     modules:
       url: {{ META_LAVA_CACHE }}/bbb.modules
       compression: gz
