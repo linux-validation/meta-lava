@@ -19,7 +19,7 @@
   - "cpsw, usb_ether"
 
 - cmd: print
-  delay: 0.001
+  delay: 0.01
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
@@ -29,18 +29,22 @@
 - cmd: wait
   for: "setenv autoload no"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: wait
   for: "setenv initrd_high 0xffffffff"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: wait
   for: "setenv fdt_high 0xffffffff"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: wait
   for: dhcp
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -53,10 +57,12 @@
 - cmd: wait
   for: "setenv serverip (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x82000000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/bbb.vmlinuz)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -89,6 +95,7 @@
 - cmd: wait
   for: "tftp 0x83000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -142,10 +149,12 @@
 - cmd: wait
   for: "setenv initrd_size \\${filesize}"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: wait
   for: "tftp 0x88000000 (?P<dtb>\\d+/[\\w_-]+/dtb/bbb.dtb)"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -175,10 +184,12 @@
 - cmd: wait
   for: "setenv bootargs 'console=ttyO0,115200n8 root=/dev/nfs rw nfsroot=\\d+.\\d+.\\d+.\\d+:(?P<nfsrootfs>/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+),tcp,hard,intr  ip=dhcp'"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: wait
   for: "bootz 0x82000000 0x83000000 0x88000000"
   prompt: "U-Boot# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -608,6 +619,7 @@
   for: "root"
   prompt: "jessie login: "
   fail: "Login incorrect"
+  retries: 0
 
 - cmd: print
   lines:
@@ -619,12 +631,29 @@
   - "permitted by applicable law."
 
 - cmd: wait
+  for: "export NFS_ROOTFS='/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+'"
+  prompt: "root@jessie:~# "
+  retries: 1
+
+- cmd: wait
+  for: "export NFS_SERVER_IP='\\d+.\\d+.\\d+.\\d+'"
+  prompt: "root@jessie:~# "
+  retries: 0
+
+- cmd: wait
   for: "export SHELL=/bin/bash"
   prompt: "root@jessie:~# "
+  retries: 1
+
+- cmd: wait
+  for: "/lava-\\d+/environment"
+  prompt: "root@jessie:~# "
+  retries: 0
 
 - cmd: wait
   for: "/lava-\\d+/bin/lava-test-runner /lava-(?P<job_id>\\d+)/0"
   prompt: "root@jessie:~# "
+  retries: 0
 
 - cmd: print
   lines:
