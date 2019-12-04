@@ -13,15 +13,17 @@
   - "Date :  11:04:2018 "
 
 - cmd: print
-  delay: 0.001
+  delay: 0.01
   interrupt: True
   lines:
+  - "Press Enter to stop auto boot..."
   - "Press Enter to stop auto boot..."
   - "Press Enter to stop auto boot..."
 
 - cmd: wait
   for: "usb_on"
   prompt: "Cmd> "
+  retries: 1
 
 - cmd: print
   lines:
@@ -30,6 +32,7 @@
 - cmd: wait
   for: "flash"
   prompt: "Cmd> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -40,6 +43,7 @@
 - cmd: wait
   for: "eraseall"
   prompt: "Flash> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -52,6 +56,7 @@
 - cmd: wait
   for: "exit"
   prompt: "Flash> "
+  retries: 0
 
 - cmd: print
   lines:
@@ -237,7 +242,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
-  delay: 0.001
+  delay: 0.1
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
@@ -247,10 +252,12 @@
 - cmd: wait
   for: "setenv bootargs 'console=ttyAMA0,115200n8 root=/dev/nfs rw nfsroot=\\d+.\\d+.\\d+.\\d+:(?P<nfsrootfs>/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+),tcp,hard,intr,vers=3 rootwait earlycon=pl011,0x7ff80000 debug systemd.log_target=null user_debug=31 androidboot.hardware=juno loglevel=9 ip=dhcp'"
   prompt: "juno# "
+  retries: 0
 
 - cmd: wait
   for: boot
   prompt: "juno# "
+  retries: 0
 
 - cmd: print
   lines:
@@ -655,14 +662,32 @@
   for: "root"
   prompt: "linaro-nano login: "
   fail: "Login incorrect"
+  retries: 0
+
+- cmd: wait
+  for: "export NFS_ROOTFS='/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+'"
+  prompt: "root@linaro-nano:~# "
+  retries: 1
+
+- cmd: wait
+  for: "export NFS_SERVER_IP='\\d+.\\d+.\\d+.\\d+'"
+  prompt: "root@linaro-nano:~# "
+  retries: 0
 
 - cmd: wait
   for: "export SHELL=/bin/bash"
   prompt: "root@linaro-nano:~# "
+  retries: 1
+
+- cmd: wait
+  for: "/lava-\\d+/environment"
+  prompt: "root@linaro-nano:~# "
+  retries: 0
 
 - cmd: wait
   for: "/lava-\\d+/bin/lava-test-runner /lava-(?P<job_id>\\d+)/0"
   prompt: "root@linaro-nano:~# "
+  retries: 0
 
 - cmd: print
   lines:
