@@ -5,6 +5,6 @@ results:
   lava.validate: pass
   lava.auto-login-action:
     result: fail
-    metadata.extra.1.fail: Login incorrect
+    metadata.extra.0.fail: Login incorrect
   lava.job: fail
   0_smoke-tests.linux-linaro-ubuntu-pwd: 
