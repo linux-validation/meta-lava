@@ -503,7 +503,7 @@ def run_meta_tests(proxy, counter, path, global_config, httpd):
                     js.add(os.path.split(url)[0] + "/" + d["src"])
         else:
             failures += 1
-            LOG.debug("---> %s [NOK]", url)
+            LOG.error("---> %s [NOK]", url)
             LOG.debug("----> %d", ret.status_code)
 
     LOG.info("--> testing css")
