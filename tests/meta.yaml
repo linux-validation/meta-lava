@@ -86,8 +86,6 @@ urls:
 - /static/docs/v2/lava-scheduler-job.html
 - /static/docs/v2/lava-scheduler-submit-job.html
 - /static/docs/v2/lava_test_shell.html
-- /static/docs/v2/lava-tool.html
-- /static/docs/v2/lava-tool-issues.html
 - /static/docs/v2/migrating-admin-example.html
 - /static/docs/v2/migration.html
 - /static/docs/v2/monitors.html
