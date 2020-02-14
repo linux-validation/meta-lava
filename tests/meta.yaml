@@ -15,7 +15,7 @@ urls:
 - /scheduler/allworkers
 - /scheduler/device_types
 - /scheduler/reports
-- /static/docs/v2/
+- /static/docs/v2/index.html
 - /static/docs/v2/actions-boot.html
 - /static/docs/v2/actions-command.html
 - /static/docs/v2/actions-deploy.html
