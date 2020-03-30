@@ -12,6 +12,6 @@ COPY settings.conf /etc/lava-server/settings.conf
 COPY env.yaml /etc/lava-server/env.yaml
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
-# Add the entry point
-COPY entrypoint.sh /root/
-ENTRYPOINT ["/root/entrypoint.sh"]
+# Add the provisionning script
+COPY admin.sh /root/entrypoint.d/
+#ENTRYPOINT ["/root/entrypoint.sh"]
