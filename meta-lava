@@ -456,12 +456,14 @@ def run_test(proxy, counter, path, global_config, httpd):
                 results = yaml.safe_load(
                     proxy.results.get_testcase_results_yaml(job_id, suite, case)
                 )
-            except xmlrpc.client.Fault as exc:
+            except xmlrpc.client.Fault:
+                results = []
+
+            if not results:
                 if config["results"][res_str] is None:
                     LOG.info("--> %s [PASS] (missing as expected)", res_str)
                 else:
                     LOG.error("--> %s [FAIL] (not such result)", res_str)
-                    LOG.exception(exc)
                     failures += 1
                 continue
 
