@@ -3,8 +3,8 @@ description: "[bootloader] dhcp failure 1"
 timeout: 240
 results:
   lava.validate: pass
-  lava.bootloader: fail
-  lava.uboot-retry: fail
+  lava.bootloader-commands: fail
+  lava.uboot-commands: fail
   lava.uboot-action: fail
   lava.power-off: pass
   lava.job:
