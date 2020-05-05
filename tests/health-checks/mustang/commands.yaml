@@ -69,7 +69,7 @@
   prompt: "grub> "
 
 - cmd: wait
-  for: "linux \\(tftp,(?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)\\)/(?P<vmlinux>\\d+/[\\w_-]+/kernel/mustang.vmlinuz) console=ttyS0,115200n8 debug root=/dev/nfs rw nfsroot=\\d+\\.\\d+\\.\\d+\\.\\d+:(?P<nfsrootfs>/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+),tcp,hard,intr ip=:::::eth0:dhcp "
+  for: "linux \\(tftp,(?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+)\\)/(?P<vmlinux>\\d+/[\\w_-]+/kernel/mustang.vmlinuz) console=ttyS0,115200n8 debug root=/dev/nfs rw nfsroot=\\d+\\.\\d+\\.\\d+\\.\\d+:(?P<nfsrootfs>/var/lib/lava/dispatcher/tmp/\\d+/[\\w_-]+),tcp,hard ip=:::::eth0:dhcp "
   prompt: "grub> "
 
 - cmd: execute
@@ -152,7 +152,7 @@
   - "[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 "
   - "[    0.000000] Detected PIPT I-cache on CPU0"
   - "[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 4128768"
-  - "[    0.000000] Kernel command line: BOOT_IMAGE=(tftp,10.2.1.1)/1689143/tftp-deploy-d1TdMZ/kernel/vmlinuz-4.9.0-2-arm64 console=ttyS0,115200n8 debug root=/dev/nfs rw nfsroot=10.2.1.1:/var/lib/lava/dispatcher/tmp/1689143/extract-nfsrootfs-IIVovT,tcp,hard,intr ip=:::::eth0:dhcp"
+  - "[    0.000000] Kernel command line: BOOT_IMAGE=(tftp,10.2.1.1)/1689143/tftp-deploy-d1TdMZ/kernel/vmlinuz-4.9.0-2-arm64 console=ttyS0,115200n8 debug root=/dev/nfs rw nfsroot=10.2.1.1:/var/lib/lava/dispatcher/tmp/1689143/extract-nfsrootfs-IIVovT,tcp,hard ip=:::::eth0:dhcp"
   - "[    0.000000] PID hash table entries: 4096 (order: 3, 32768 bytes)"
   - "[    0.000000] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes)"
   - "[    0.000000] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes)"
