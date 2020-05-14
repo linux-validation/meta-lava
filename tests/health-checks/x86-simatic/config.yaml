@@ -1,0 +1,7 @@
+device_type_prefix: x86-simatic
+description: "[health check] x86-simatic"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.job: pass
+  0_kernel-version-inline.uname: pass

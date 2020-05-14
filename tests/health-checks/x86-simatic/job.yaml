@@ -1,0 +1,59 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+    job:
+        minutes: 10
+    action:
+        minutes: 5
+    connection:
+        minutes: 5
+
+visibility: public
+priority: medium
+
+actions:
+- deploy:
+    timeout:
+      minutes: 10
+    to: tftp
+    kernel:
+      url: {{ META_LAVA_CACHE }}/x86-simatic.vmlinuz
+    nfsrootfs:
+      url: {{ META_LAVA_CACHE }}/x86-simatic.nfsrootfs
+      compression: gz 
+    os: oe
+
+- boot:
+    timeout:
+      minutes: 5
+    method: ipxe
+    commands: nfs
+    auto_login:
+      login_prompt: 'ebsy-isar login:'
+      username: root
+      password_prompt: 'Password:'
+      password: root
+    prompts:
+    - 'root@ebsy-isar:~#'
+
+- test:
+    timeout:
+      minutes: 5
+    definitions:
+    - repository:
+        metadata:
+          format: Lava-Test Test Definition 1.0
+          name: kernel-version-basic
+          description: "check kernel version"
+          os:
+            - oe
+          scope:
+            - functional
+        run:
+          steps:
+            - lava-test-case uname --shell uname -a
+      from: inline
+      name: kernel-version-inline
+      path: inline/kernel-version-basic.yaml
+      lava-signal: kmsg 

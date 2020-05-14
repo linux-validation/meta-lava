@@ -115,3 +115,6 @@ minnowboard.ramdisk: https://images.collabora.co.uk/singularity/health-check/qem
 mps2.tar.gz: https://images.validation.linaro.org/ci.trustedfirmware.org/job/tf-m-build-test-review/3200/artifact/mps2_an521_v3.0.tar.gz
 tfm_sign.bin: https://images.validation.linaro.org/ci.trustedfirmware.org/job/tf-m-build-test-review/3200/artifact/build-ci-all/AN521_GNUARM_ConfigCoreIPC_Debug_BL2/install/outputs/AN521/tfm_sign.bin
 mcuboot.bin: https://images.validation.linaro.org/ci.trustedfirmware.org/job/tf-m-build-test-review/3200/artifact/build-ci-all/AN521_GNUARM_ConfigCoreIPC_Debug_BL2/install/outputs/AN521/mcuboot.bin
+
+x86-simatic.vmlinuz: https://s3-us-west-2.amazonaws.com/download.cip-project.org/ciptesting/cip-lava/kernel/linux-4.19.y-cip-latest/amd64/simatic-ipc227e_defconfig/vmlinuz
+x86-simatic.nfsrootfs: https://s3-us-west-2.amazonaws.com/download.cip-project.org/ciptesting/cip-lava/rfs/rootfs-simatic-ipc227e.tar.gz
