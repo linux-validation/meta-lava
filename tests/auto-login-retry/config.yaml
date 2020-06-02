@@ -1,0 +1,7 @@
+device_type_prefix: beaglebone-black
+description: "[failure] auto-login"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.login-action: [fail, pass]
+  lava.job: pass
