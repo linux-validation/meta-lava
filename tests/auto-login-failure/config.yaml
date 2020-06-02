@@ -3,7 +3,7 @@ description: "[failure] auto-login"
 timeout: 240
 results:
   lava.validate: pass
-  lava.auto-login-action:
+  lava.login-action:
     result: fail
     metadata.extra.0.fail: Login incorrect
   lava.job: fail
