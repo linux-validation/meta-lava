@@ -1,0 +1,42 @@
+- cmd: print
+  delay: 0.0001
+  lines:
+  - "Trying 127.0.1.1..."
+  - "Connected to dispatcher01.lavalab."
+  - "Escape character is '^]'."
+  - "U-Boot SPL 2014.04-00014-g47880f5 (Apr 22 2014 - 13:23:54)"
+  - "reading args"
+  - "spl_load_image_fat_os: error reading image args, err - -1"
+  - "reading u-boot.img"
+  - "reading u-boot.img"
+  - "U-Boot 2014.04-00014-g47880f5 (Apr 22 2014 - 13:23:54)"
+  - "I2C:   ready"
+  - "DRAM:  512 MiB"
+  - "NAND:  0 MiB"
+  - "MMC:   OMAP SD/MMC: 0, OMAP SD/MMC: 1"
+  - "*** Warning - readenv() failed, using default environment"
+  - "Net:   <ethaddr> not set. Validating first E-fuse MAC"
+  - "cpsw, usb_ether"
+
+- cmd: print
+  delay: 0.001
+  interrupt: True
+  lines:
+  - "Hit any key to stop autoboot:  2  "
+  - "Hit any key to stop autoboot:  1  "
+  - "Hit any key to stop autoboot:  0  "
+
+- cmd: wait
+  for: dhcp
+  prompt: "U-Boot# "
+
+- cmd: print
+  lines:
+  - "cpsw Waiting for PHY auto negotiation to complete.. done"
+  - "link up on port 0, speed 100, full duplex"
+  - "BOOTP broadcast 1"
+  - "BOOTP broadcast 2"
+  - "DHCP client bound to address {board_ip}"
+
+- cmd: sleep
+  value: 2
