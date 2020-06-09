@@ -1,0 +1,9 @@
+device_type_prefix: nucleo-l476rg
+description: "[health check] nucleo-l476rg"
+timeout: 240
+results:
+  lava.validate: pass
+  lava.lava-test-monitor: fail
+  lava.lava-test-monitor-retry: fail
+  lava.job: fail
+  tests.byteorder_test_memcpy_swap: pass

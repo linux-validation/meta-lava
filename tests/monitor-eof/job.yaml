@@ -1,0 +1,31 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 10
+  action:
+    minutes: 3
+priority: medium
+visibility: public
+actions:
+- deploy:
+    timeout:
+      minutes: 3
+    to: tmpfs
+    images:
+        zephyr:
+          url: {{ META_LAVA_CACHE }}/nucleo-l476rg.zephyr
+- boot:
+    method: cmsis-dap
+    timeout:
+      minutes: 10
+- test:
+    monitors:
+    - name: tests
+      start: Running test suite common_test
+      end: PROJECT EXECUTION SUCCESSFUL
+      pattern: '(?P<result>(PASS|FAIL)) - (?P<test_case_id>[\w_]+)\.'
+      fixupdict:
+        PASS: pass
+        FAIL: fail

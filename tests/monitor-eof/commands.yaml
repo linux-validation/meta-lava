@@ -1,0 +1,14 @@
+- cmd: print
+  lines:
+  - "Trying ::1..."
+  - "Connected to localhost."
+  - "Escape character is '^]'."
+  - "Nucleo-64 7120 [115200 N81]"
+  - "***** BOOTING ZEPHYR OS v1.7.99 - BUILD: May 25 2017 01:25:02 *****"
+  - "Running test suite common_test"
+  - "tc_start() - byteorder_test_memcpy_swap"
+  - "==================================================================="
+  - "PASS - byteorder_test_memcpy_swap."
+
+- cmd: sleep
+  value: 5
