@@ -41,5 +41,5 @@ actions:
     monitors:
     - name: simple-service
       start: S I M P L E   S E R V I C E    M E A S U R E M E N T S
-      end: M A I L B O X   M E A S U R E M E N T S
+      end: Handler responds OK
       pattern: '\| (?P<test_case_id>[a-z ]+) +\| +(?P<measurement>\d+)\|' 
