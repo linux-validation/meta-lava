@@ -166,7 +166,7 @@ def arch():
     elif machine == "aarch64":
         return "aarch64"
     else:
-        raise Exception("Unknow arch: '%s'" % machine)
+        raise Exception("Unknown arch: '%s'" % machine)
 
 
 def cache_fetch(_, config):
