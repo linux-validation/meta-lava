@@ -304,7 +304,7 @@ def check_callbacks(config, httpd, job, job_id, proxy):
             for k in callbacks[url].get("exact", {}).keys():
                 if data.get(k) != callbacks[url]["exact"][k]:
                     LOG.error("--> %s [FAIL] (invalid data %s)", url, k)
-                    LOG.debug("---> %s", data.get(k))
+                    LOG.debug("---> '%s' expecting '%s'", data.get(k), callbacks[url]["exact"][k])
                     new_failures += 1
             for k in callbacks[url].get("present", []):
                 if k not in data:
@@ -423,9 +423,9 @@ def run_test(proxy, counter, path, global_config, httpd):
     )
     hostname = dt + "-01"
     LOG.debug("--> device %s (%s)", hostname, dt)
-    # TODO: slave should be set automatically
+    # TODO: worker should be set automatically
     proxy.scheduler.devices.add(
-        hostname, dt, "meta-lava-slave-01", "admin", None, True, "GOOD", ""
+        hostname, dt, "meta-lava-worker-01", "admin", None, True, "GOOD", ""
     )
     device_dict_file = path.parent / "device.jinja2"
     if device_dict_file.exists():
@@ -610,12 +610,12 @@ def setup_logging(options):
 
 def setup_wait_xmlrpc(config):
     LOG.info("-> xmlrpc")
-    master_url = config["tests"]["xmlrpc"]["url"]
-    LOG.debug("--> %s", master_url)
+    server_url = config["tests"]["xmlrpc"]["url"]
+    LOG.debug("--> %s", server_url)
     proxy = xmlrpc.client.ServerProxy(
-        master_url,
+        server_url,
         allow_none=True,
-        transport=RequestsTransport(urllib.parse.urlparse(master_url).scheme),
+        transport=RequestsTransport(urllib.parse.urlparse(server_url).scheme),
     )
 
     retries = config["tests"]["xmlrpc"]["retries"]

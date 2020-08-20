@@ -8,7 +8,7 @@ EXPOSE 5555
 EXPOSE 5556
 
 # Copy lava settings
-COPY settings.conf /etc/lava-server/settings.conf
+COPY settings.yaml /etc/lava-server/settings.yaml
 COPY env.yaml /etc/lava-server/env.yaml
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 

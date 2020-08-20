@@ -17,20 +17,19 @@ cache:
 networks:
   meta-lava-net:
 containers:
-  meta-lava-master:
+  meta-lava-server:
     image: meta-lava/lava-server
     networks:
     - meta-lava-net
     ports:
       80/tcp: [localhost, 10080]
-  meta-lava-slave-01:
+  meta-lava-worker-01:
     image: meta-lava/lava-dispatcher
     networks:
     - meta-lava-net
-    command: ["python3", "/usr/bin/lava-slave",
+    command: ["python3", "/usr/bin/lava-worker",
               "--log-file", "-", "--level", "DEBUG",
-              "--master", "tcp://meta-lava-master:5556",
-              "--socket-addr", "tcp://meta-lava-master:5555"]
+              "--url", "http://meta-lava-server"]
     volumes:
       tests: {"bind": "/root/tests", mode: "ro"}
       # Allow supermin to work
@@ -50,10 +49,10 @@ tests:
     retries: 20
     sleep: 5
     workers:
-    - meta-lava-slave-01
+    - meta-lava-worker-01
   webserver:
     port: 10081
-  # TODO: should be per slaves
+  # TODO: should be per worker
   directories:
   - tests/health-checks/*/
   - tests/LAVA-*/
