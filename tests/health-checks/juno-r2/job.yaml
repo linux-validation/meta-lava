@@ -1,0 +1,72 @@
+device_type: "{{ META_LAVA_DT }}"
+job_name: "{{ META_LAVA_DESCRIPTION }}"
+
+timeouts:
+  job:
+    minutes: 30
+  action:
+    minutes: 5
+  actions:
+    bootloader-interrupt:
+      seconds: 120
+    u-boot-commands:
+      seconds: 120
+    uboot-retry:
+      seconds: 180
+  connections:
+    u-boot-interrupt:
+      seconds: 120
+    u-boot-commands:
+      seconds: 120
+    uboot-retry:
+      seconds: 180
+
+priority: medium
+visibility: public
+
+context:
+   bootloader_prompt: juno#
+
+actions:
+- deploy:
+    namespace: recovery
+    timeout:
+      minutes: 10
+    to: vemsd
+    recovery_image:
+      url: {{ META_LAVA_CACHE }}/juno.recovery
+      compression: zip
+- deploy:
+    namespace: target
+    timeout:
+      minutes: 2
+    to: tftp
+    os: oe
+    kernel:
+      url: {{ META_LAVA_CACHE }}/juno-r2.kernel
+      type: image
+    dtb:
+      url: {{ META_LAVA_CACHE }}/juno-r2.dtb
+    nfsrootfs:
+      url: {{ META_LAVA_CACHE }}/juno-r2.rootfs
+      compression: xz
+- boot:
+    namespace: target
+    connection-namespace: recovery
+    method: u-boot
+    commands: nfs
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+    prompts:
+    - root@(.*):~#
+- test:
+    namespace: target
+    connection-namespace: recovery
+    timeout:
+      minutes: 5
+    definitions:
+    - repository: http://git.linaro.org/lava-team/lava-functional-tests.git
+      from: git
+      path: lava-test-shell/smoke-tests-basic.yaml
+      name: smoke-tests

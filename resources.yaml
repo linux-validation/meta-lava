@@ -63,7 +63,9 @@ jetson-tk1.zimage: https://images.collabora.co.uk/singularity/health-check/4.10/
 jetson-tk1.ramdisk: https://images.collabora.co.uk/singularity/health-check/rootfs/buildroot/armhf/rootfs.cpio.gz
 jetson-tk1.modules: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/modules.tar.xz
 jetson-tk1.dtb: https://images.collabora.co.uk/singularity/health-check/4.10/armhf/dtb/tegra124-jetson-tk1.dtb
-
+juno-r2.dtb: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/lkft/morty/juno/rpb/linux-stable-rc-4.4/113/Image--4.4+git0+4518605144-r0-juno-r2-20180117145117-113.dtb
+juno-r2.kernel: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/lkft/morty/juno/rpb/linux-stable-rc-4.4/113/Image--4.4+git0+4518605144-r0-juno-20180117145117-113.bin
+juno-r2.rootfs: http://images.validation.linaro.org/snapshots.linaro.org/openembedded/lkft/morty/juno/rpb/linux-stable-rc-4.4/113/rpb-console-image-juno-20180117145117-113.rootfs.tar.xz
 juno.recovery: http://releases.linaro.org/members/arm/platforms/17.04/juno-latest-oe-uboot.zip
 juno.rootfs: http://images.validation.linaro.org/juno/debian-jessie-arm64-rootfs.tar.gz
 mustang.vmlinuz: http://images.validation.linaro.org/snapshots.linaro.org/components/lava/standard/debian/stretch/arm64/3/vmlinuz-4.9.0-2-arm64
