@@ -21,7 +21,7 @@ actions:
         url: {{ META_LAVA_CACHE }}/rk3288-veyron-jaq.modules
         compression: xz
       ramdisk:
-        url: {{ META_LAVA_CACHE }}/rk3288-veyron-jaq.ramdisk
+        url: {{ META_LAVA_CACHE }}/tegra124.ramdisk
         compression: xz
       os: oe
   - boot:
