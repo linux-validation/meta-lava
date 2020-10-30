@@ -22,7 +22,7 @@ actions:
         compression: xz
       ramdisk:
         url: {{ META_LAVA_CACHE }}/tegra124.ramdisk
-        compression: xz
+        compression: gz
       os: oe
   - boot:
       method: depthcharge
