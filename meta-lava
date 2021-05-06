@@ -50,7 +50,7 @@ LAVAFED_VERSION_URL = "https://federation.lavasoftware.org/api/v0.1/versions/%s/
 LOG = logging.getLogger("meta-lava")
 LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
 VERSION_RE = r"(?P<tag>\d{4}\.\d+)\.(?P<commits>\d+)\.g(?P<hash>\w{9})"
-VERSION_TAGS_RE = r"(?P<tag>\d{4}\.\d+)"
+VERSION_TAGS_RE = r"(?P<tag>\d{4}\.\d+(.post\d+)?)"
 
 
 #########
