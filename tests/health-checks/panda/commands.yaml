@@ -199,7 +199,7 @@
   - "Bytes transferred = 55135 (d75f hex)"
 
 - cmd: wait
-  for: "setenv bootargs 'console=ttyO2,115200n8 root=/dev/ram0 fixrtc nocompcache vram=48M omapfb.vram=0:24M mem=456M@0x80000000 mem=512M@0xA0000000 rootdelay=5 ip=dhcp'"
+  for: "setenv bootargs 'console=ttyO2,115200n8 root=/dev/ram0  ip=dhcp'"
   prompt: "U-Boot# "
   retries: 0
 

@@ -271,7 +271,7 @@
   - "Starting netboot on veyron_jaq..."
 
 - cmd: wait
-  for: "tftpboot (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+) (?P<vmlinux>\\d+/[\\w_-]+/kernel/image.itb) (?P<cmdline>\\d+/[\\w_-]+/kernel/cmdline)"
+  for: "tftpboot (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+) (?P<vmlinux>\\d+/[\\w_-]+/kernel/image.itb) (?P<cmdline>\\d+/[\\w_-]+/kernel/cmdline) "
   prompt: "dpch: "
 
 - cmd: print

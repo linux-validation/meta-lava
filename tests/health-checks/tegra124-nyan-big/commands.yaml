@@ -264,7 +264,7 @@
   - "[gtucker] Jul 12 2018 08:56:14"
 
 - cmd: wait
-  for: "tftpboot (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+) (?P<kernel>\\d+/[\\w_-]+/kernel/image.itb) (?P<cmdline>\\d+/[\\w_-]+/kernel/cmdline)"
+  for: "tftpboot (?P<serverip>\\d+\\.\\d+\\.\\d+\\.\\d+) (?P<kernel>\\d+/[\\w_-]+/kernel/image.itb) (?P<cmdline>\\d+/[\\w_-]+/kernel/cmdline) "
   prompt: "nyan_big: "
 
 - cmd: print
