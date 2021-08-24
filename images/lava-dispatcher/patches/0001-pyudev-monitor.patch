@@ -12,7 +12,7 @@
          self._as_parameter_ = monitor_p
          self._libudev = context._libudev
          self._started = False
-+        self.events = yaml.load(open("/root/udev-events.yaml", "r"))
++        self.events = yaml.safe_load(open("/root/udev-events.yaml", "r"))
  
      def __del__(self):
          self._libudev.udev_monitor_unref(self)
