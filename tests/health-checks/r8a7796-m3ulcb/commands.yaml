@@ -72,7 +72,7 @@
   retries: 0
 
 - cmd: wait
-  for: "tftp 0x48080000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/r8a7796-m3ulcb.image)"
+  for: "tftp 0x68080000 (?P<vmlinux>\\d+/[\\w_-]+/kernel/r8a7796-m3ulcb.image)"
   prompt: "=> "
   retries: 0
 
@@ -97,7 +97,7 @@
 
 - cmd: print
   lines:
-  - "Load address: 0x48080000"
+  - "Load address: 0x68080000"
   - "Loading: *#################################################################"
   - "	 #################################################################"
   - "	 #################################################################"
@@ -164,7 +164,7 @@
   retries: 0
 
 - cmd: wait
-  for: "tftp 0x48000000 (?P<dtb>\\d+/[\\w_-]+/dtb/r8a7796-m3ulcb.dtb)"
+  for: "tftp 0x68000000 (?P<dtb>\\d+/[\\w_-]+/dtb/r8a7796-m3ulcb.dtb)"
   prompt: "=> "
   retries: 0
 
@@ -189,7 +189,7 @@
 
 - cmd: print
   lines:
-  - "Load address: 0x48000000"
+  - "Load address: 0x68000000"
   - "Loading: *#"
   - "	 915 KiB/s"
   - "done"
@@ -201,7 +201,7 @@
   retries: 0
 
 - cmd: wait
-  for: "booti 0x48080000 0x4a000000 0x48000000"
+  for: "booti 0x68080000 0x4a000000 0x68000000"
   prompt: "=> "
   retries: 0
 
