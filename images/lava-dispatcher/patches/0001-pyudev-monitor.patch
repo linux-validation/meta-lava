@@ -1,6 +1,6 @@
 --- /usr/lib/python3/dist-packages/pyudev/monitor.py	2018-04-10 09:30:07.596991319 +0200
 +++ /usr/lib/python3/dist-packages/pyudev/monitor.py	2018-04-10 11:45:49.300978464 +0200
-@@ -33,6 +33,7 @@
+@@ -30,6 +30,7 @@
  import errno
  from threading import Thread
  from functools import partial
@@ -8,7 +8,7 @@
  
  from pyudev.device import Device
  
-@@ -88,6 +89,7 @@
+@@ -85,6 +86,7 @@
          self._as_parameter_ = monitor_p
          self._libudev = context._libudev
          self._started = False
@@ -16,7 +16,7 @@
  
      def __del__(self):
          self._libudev.udev_monitor_unref(self)
-@@ -350,13 +352,9 @@
+@@ -347,13 +349,10 @@
  
          .. versionadded:: 0.16
          """
@@ -26,10 +26,11 @@
 -        self.start()
 -        if eintr_retry_call(poll.Poll.for_events((self, 'r')).poll, timeout):
 -            return self._receive_device()
--        else:
+-        return None
 +        try:
 +            self.events.pop()
 +        except IndexError:
-             return None
++            return None
  
      def receive_device(self):
+         """
