@@ -508,13 +508,15 @@ def run_meta_tests(proxy, counter, path, global_config, httpd):
                     css.add(d["href"])
                 elif d["href"].startswith("_static"):
                     # Parse the url
-                    css.add(os.path.split(url)[0] + "/" + d["href"])
+                    # Drop ending space due to sphinx-bootstrap bug
+                    css.add(os.path.split(url)[0] + "/" + d["href"].rstrip(" "))
             for d in html.select("script"):
                 if d.get("src", "").startswith("/"):
                     js.add(d["src"])
                 elif d.get("src", "").startswith("_static"):
                     # Parse the url
-                    js.add(os.path.split(url)[0] + "/" + d["src"])
+                    # Drop ending space due to sphinx-bootstrap bug
+                    js.add(os.path.split(url)[0] + "/" + d["src"].rstrip(" "))
         else:
             failures += 1
             LOG.error("---> %s [NOK]", url)
@@ -793,7 +795,7 @@ def main():
         for container in containers:
             LOG.info("-> %s (%s)", container, containers[container])
             try:
-                client.containers.get(containers[container]).stop()
+                client.containers.get(containers[container]).kill()
             except docker.errors.APIError as exc:
                 LOG.error("--> error: %s", str(exc))
         LOG.info("Removing networks:")
