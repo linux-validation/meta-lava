@@ -6,6 +6,16 @@ urls:
 - /api/v0.1/devicetypes/
 - /api/v0.1/jobs/
 - /api/v0.1/workers/
+- /api/v0.2/
+- /api/v0.2/aliases/
+- /api/v0.2/devices/
+- /api/v0.2/devicetypes/
+- /api/v0.2/jobs/
+- /api/v0.2/permissions/devicetypes/
+- /api/v0.2/permissions/devices/
+- /api/v0.2/system/
+- /api/v0.2/tags/
+- /api/v0.2/workers/
 - /results/
 - /results/chart
 - /results/query
@@ -59,6 +69,7 @@ urls:
 - /static/docs/v2/first-job.html
 - /static/docs/v2/first_steps.html
 - /static/docs/v2/functional_tests.html
+- /static/docs/v2/fvp.html
 - /static/docs/v2/genindex.html
 - /static/docs/v2/glossary.html
 - /static/docs/v2/gold-standards.html
