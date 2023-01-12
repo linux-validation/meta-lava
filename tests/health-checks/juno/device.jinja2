@@ -5,7 +5,7 @@
 
 {% set connection_list = ['uart0'] %}
 {% set connection_tags = {'uart0': ['primary', 'telnet']} %}
-{% set connection_commands = {'uart0': '{{ LAVA_DUMMYSYS_ROOT }}/lava-board --delay 0 --jitter 0 --command {{ LAVA_TESTS_ROOT }}/commands.yaml'} %}
+{% set connection_commands = {'uart0': '{{ LAVA_DUMMYSYS_ROOT }}/lava-board --delay 0 --jitter 0.0001 --level DEBUG --command {{ LAVA_TESTS_ROOT }}/commands.yaml'} %}
 
 {% set usb_filesystem_label = 'SJUNO01' %}
 {% set device_ip = '10.7.0.13' %}

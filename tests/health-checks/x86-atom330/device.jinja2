@@ -1,7 +1,7 @@
 {% extends 'x86.jinja2' %}
 
 {% set lava_mac_address = "00:90:05:af:00:9d" %}
-{% set connection_command = '{{ LAVA_DUMMYSYS_ROOT }}/lava-board --delay 0 --jitter 0 --command {{ LAVA_TESTS_ROOT }}/commands.yaml' %}
+{% set connection_command = '{{ LAVA_DUMMYSYS_ROOT }}/lava-board --delay 0 --jitter 0.0001 --command {{ LAVA_TESTS_ROOT }}/commands.yaml' %}
 
 {% set hard_reset_command = '/bin/true reboot' %}
 {% set power_off_command = '/bin/true off' %}
