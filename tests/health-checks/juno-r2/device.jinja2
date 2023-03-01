@@ -7,7 +7,7 @@
 {% set power_on_command = '/bin/true on' %}
 
 {% set connection_list = ['uart0'] %}
-{% set connection_commands = {'uart0': '{{ LAVA_DUMMYSYS_ROOT }}/lava-board --delay 0 --jitter 0 --command {{ LAVA_TESTS_ROOT }}/commands.yaml --context {{ LAVA_TESTS_ROOT }}/context.yaml --level DEBUG'} %}
+{% set connection_commands = {'uart0': '{{ LAVA_DUMMYSYS_ROOT }}/lava-board --delay 0 --jitter 0.0001 --command {{ LAVA_TESTS_ROOT }}/commands.yaml --context {{ LAVA_TESTS_ROOT }}/context.yaml --level DEBUG'} %}
 {% set connection_tags = {'uart0': ['primary', 'telnet']} %}
 
 {% set usb_filesystem_label = 'JUNOR201' %}
