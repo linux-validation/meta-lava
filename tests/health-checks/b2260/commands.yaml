@@ -50,7 +50,7 @@
   retries: 0
 
 - cmd: wait
-  for: setenv ethaddr
+  for: setenv ethaddr 00:80:e1:12:81:87
   prompt: "=> "
   retries: 0
 
