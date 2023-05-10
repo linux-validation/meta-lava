@@ -8,14 +8,12 @@ stages:
 black:
   stage: analyze
   image: registry.gitlab.com/lava/ci-images/amd64/analyze
-  tags: [amd64]
   script:
   - LC_ALL=C.UTF-8 LANG=C.UTF-8 black --check meta-lava
 
 codestyle:
   stage: analyze
   image: registry.gitlab.com/lava/ci-images/amd64/analyze
-  tags: [amd64]
   script:
   - pycodestyle --ignore=E501,W503 meta-lava
 
@@ -40,7 +38,6 @@ codestyle:
 
 lavafed-amd64:
   <<: *lavafed
-  tags: [amd64-dind]
   environment:
     name: lavafed-amd64
 # lava-coordinator does not exists on aarch64 yet
