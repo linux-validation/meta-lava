@@ -34,7 +34,7 @@ codestyle:
   script:
   - 'dockerd -l fatal &'
   - 'while [ -z "$(docker ps 2>/dev/null)" ]; do echo "waiting"; sleep 1; done'
-  - 'python3 meta-lava --lavafed --publish-token "$LAVAFED_TOKEN" --publish-job-id "$CI_JOB_ID" --publish-job-url "https://git.lavasoftware.org/lava/meta-lava/-/jobs/{id}" config.yaml'
+  - 'python3 meta-lava --lavafed --publish-token "$LAVAFED_TOKEN" --publish-job-id "$CI_JOB_ID" --publish-job-url "https://gitlab.com/lava/meta-lava/-/jobs/{id}" config.yaml'
 
 lavafed-amd64:
   <<: *lavafed
