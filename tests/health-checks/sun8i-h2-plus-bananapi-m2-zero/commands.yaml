@@ -23,7 +23,7 @@
   - "Hit any key to stop autoboot:  3"
 
 - cmd: print
-  delay: 0.001
+  delay: 0.01
   interrupt: True
   lines:
   - "Hit any key to stop autoboot:  2  "
