@@ -25,12 +25,12 @@ results:
   tests.2_measure_time_from_isr_to_executing_a_different_task_rescheduled_switch_time_is:
     result: pass
     measurement: "211.0000000000"
-  tests.3_measure_average_time_to_signal_a_sema_then_test_that_sema_average_semaphore_signal_time_105_tcs_875_nsec_average_semaphore_test_time:
+  tests.3_measure_average_time_to_signal_a_sema_then_test_that_sema_average_semaphore_signal_time:
     result: pass
-    measurement: "33.0000000000"
-  tests.4_measure_average_time_to_lock_a_mutex_then_unlock_that_mutex_average_time_to_lock_the_mutex_170_tcs_1417_nsec_average_time_to_unlock_the_mutex:
+    measurement: "105.0000000000"
+  tests.4_measure_average_time_to_lock_a_mutex_then_unlock_that_mutex_average_time_to_lock_the_mutex:
     result: pass
-    measurement: "135.0000000000"
+    measurement: "170.0000000000"
   tests.5_measure_average_context_switch_time_between_tasks_using_task_yield_average_task_context_switch_using_yield:
     result: pass
     measurement: "287.0000000000"

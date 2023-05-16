@@ -29,7 +29,7 @@ actions:
     - name: tests
       start: Nanokernel Latency Benchmark
       end: PROJECT EXECUTION SUCCESSFUL
-      pattern: '(?P<test_case_id>\d+ *- [^-]+) (?P<measurement>\d+) tcs = [0-9]+ nsec'
+      pattern: '(?P<test_case_id>\d+ *- [^-=]+) (?P<measurement>\d+) tcs = [0-9]+ nsec'
       fixupdict:
         PASS: pass
         FAIL: fail
