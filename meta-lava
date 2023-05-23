@@ -381,14 +381,13 @@ def publish(options, failures):
         headers["Authorization"] = options.publish_token
     # Build a lava like notification payload
     md = {
-        "device.name": "meta-lava",
         "device.type": "meta-lava",
         "job.url": options.publish_job_url,
         "job.name": "meta-lava",
         "job.type": "meta",
         "lab.name": "meta-lava",
-        "slave.arch": arch(),
-        "slave.version": options.version.lstrip("/:"),
+        "lava.arch": arch(),
+        "lava.version": options.version.lstrip("/:"),
         "features.0.name": "notifications",
         "features.0.type": "generic",
         "features.0.description": "HTTP notifications",
