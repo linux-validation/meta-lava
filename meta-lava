@@ -33,7 +33,9 @@ import platform
 import re
 import requests
 import signal
+import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.parse
@@ -45,7 +47,7 @@ from bs4 import BeautifulSoup
 ###########
 # Constants
 ###########
-LAVAFED_URL = "https://federation.lavasoftware.org/lava/RPC2"
+GIT_URL = "https://git.lavasoftware.org/lava/lava"
 LAVAFED_VERSION_URL = "https://federation.lavasoftware.org/api/v0.1/versions/%s/"
 LOG = logging.getLogger("meta-lava")
 LOG_FORMAT = "%(asctime)-15s %(levelname)7s %(message)s"
@@ -574,25 +576,19 @@ def run_tests(proxy, config, httpd):
     return failures
 
 
-def grab_version(options):
-    proxy = xmlrpc.client.ServerProxy(
-        LAVAFED_URL,
-        allow_none=True,
-        transport=RequestsTransport(urllib.parse.urlparse(LAVAFED_URL).scheme),
-    )
-
-    version = proxy.system.version()
-
-    match = re.compile(VERSION_RE).match(version)
-    if match is not None:
-        data = match.groupdict()
-        return "%s.%s.g%s" % (data["tag"], data["commits"], data["hash"])
-
-    match = re.compile(VERSION_TAGS_RE).match(version)
-    if match is not None:
-        data = match.groupdict()
-        return match.groupdict()["tag"]
-    raise Exception("Unable to match version '%s'" % version)
+def lava_version(options):
+    with tempfile.TemporaryDirectory(prefix="lavafed-") as tmpdir:
+        LOG.debug("Clone LAVA sources from %s in %s", GIT_URL, tmpdir)
+        subprocess.run(
+            ["git", "clone", GIT_URL, "."], check=True, cwd=tmpdir, capture_output=True
+        )
+        ret = subprocess.run(
+            ["python3", "lava_common/version.py"],
+            check=True,
+            cwd=tmpdir,
+            capture_output=True,
+        )
+        return ret.stdout.decode("utf-8").strip("\n")
 
 
 def setup_logging(options):
@@ -718,7 +714,7 @@ def main():
     LOG.info("[START] meta-lava has started")
     # Grab version
     if options.version is None:
-        options.version = grab_version(options)
+        options.version = lava_version(options)
     LOG.info("version: %s", options.version)
 
     if options.lavafed:
