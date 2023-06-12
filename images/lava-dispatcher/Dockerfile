@@ -12,7 +12,7 @@ RUN apt-get update -qq && \
 COPY lava-coordinator.conf /etc/lava-coordinator/lava-coordinator.conf
 
 # Install DummySys
-RUN git clone https://framagit.org/ivoire/DummySys /root/DummySys
+RUN git clone https://github.com/ivoire/DummySys /root/DummySys
 
 # Patch pyudev monitor to always return the expected events
 COPY patches/0001-pyudev-monitor.patch /tmp/0001-pyudev-monitor.patch
