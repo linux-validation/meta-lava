@@ -44,12 +44,12 @@
   retries: 0
 
 - cmd: wait
-  for: "setenv initrd_high 0xffffffff"
+  for: "setenv initrd_high 0xffffffffffffffff"
   prompt: "=> "
   retries: 0
 
 - cmd: wait
-  for: "setenv fdt_high 0xffffffff"
+  for: "setenv fdt_high 0xffffffffffffffff"
   prompt: "=> "
   retries: 0
 
