@@ -32,6 +32,9 @@ import pathlib
 import platform
 import re
 import requests
+from requests.adapters import HTTPAdapter
+from requests.packages import urllib3
+from requests.packages.urllib3.util.retry import Retry
 import signal
 import subprocess
 import sys
@@ -131,21 +134,40 @@ class RequestsTransport(xmlrpc.client.Transport):
         super().__init__()
         self.scheme = scheme
 
-    def request(self, host, handler, data, verbose=False):
+        # Create a session
+        self.session = requests.Session()
+        if urllib3.__version__ >= "1.26":
+            allowed_methods = "allowed_methods"
+        else:
+            allowed_methods = "method_whitelist"  # pragma: no cover
+        retry_strategy = Retry(
+            total=3,
+            status_forcelist=[413, 429, 500, 502, 503, 504],
+            backoff_factor=1,
+            **{allowed_methods: ["HEAD", "OPTIONS", "GET", "POST"]},
+        )
+        adapter = HTTPAdapter(max_retries=retry_strategy)
+        self.session.mount("https://", adapter)
+        self.session.mount("http://", adapter)
+
+    def request(self, host, handler, request_body, verbose=False):
         headers = {
             "User-Agent": "meta-lava",
             "Content-Type": "text/xml",
             "Accept-Encoding": "gzip",
         }
-        url = "%s://%s%s" % (self.scheme, host, handler)
+        url = f"{self.scheme}://{host}{handler}"
         try:
             response = None
-            response = requests.post(url, data=data, headers=headers, timeout=60)
+            response = self.session.post(
+                url,
+                data=request_body,
+                headers=headers,
+                timeout=60,
+            )
             response.raise_for_status()
             return self.parse_response(response)
-        except xmlrpc.client.Fault:
-            raise
-        except Exception as e:
+        except requests.RequestException as e:
             if response is None:
                 raise xmlrpc.client.ProtocolError(url, 500, str(e), "")
             else:
@@ -153,12 +175,12 @@ class RequestsTransport(xmlrpc.client.Transport):
                     url, response.status_code, str(e), response.headers
                 )
 
-    def parse_response(self, resp):
+    def parse_response(self, response):
         """
         Parse the xmlrpc response.
         """
         p, u = self.getparser()
-        p.feed(resp.text)
+        p.feed(response.text)
         p.close()
         return u.close()
 
