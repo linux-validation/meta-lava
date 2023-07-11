@@ -9,6 +9,7 @@ black:
   stage: analyze
   image: registry.gitlab.com/lava/ci-images/amd64/analyze
   script:
+  - isort --check --diff --profile black meta-lava
   - LC_ALL=C.UTF-8 LANG=C.UTF-8 black --check meta-lava
 
 codestyle:

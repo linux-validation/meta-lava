@@ -1,4 +1,4 @@
-ARG HUB=hub.lavasoftware.org/lava/lava/amd64/
+ARG HUB=registry.gitlab.com/lava/lava/amd64/
 ARG VERSION
 FROM ${HUB}lava-server:${VERSION}
 
