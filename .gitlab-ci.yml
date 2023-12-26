@@ -30,7 +30,8 @@ codestyle:
     DOCKER_HOST: "unix:///var/run/docker.sock"
   before_script:
   - apk add gcc git python3-dev
-  - apk add docker-py py3-beautifulsoup4 py3-lxml py3-netifaces py3-pyaml
+  - apk add docker-py py3-beautifulsoup4 py3-lxml py3-netifaces py3-pip
+  - python3 -m pip install pyyaml
   script:
   - 'dockerd -l fatal &'
   - 'while [ -z "$(docker ps 2>/dev/null)" ]; do echo "waiting"; sleep 1; done'
