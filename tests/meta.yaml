@@ -1,11 +1,6 @@
 urls:
 - /
 - /api/help/
-- /api/v0.1/
-- /api/v0.1/devices/
-- /api/v0.1/devicetypes/
-- /api/v0.1/jobs/
-- /api/v0.1/workers/
 - /api/v0.2/
 - /api/v0.2/devices/
 - /api/v0.2/devicetypes/
