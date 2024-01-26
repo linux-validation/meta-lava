@@ -467,6 +467,8 @@ def run_test(proxy, counter, path, global_config, httpd):
                 )
                 device_dict.append(line)
         proxy.scheduler.devices.set_dictionary(hostname, "\n".join(device_dict))
+    # Set health as the scheduler might start in the middle and set it to bad
+    proxy.scheduler.devices.update(hostname, None, None, None, None, "GOOD", None, None)
 
     job = []
     with open(path.parent / "job.yaml", "r") as f_job:
