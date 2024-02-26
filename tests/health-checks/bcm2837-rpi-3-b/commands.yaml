@@ -130,7 +130,7 @@
   retries: 0
 
 - cmd: wait
-  for: "tftp 0x00000100 (?P<dtb>\\d+/[\\w_-]+/dtb/bcm2837-rpi-3-b.dtb)"
+  for: "tftp 0x03f00000 (?P<dtb>\\d+/[\\w_-]+/dtb/bcm2837-rpi-3-b.dtb)"
   prompt: "U-Boot> "
   retries: 0
 
@@ -165,7 +165,7 @@
   retries: 0
 
 - cmd: wait
-  for: "booti 0x01000000 0x04000000 0x00000100"
+  for: "booti 0x01000000 0x04000000 0x03f00000"
   prompt: "U-Boot> "
   retries: 0
 
