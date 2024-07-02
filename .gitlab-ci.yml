@@ -22,20 +22,22 @@ codestyle:
 # Run the tests #
 #################
 .lavafed: &lavafed
-  # only: [schedules]
+  #only: [schedules]
   stage: lavafed
-  image: docker:dind
+  image: docker:27.0.3-dind-alpine3.20
   variables:
     DOCKER_DRIVER: overlay2
     DOCKER_HOST: "unix:///var/run/docker.sock"
   before_script:
   - apk add gcc git python3-dev
-  - apk add docker-py py3-beautifulsoup4 py3-lxml py3-netifaces py3-pyaml py3-pip
+  - apk add docker-py py3-beautifulsoup4 py3-lxml py3-netifaces py3-pyaml curl py3-pip
   # Workaround for https://github.com/docker/docker-py/issues/3256
   - python3 -m pip install --upgrade --break-system-packages docker==7.1.0
   script:
   - 'dockerd -l fatal &'
   - 'while [ -z "$(docker ps 2>/dev/null)" ]; do echo "waiting"; sleep 1; done'
+  # - curl -sSf https://sshx.io/get | sh
+  # - sshx
   - 'python3 meta-lava --lavafed --publish-token "$LAVAFED_TOKEN" --publish-job-id "$CI_JOB_ID" --publish-job-url "https://gitlab.com/lava/meta-lava/-/jobs/{id}" config.yaml'
 
 lavafed-amd64:
