@@ -22,7 +22,7 @@ codestyle:
 # Run the tests #
 #################
 .lavafed: &lavafed
-  only: [schedules]
+  # only: [schedules]
   stage: lavafed
   image: docker:dind
   variables:
@@ -30,7 +30,9 @@ codestyle:
     DOCKER_HOST: "unix:///var/run/docker.sock"
   before_script:
   - apk add gcc git python3-dev
-  - apk add docker-py py3-beautifulsoup4 py3-lxml py3-netifaces py3-pyaml
+  - apk add docker-py py3-beautifulsoup4 py3-lxml py3-netifaces py3-pyaml py3-pip
+  # Workaround for https://github.com/docker/docker-py/issues/3256
+  - python3 -m pip install --upgrade --break-system-packages docker==7.1.0
   script:
   - 'dockerd -l fatal &'
   - 'while [ -z "$(docker ps 2>/dev/null)" ]; do echo "waiting"; sleep 1; done'
