@@ -5,5 +5,5 @@ results:
   lava.validate: pass
   lava.job:
     result: fail
-    metadata.error_type: Job
+    metadata.error_type: Infrastructure
     metadata.error_msg: Unable to flash the device
