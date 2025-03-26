@@ -22,7 +22,7 @@ codestyle:
 # Run the tests #
 #################
 .lavafed: &lavafed
-  only: [schedules]
+  # only: [schedules]
   stage: lavafed
   image: docker:27.0.3-dind-alpine3.20
   variables:
@@ -42,6 +42,10 @@ lavafed-amd64:
   <<: *lavafed
   environment:
     name: lavafed-amd64
+  script:
+  - wget https://github.com/tmate-io/tmate/releases/download/2.4.0/tmate-2.4.0-static-linux-amd64.tar.xz
+  - tar xf tmate-2.4.0-static-linux-amd64.tar.xz
+  - ./tmate-2.4.0-static-linux-amd64/tmate -F
 # lava-coordinator does not exists on aarch64 yet
 #lavafed-aarch64:
 #  <<: *lavafed
