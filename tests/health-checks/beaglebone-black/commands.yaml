@@ -660,7 +660,7 @@
   - "<LAVA_TEST_RUNNER>: started"
   - "<LAVA_TEST_RUNNER>: looking for work in /lava-{job_id}/0/lava-test-runner.conf-946684814"
   - "<LAVA_TEST_RUNNER>: Using /bin/bash"
-  - "<LAVA_TEST_RUNNER>: running 0_smoke-tests under lava-test-shell..."
+  - "<LAVA_TEST_RUNNER>: running 0_smoke-tests under posix..."
   - "+ export TESTRUN_ID=0_smoke-tests"
   - "+ TESTRUN_ID=0_smoke-tests"
   - "+ cd /lava-{job_id}/0/tests/0_smoke-tests"
