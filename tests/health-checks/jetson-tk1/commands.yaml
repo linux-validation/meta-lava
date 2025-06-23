@@ -106,7 +106,7 @@
   - "Bytes transferred = 7709296 (75a270 hex)"
 
 - cmd: wait
-  for: "tftp 0x82800000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
+  for: "tftp 0x83000000 (?P<ramdisk>\\d+/[\\w_-]+/ramdisk/ramdisk.cpio.gz.uboot)"
   prompt: "Tegra124 (Jetson TK1) # "
   retries: 0
 
@@ -128,7 +128,7 @@
 
 - cmd: print
   lines:
-  - "Load address: 0x82800000"
+  - "Load address: 0x83000000"
   - "Loading: *#################################################################"
   - "	 #################################################################"
   - "	 #################################################################"
@@ -148,7 +148,7 @@
   retries: 0
 
 - cmd: wait
-  for: "tftp 0x84f80000 (?P<dtb>\\d+/[\\w_-]+/dtb/jetson-tk1.dtb)"
+  for: "tftp 0x90000000 (?P<dtb>\\d+/[\\w_-]+/dtb/jetson-tk1.dtb)"
   prompt: "Tegra124 (Jetson TK1) # "
   retries: 0
 
@@ -170,7 +170,7 @@
 
 - cmd: print
   lines:
-  - "Load address: 0x84f80000"
+  - "Load address: 0x90000000"
   - "Loading: *#####"
   - "	 2.7 MiB/s"
   - "done"
@@ -182,7 +182,7 @@
   retries: 0
 
 - cmd: wait
-  for: "bootz 0x81000000 0x82800000 0x84f80000"
+  for: "bootz 0x81000000 0x83000000 0x90000000"
   prompt: "Tegra124 (Jetson TK1) # "
   retries: 0
 
@@ -196,8 +196,8 @@
   - "   Load Address: 00000000"
   - "   Entry Point:  00000000"
   - "   Verifying Checksum ... OK"
-  - "## Flattened Device Tree blob at 84f80000"
-  - "   Booting using the fdt blob at 0x84f80000"
+  - "## Flattened Device Tree blob at 90000000"
+  - "   Booting using the fdt blob at 0x90000000"
   - "   Using Device Tree in place at 84f80000, end 84f9363c"
   - "Starting kernel ..."
   - "[    0.000000] Booting Linux on physical CPU 0x0"
